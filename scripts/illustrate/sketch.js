@@ -54,7 +54,9 @@ if (require.main === module) {
   const scene = require(path.resolve(sceneFile));
   const { d, svg } = make(scene.W || 1200, scene.H || 675, scene.seed || 7);
   scene.draw(d);
-  fs.writeFileSync(out, svg());
+  // 좌표를 정수로 반올림해 크기를 줄임 (db에 그대로 넣기 때문)
+  const small = svg().replace(/(\d+\.\d+)/g, (m) => String(Math.round(parseFloat(m)))).replace(/\s+/g, ' ');
+  fs.writeFileSync(out, small);
   console.log('wrote', out);
 }
 module.exports = { make, PALETTE };
