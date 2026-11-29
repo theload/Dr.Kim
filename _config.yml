@@ -1,0 +1,37 @@
+title: 김박사의 생각들
+author: 김유빈
+description: 세상의 진리를 탐구하는 연구자, 탐구한 진리를 바탕으로 솔루션을 제시해 인류를 이롭게 하는 창업가입니다. 매주 월요일에 글을 올립니다.
+lang: ko_KR
+timezone: Asia/Seoul
+
+# 도메인을 연결하면 url만 바꾸면 된다 (예: https://kimbaksa.com)
+url: https://theload.github.io
+baseurl: ""
+
+brunch_profile: https://brunch.co.kr/@ef128b77eb74426
+
+permalink: /:year/:month/:day/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts/
+  - vendor/

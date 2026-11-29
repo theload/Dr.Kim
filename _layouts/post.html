@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{% assign chars = content | strip_html | strip_newlines | size %}
+{% assign minutes = chars | divided_by: 500 | plus: 1 %}
+<article class="post wrap">
+  <header class="post-head">
+    {% if page.category %}<p class="kicker">{{ page.category }}</p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time>
+      <span aria-hidden="true">·</span> {{ minutes }}분 읽기
+    </p>
+  </header>
+
+  <div class="prose">
+{{ content }}
+  </div>
+
+  <footer class="post-foot">
+    {% if page.tags.size > 0 %}
+    <ul class="tags" aria-label="주제">
+      {% for t in page.tags %}<li><a href="{{ '/tags/' | relative_url }}#{{ t | slugify: 'raw' }}">{{ t }}</a></li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if page.brunch_url %}<p class="origin">이 글은 <a href="{{ page.brunch_url }}">브런치</a>에 먼저 실렸습니다.</p>{% endif %}
+
+    <nav class="pager" aria-label="다른 글">
+      {% if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><small>이전 글</small><span>{{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
+      {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>다음 글</small><span>{{ page.next.title }}</span></a>{% endif %}
+    </nav>
+  </footer>
+</article>

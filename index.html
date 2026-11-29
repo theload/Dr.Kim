@@ -1,0 +1,37 @@
+---
+layout: default
+---
+<section class="intro wrap">
+  <h1 class="intro-title">연구자의 눈으로 교육과 창업을 생각합니다</h1>
+  <p class="intro-text">{{ site.description }}</p>
+</section>
+
+{% assign latest = site.posts.first %}
+{% if latest %}
+<section class="wrap">
+  <a class="lead" href="{{ latest.url | relative_url }}">
+    <p class="kicker">최근 글 · {{ latest.category }}</p>
+    <h2>{{ latest.title }}</h2>
+    <p class="excerpt">{{ latest.description | default: latest.excerpt | strip_html | truncate: 150 }}</p>
+    <p class="meta"><time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: '%Y년 %-m월 %-d일' }}</time> <span class="more">읽기 →</span></p>
+  </a>
+</section>
+{% endif %}
+
+<section class="archive wrap" aria-label="모든 글">
+  {% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {% for y in by_year %}
+  <h2 class="year">{{ y.name }}</h2>
+  <ol class="post-list">
+    {% for p in y.items %}
+    <li>
+      <a href="{{ p.url | relative_url }}">
+        <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%-m.%d' }}</time>
+        <span class="t">{{ p.title }}</span>
+        {% if p.category %}<span class="c">{{ p.category }}</span>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endfor %}
+</section>
