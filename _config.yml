@@ -34,4 +34,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - scripts/
+  - STYLE.md
+  - _drafts/
   - vendor/
