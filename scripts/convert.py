@@ -3,7 +3,7 @@
 사용: python3 -I convert.py <post.html> <slug> <site_dir>
 이미지는 site_dir/assets/img/brunch/<글번호>/ 에 내려받는다.
 """
-import sys, json, os, datetime, urllib.request
+import sys, json, os, datetime, html, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from brunchlib import load
 
@@ -47,7 +47,8 @@ def get_img(url, i):
     return f"/assets/img/brunch/{no}/{name}"
 
 
-blocks, img_i, first_img = [], 0, None
+blocks, img_i, first_img, plain = [], 0, None, []
+brunch_link = f"https://brunch.co.kr/@ef128b77eb74426/{no}"
 for b in c['body']:
     t = b.get('type')
     if t == 'img':
@@ -55,28 +56,50 @@ for b in c['body']:
         p = get_img(b['url'], img_i)
         first_img = first_img or p
         cap = (b.get('caption') or '').strip()
-        blocks.append(f"![{cap}]({{{{ '{p}' | relative_url }}}})" + (f"\n*{cap}*" if cap else ''))
+        blocks.append(('p', f"![{cap}]({{{{ '{p}' | relative_url }}}})" + (f"\n*{cap}*" if cap else '')))
         continue
     if t == 'hr':
-        blocks.append('---')
+        blocks.append(('p', '---'))
+        continue
+    if t == 'video':
+        cap = html.escape((b.get('caption') or '').strip())
+        src = html.escape(b['url'], quote=True)
+        blocks.append(('p', f'<figure class="video"><div class="frame"><iframe src="{src}" title="{cap or "영상"}" allowfullscreen loading="lazy"></iframe></div>'
+                            f'<figcaption>{cap + " · " if cap else ""}영상이 보이지 않으면 <a href="{brunch_link}">브런치 원문</a>에서 보실 수 있습니다.</figcaption></figure>'))
         continue
     text = inline(b.get('data')).strip()
     if not text.replace('  \n', '').strip():
         continue  # 빈 줄 블록: 단락 간격은 CSS가 맡음
     size = b.get('size')
     if size in ('h2', 'h1'):
-        text = '## ' + text.replace('**', '')
-    elif size == 'h3':
-        text = '### ' + text.replace('**', '')
-    elif t == 'quotation':
-        text = '> ' + text
-    blocks.append(text)
+        blocks.append(('p', '## ' + text.replace('**', '')))
+        continue
+    if size == 'h3':
+        blocks.append(('p', '### ' + text.replace('**', '')))
+        continue
+    if t == 'bullet':
+        blocks.append(('li', '- ' + text.strip()))
+        plain.append(text)
+        continue
+    if t == 'quotation':
+        text = '> ' + text.replace('  \n', '  \n> ')
+    blocks.append(('p', text))
+    plain.append(text.lstrip('> '))
+
+parts = []
+for kind, txt in blocks:
+    if kind == 'li' and parts and parts[-1][0] == 'li':
+        parts[-1] = ('li', parts[-1][1] + '\n' + txt)
+    else:
+        parts.append((kind, txt))
+blocks = [t for _, t in parts]
 
 pub = datetime.datetime.fromtimestamp(a['publishTime'] / 1000, datetime.timezone(datetime.timedelta(hours=9)))
 tags = [k for k in (a.get('articleKeywordNameAsCsv') or '').split(',') if k]
-summary = ' '.join((a.get('contentSummary') or '').split())
-if len(summary) > 120:
-    cut = summary[:120].rfind('다.')
+flat = ' '.join(' '.join(x.replace('**', '').split()) for x in plain)
+summary = flat
+if len(summary) > 130:
+    cut = summary[:130].rfind('다.')
     summary = summary[:cut + 2] if cut > 40 else summary[:120].rstrip() + '…'
 
 
@@ -94,7 +117,7 @@ fm = [
 ]
 if first_img:
     fm.append(f"image: {first_img}")
-fm += [f"brunch_url: https://brunch.co.kr/@ef128b77eb74426/{no}", '---', '']
+fm += [f"brunch_url: {brunch_link}", '---', '']
 
 os.makedirs(os.path.join(site, '_posts'), exist_ok=True)
 out = os.path.join(site, '_posts', f"{pub.strftime('%Y-%m-%d')}-{slug}.md")

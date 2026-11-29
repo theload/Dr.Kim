@@ -143,3 +143,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .site-foot { border-top: 1px solid var(--line); color: var(--soft); font: 14px/1.7 var(--sans); }
 .site-foot .wrap { padding-top: 28px; padding-bottom: 40px; }
 .site-foot p { margin: 0; }
+
+/* 영상 */
+.prose .video { margin: 2em 0; }
+.prose .video .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--tint); }
+.prose .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.prose .video figcaption { font: 14px/1.6 var(--sans); color: var(--soft); margin-top: 8px; text-align: center; }
+.prose .video figcaption a { color: var(--accent); }
+.prose img + em { display: block; text-align: center; font: 14px/1.6 var(--sans); color: var(--soft); margin-top: -1.2em; }
