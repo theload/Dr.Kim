@@ -6,7 +6,7 @@ timezone: Asia/Seoul
 
 # 도메인을 연결하면 url만 바꾸면 된다 (예: https://kimbaksa.com)
 url: https://theload.github.io
-baseurl: ""
+baseurl: "/Dr.Kim"   # 자체 도메인을 연결하면 "" 로 바꾼다
 
 brunch_profile: https://brunch.co.kr/@ef128b77eb74426
 
