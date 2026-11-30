@@ -3,35 +3,13 @@ layout: default
 title: 구독
 permalink: /subscribe/
 ---
-{% assign feed = '/feed.xml' | absolute_url %}
 <section class="wrap page sub">
   <h1 class="page-title">새 글 받아 보기</h1>
-  <p class="lede">새 글은 매주 월요일에 올라옵니다. 아래 방법 중 편한 것으로 받아 보세요.</p>
+  <p class="lede">새 글은 매주 월요일에 올라옵니다.</p>
 
-  <h2 class="year">RSS 앱으로 받기</h2>
-  <p>RSS 앱(Feedly, Inoreader 등)에 블로그를 한 번 추가해 두면, 새 글이 올라올 때마다 앱에 자동으로 들어옵니다.</p>
-  <div class="sub-btns">
-    <a class="sub-btn" href="https://feedly.com/i/subscription/feed/{{ feed | url_encode }}">Feedly에 추가</a>
-    <a class="sub-btn" href="https://www.inoreader.com/?add_feed={{ feed | url_encode }}">Inoreader에 추가</a>
-  </div>
-
-  <p>다른 앱을 쓰신다면 아래 주소를 복사해 앱의 '구독 추가'에 붙여 넣으세요.</p>
-  <div class="sub-url">
-    <code id="feedUrl">{{ feed }}</code>
-    <button type="button" id="copyFeed">주소 복사</button>
-  </div>
+  <h2 class="year">이메일로 받기</h2>
+  <p>이메일 구독을 준비하고 있어요. 곧 이메일 주소만 넣으면 새 글을 메일로 받아 보실 수 있습니다.</p>
 
   <h2 class="year">브런치에서 보기</h2>
   <p>예전 글은 <a href="{{ site.brunch_profile }}">브런치</a>에도 있습니다.</p>
 </section>
-<script>
-{
-  const btn = document.getElementById('copyFeed');
-  btn.addEventListener('click', async () => {
-    const url = document.getElementById('feedUrl').textContent;
-    try { await navigator.clipboard.writeText(url); btn.textContent = '복사했어요'; }
-    catch (e) { btn.textContent = '길게 눌러 복사하세요'; }
-    setTimeout(() => { btn.textContent = '주소 복사'; }, 2000);
-  });
-}
-</script>
