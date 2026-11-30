@@ -151,3 +151,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .prose .video figcaption { font: 14px/1.6 var(--sans); color: var(--soft); margin-top: 8px; text-align: center; }
 .prose .video figcaption a { color: var(--accent); }
 .prose img + em { display: block; text-align: center; font: 14px/1.6 var(--sans); color: var(--soft); margin-top: -1.2em; }
+
+/* 구독 페이지 */
+.sub .lede { color: var(--soft); margin: 0 0 8px; }
+.sub-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
+.sub-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font: 600 15px/1 var(--sans); }
+.sub-btn:hover { filter: brightness(1.08); }
+@media (prefers-color-scheme: dark) { .sub-btn { color: #121418; } }
+.sub-url { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--tint); }
+.sub-url code { flex: 1 1 260px; font-size: 14px; overflow-wrap: anywhere; }
+.sub-url button { min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 500 14px/1 var(--sans); cursor: pointer; }

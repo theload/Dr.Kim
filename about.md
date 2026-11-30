@@ -15,6 +15,6 @@ permalink: /about/
 
 예전 글은 [브런치]({{ site.brunch_profile }})에도 있습니다.
 
-새 글 소식은 [RSS]({{ '/feed.xml' | relative_url }})로 받아 보실 수 있습니다.
+새 글 소식은 [구독 페이지]({{ '/subscribe/' | relative_url }})에서 받아 보실 수 있습니다.
 
 </section>
