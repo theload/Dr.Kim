@@ -65,8 +65,8 @@ date는 발행할 때 붙인다. 파일 이름은 `<YYYY-MM-DD>-<slug>.md`, slug
 ## 6. 승인과 발행
 
 - 초안을 만들면 `blog/<글감 id>`에 {topicId, title, slug, status:"승인 대기", markdown, svg, scene(삽화 장면 코드), notes, cardId, round, createdAt, updatedAt, history[]}를 쓰고, 확인함에 question 카드 하나를 올린다.
-- 카드: id `blog-<글감 id>-r<round>`, kind question, source "블로그 초안", status 미확인, title "블로그 초안 승인: <제목>", impact(덧붙인 문장, 주의 문구), options [{key:"승인", text:"이대로 발행 대기열에 올리기"}, {key:"반려", text:"이 글감은 블로그에 쓰지 않기"}], links [{label:"초안 읽기 (인사이트 탭)", url:"https://claude.ai/artifact/KBHhsNgvMr5osWFEFjVSoH"}]. 고칠 점은 확인함의 직접 입력으로 받는다.
-- 답 처리: 승인 → status "발행 대기", approvedAt. 반려 → status "반려", markdown·svg 지움. 직접 입력 → 메모대로 고쳐 round+1로 새 카드를 올리고 status "승인 대기"(이전 카드는 consumedAt). 답을 읽은 카드에는 consumedAt, consumedNote를 남긴다.
-- 예약 작업은 매일 06:41(KST)에 돈다. 06:03은 사용량 창을 여는 Timer reset 작업 자리라 쓰지 않는다.
-- 발행: 월요일 실행에서 status "발행 대기" 중 approvedAt이 가장 이른 1편만 `_posts/`와 `assets/img/posts/`에 쓰고 푸시한다. 발행 뒤 사이트 주소가 열리는지 확인하고, `blog/<id>`에 status "발행됨", publishedAt, url을 쓰고 markdown·svg·scene은 지운다(저장소가 정본). 주소가 바로 열리지 않으면 status "발행 확인 필요"로 두고 다음 실행이 다시 확인한다.
+- 카드: id `blog-<글감 id>-r<round>`, kind question, source "블로그 초안", status 미확인, title "블로그 초안 승인: <제목>", impact(덧붙인 문장, 주의 문구), options [{key:"발행 대기", text:"다음 월요일 06:11에 올리기"}, {key:"바로 발행", text:"누르면 바로 블로그 작업을 실행해 10분쯤 안에 올리기"}, {key:"반려", text:"이 글감은 블로그에 쓰지 않기"}], links [{label:"초안 읽기 (인사이트 탭)", url:"https://claude.ai/artifact/KBHhsNgvMr5osWFEFjVSoH"}]. 고칠 점은 확인함의 직접 입력으로 받는다.
+- 답 처리: 발행 대기(예전 카드의 "승인"도 같음) → status "발행 대기", approvedAt. 바로 발행 → status "바로 발행", approvedAt, 같은 실행에서 바로 발행(확인함이 이 답을 저장하면서 블로그 작업을 즉시 실행함). 반려 → status "반려", markdown·svg 지움. 직접 입력 → 메모대로 고쳐 round+1로 새 카드를 올리고 status "승인 대기"(이전 카드는 consumedAt). 답을 읽은 카드에는 consumedAt, consumedNote를 남긴다.
+- 예약 작업은 매일 06:11(KST)에 돈다(2026-12-01 06:41에서 바꿈). 02:00~06:05에는 예약 작업을 두지 않고, 06:03은 사용량 창을 여는 Timer reset 작업 자리라 쓰지 않는다. 확인함에서 '바로 발행'을 누르면 그때도 한 번 더 돈다.
+- 발행: status "바로 발행"인 글은 요일과 상관없이 그 실행에서 모두, status "발행 대기"인 글은 월요일 실행에서 approvedAt이 가장 이른 1편만 `_posts/`와 `assets/img/posts/`에 쓰고 푸시한다. 발행 뒤 사이트 주소가 열리는지 확인하고, `blog/<id>`에 status "발행됨", publishedAt, url을 쓰고 markdown·svg·scene은 지운다(저장소가 정본). 주소가 바로 열리지 않으면 status "발행 확인 필요"로 두고 다음 실행이 다시 확인한다.
 - 한 번에 승인 대기 초안은 2편까지. 2편이 차 있으면 새 초안을 쓰지 않는다.
