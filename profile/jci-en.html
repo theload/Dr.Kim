@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dr. Yubin Kim">
+<script>if(/^#pos=/.test(location.hash))document.documentElement.classList.add('sw')</script>
+<style>html.sw body{animation:swfade .35s ease}@keyframes swfade{from{opacity:0}}html.sw{scroll-behavior:auto}</style>
+<title>Dr. Yubin Kim · JCI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<style>
+/* VOICE a private profile from a fine maison: quiet, exact, nothing loud
+   IDEA the house's printed portfolio: black cover, hairline rules, serif figures like a watch spec sheet
+   PICTURE black portrait cover with the name set large, then a monochrome record of 2009 to 2026 at true scale
+   COLOUR one fixed palette: noir #0c0c0b, white, stone #f2f1ee, platinum #a7a6a2 hairlines
+   TYPE Cormorant Garamond for Latin and numerals, Noto Serif KR for titles, Noto Sans KR light for text
+   LAYOUT laptop: portrait 5 / name 7 on black, figure row under a hairline; phone: portrait, name, figures in two columns */
+:root{color-scheme:light;--noir:#0c0c0b;--ink:#141413;--white:#ffffff;--stone:#f2f1ee;--plat:#a7a6a2;--mute:#5f5e5a;--hair:#d9d7d1;--hairD:#2e2d2a;--soft:#c9c7c1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;margin:0;background:var(--white);color:var(--ink);font:300 16px/1.75 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Noto Serif KR',serif;font-weight:400;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.2}
+.lat{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:20px;color:var(--mute);margin:0 0 10px;letter-spacing:.01em}
+.band{padding-block:clamp(48px,7vw,112px);padding-left:max(6vw,18px);padding-right:max(6vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{color:var(--mute);margin:14px 0 0;max-width:60ch}
+.lede span{display:block;text-wrap:balance}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--hair);margin-bottom:40px}
+.dark .head{border-color:var(--hairD)}
+@media(min-width:761px){.head{align-items:start}.head .lede{margin-top:47px;text-align:right;justify-self:end}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 24px;border:1px solid currentColor;background:transparent;color:inherit;font:400 14.5px/1 'Noto Sans KR',sans-serif;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.btn.fill{background:var(--white);color:var(--noir);border-color:var(--white)}
+.btn:hover{background:var(--white);color:var(--noir)}
+.light .btn:hover,.btn.ink:hover{background:var(--noir);color:var(--white)}
+.btn:focus-visible{outline:1px solid var(--plat);outline-offset:3px}
+.dark{background:var(--noir);color:var(--white)}
+.dark .lat,.dark .lede{color:var(--soft)}
+.dock{display:none}
+@media(max-width:760px){
+.dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:rgba(12,12,11,.96);backdrop-filter:blur(8px);border-top:1px solid var(--hairD)}
+.dock a,.dock button{min-height:48px;font-size:15px;color:var(--white);border-color:#55534e}
+.dock .fill{background:var(--white);color:var(--noir);border-color:var(--white)}
+body{padding-bottom:76px}
+.cl b{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,.fig .n,.pc h3 strong,.miles b,.ticks,.facts time,.pc li time,.cl b{font-variant-numeric:lining-nums}
+.fig .n,.pc h3 strong,.miles b,.cl b{font-family:'Noto Serif KR',serif!important;font-weight:300!important;letter-spacing:-.03em}
+.ticks,.facts time,.pc li time{font-family:'Noto Serif KR',serif!important;font-style:normal!important;font-size:13px!important;font-weight:300!important}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(12,12,11,.94);backdrop-filter:blur(8px);color:var(--white);border-bottom:1px solid var(--hairD)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(6vw,18px)}
+.mono{font:500 22px/1 'Cormorant Garamond',serif;letter-spacing:.06em}
+.top nav{display:flex;gap:28px;font-size:13.5px;letter-spacing:.04em;color:var(--soft)}
+.top nav a{color:inherit;text-decoration:none}
+.top nav a:hover{color:var(--white)}
+.top .btn{min-height:38px;padding:0 18px;font-size:13px}
+@media(max-width:820px){.top nav{display:none}}
+.tr{display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:#1b1b1a;border:1px solid var(--hairD)}
+.lang a{display:flex;align-items:center;justify-content:center;width:46px;height:32px;border-radius:7px;opacity:.5;transition:opacity .2s,background .2s}
+.lang a:hover{opacity:.85}
+.lang a[aria-current]{background:#3b3a37;opacity:1}
+.lang svg{display:block;width:24px;height:16px;border-radius:2px}
+.lang .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:520px){.top .btn{display:none}.lang a{width:42px;height:30px}}
+
+.hero{background:radial-gradient(120% 90% at 28% 70%,#f6f4f0 0%,#ebe7e1 45%,#ddd7cf 100%);color:var(--ink);padding-top:0;padding-bottom:0;overflow:hidden}
+.hg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0;align-items:stretch;min-height:min(86svh,760px)}
+.nm{padding:clamp(48px,7vw,104px) 0 clamp(48px,6vw,88px) clamp(32px,5vw,72px);align-self:center;position:relative;z-index:1}
+.nm .lat{font-size:24px;color:#5a534c}
+.nm h1{font-size:clamp(48px,5.6vw,76px);line-height:1;font-weight:300;letter-spacing:.12em}
+.nm .t{font:400 clamp(19px,1.9vw,23px)/1.5 'Noto Serif KR',serif;margin:22px 0 18px}
+.nm .d{color:#3f3a35;max-width:33em;margin:0 0 30px}
+.hero .btn{color:var(--ink)}
+.hero .btn.fill{background:var(--noir);color:var(--white);border-color:var(--noir)}
+.hero .btn:hover{background:var(--noir);color:var(--white)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px;border-top:1px solid #a99f94}
+.roles p{margin:0;padding:12px 0;border-bottom:1px solid #a99f94;font-size:14px;color:#3f3a35}
+.roles p:nth-child(odd){padding-right:16px}
+.ph{position:relative;order:-1;margin:0;align-self:stretch;container-type:size}
+.ph img{position:absolute;bottom:0;right:calc(16px - clamp(32px,5vw,72px));display:block;height:calc((min(calc((100cqh - clamp(48px,7vw,104px) - 30px) / .85),calc((100cqw + clamp(32px,5vw,72px) - 16px + (100vw - min(1180px, 100vw - 2 * max(6vw,18px))) / 4) * 1.15)) + min(100cqw,560px) * 1.1505) / 2);width:auto;max-width:none;filter:drop-shadow(0 18px 30px rgba(60,50,40,.16))}
+.ph figcaption{position:absolute;left:0;bottom:24px;font:italic 400 16px 'Cormorant Garamond',serif;color:#6b635a}
+.figband{padding-top:0;padding-bottom:clamp(40px,5vw,72px)}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.fig{padding:40px 20px 4px;border-left:1px solid var(--hairD)}
+.fig:first-child{border-left:0;padding-left:0}
+.fig .n{font:400 clamp(48px,5.4vw,72px)/1 'Cormorant Garamond',serif;letter-spacing:-.02em;white-space:nowrap}
+.fig .n small{font:300 15px 'Noto Sans KR',sans-serif;margin-left:6px;color:var(--soft)}
+.fig b{display:block;font:400 15px/1.4 'Noto Serif KR',serif;margin-top:12px}
+.fig span{display:block;font-size:13px;color:var(--plat);line-height:1.55;margin-top:6px}
+@media(max-width:980px){.hg{grid-template-columns:minmax(0,1fr);min-height:0}.ph{order:-1;height:auto;margin:0;padding-top:28px;align-self:stretch;border-bottom:1px solid #c9c1b6;display:flex;justify-content:center;container-type:normal}.ph img{position:static;height:auto;width:82%;max-width:380px}.ph figcaption{left:auto;right:0;bottom:16px}.nm{padding-top:36px;padding-left:0}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig:nth-child(4){border-left:0;padding-left:0}}
+@media(max-width:560px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{border-left:0;padding-left:0;border-top:1px solid var(--hairD)}.fig:nth-child(even){padding-left:16px;border-left:1px solid var(--hairD)}.roles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top"><div class="wrap"><a class="mono" href="en.html" style="color:inherit;text-decoration:none">Yubin Kim, Ph.D.</a><nav><a href="en.html#expertise">Expertise</a><a href="en.html#los">Lab-on-a-School</a><a href="en.html#record">Career</a><a href="en.html#proof">Credentials</a><a href="jci-en.html" aria-current="page">JCI</a><a href="en.html#refer">Referrals</a></nav><div class="tr"><div class="lang" role="group" aria-label="Language"><a href="jci.html" hreflang="ko" lang="ko" title="한국어"><svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="rotate(33.69 18 12)"><circle cx="18" cy="12" r="6" fill="#0047a0"/><path d="M12 12a6 6 0 0 1 12 0a3 3 0 0 0-6 0a3 3 0 0 1-6 0z" fill="#cd2e3a"/></g><g fill="#111"><g transform="translate(8.55 5.7) rotate(-56.31)"><rect x="-3.0" y="-2.00" width="6.0" height="1.0"/><rect x="-3.0" y="-0.50" width="6.0" height="1.0"/><rect x="-3.0" y="1.00" width="6.0" height="1.0"/></g><g transform="translate(27.45 18.3) rotate(-56.31)"><rect x="-3.0" y="-2.00" width="2.65" height="1.0"/><rect x="0.35" y="-2.00" width="2.65" height="1.0"/><rect x="-3.0" y="-0.50" width="2.65" height="1.0"/><rect x="0.35" y="-0.50" width="2.65" height="1.0"/><rect x="-3.0" y="1.00" width="2.65" height="1.0"/><rect x="0.35" y="1.00" width="2.65" height="1.0"/></g><g transform="translate(27.45 5.7) rotate(56.31)"><rect x="-3.0" y="-2.00" width="2.65" height="1.0"/><rect x="0.35" y="-2.00" width="2.65" height="1.0"/><rect x="-3.0" y="-0.50" width="6.0" height="1.0"/><rect x="-3.0" y="1.00" width="2.65" height="1.0"/><rect x="0.35" y="1.00" width="2.65" height="1.0"/></g><g transform="translate(8.55 18.3) rotate(56.31)"><rect x="-3.0" y="-2.00" width="6.0" height="1.0"/><rect x="-3.0" y="-0.50" width="2.65" height="1.0"/><rect x="0.35" y="-0.50" width="2.65" height="1.0"/><rect x="-3.0" y="1.00" width="6.0" height="1.0"/></g></g><rect width="36" height="24" fill="none" stroke="rgba(0,0,0,.15)"/></svg><span class="sr">한국어</span></a><a href="jci-en.html" hreflang="en" lang="en" title="English" aria-current="page"><svg viewBox="0 0 38 20" aria-hidden="true"><rect width="38" height="20" fill="#fff"/><g fill="#b22234"><rect y="0.000" width="38" height="1.538"/><rect y="3.077" width="38" height="1.538"/><rect y="6.154" width="38" height="1.538"/><rect y="9.231" width="38" height="1.538"/><rect y="12.308" width="38" height="1.538"/><rect y="15.385" width="38" height="1.538"/><rect y="18.462" width="38" height="1.538"/></g><rect width="15.2" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.30" cy="1.10" r=".42"/><circle cx="3.80" cy="1.10" r=".42"/><circle cx="6.30" cy="1.10" r=".42"/><circle cx="8.80" cy="1.10" r=".42"/><circle cx="11.30" cy="1.10" r=".42"/><circle cx="13.80" cy="1.10" r=".42"/><circle cx="2.55" cy="2.85" r=".42"/><circle cx="5.05" cy="2.85" r=".42"/><circle cx="7.55" cy="2.85" r=".42"/><circle cx="10.05" cy="2.85" r=".42"/><circle cx="12.55" cy="2.85" r=".42"/><circle cx="1.30" cy="4.60" r=".42"/><circle cx="3.80" cy="4.60" r=".42"/><circle cx="6.30" cy="4.60" r=".42"/><circle cx="8.80" cy="4.60" r=".42"/><circle cx="11.30" cy="4.60" r=".42"/><circle cx="13.80" cy="4.60" r=".42"/><circle cx="2.55" cy="6.35" r=".42"/><circle cx="5.05" cy="6.35" r=".42"/><circle cx="7.55" cy="6.35" r=".42"/><circle cx="10.05" cy="6.35" r=".42"/><circle cx="12.55" cy="6.35" r=".42"/><circle cx="1.30" cy="8.10" r=".42"/><circle cx="3.80" cy="8.10" r=".42"/><circle cx="6.30" cy="8.10" r=".42"/><circle cx="8.80" cy="8.10" r=".42"/><circle cx="11.30" cy="8.10" r=".42"/><circle cx="13.80" cy="8.10" r=".42"/><circle cx="2.55" cy="9.85" r=".42"/><circle cx="5.05" cy="9.85" r=".42"/><circle cx="7.55" cy="9.85" r=".42"/><circle cx="10.05" cy="9.85" r=".42"/><circle cx="12.55" cy="9.85" r=".42"/></g></svg><span class="sr">English</span></a></div><a class="btn" href="en.html#contact">Contact</a></div></div></header>
+
+
+<style>
+.top nav a[aria-current]{color:var(--white);box-shadow:inset 0 -1px 0 var(--white);padding-bottom:3px}
+.jh{background:var(--noir);color:var(--white);padding-bottom:0}
+.jh .eyebrow{font:italic 400 22px 'Cormorant Garamond',serif;color:var(--plat);margin:0 0 14px}
+.jh h1{font:300 clamp(40px,5vw,68px)/1.12 'Noto Serif KR',serif;letter-spacing:-.02em;margin:0;max-width:16em}
+.jh .sub{color:var(--soft);margin:22px 0 0;max-width:44em}
+.jh{position:relative;overflow:hidden}
+.jh .wrap{position:relative;z-index:1}
+.jbg{position:absolute;top:0;right:0;bottom:0;width:min(66%,1100px);background:url(img/jci-macao.webp) 62% 30%/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 30%,#000 62%),linear-gradient(180deg,#000 50%,transparent 82%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.55) 30%,#000 62%),linear-gradient(180deg,#000 50%,transparent 82%);mask-composite:intersect;opacity:.78}
+.jbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,11,.55),rgba(12,12,11,.1) 60%)}
+.jg{display:grid;grid-template-columns:minmax(0,1fr);max-width:640px;min-height:clamp(360px,38vw,520px);align-content:center}
+.jh h1{font-size:clamp(38px,4.2vw,60px)}
+.jh .vis{color:var(--white);font-size:17px;border-left:1px solid var(--plat);padding-left:18px;margin-top:22px}
+.jh .vis b{font-weight:400;color:var(--white);box-shadow:inset 0 -.45em 0 rgba(255,255,255,.12)}
+.jp{margin:0}
+.jp img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:60% 40%}
+.jp figcaption{margin-top:12px;font:italic 400 16px 'Cormorant Garamond',serif;color:var(--plat)}
+@media(max-width:900px){.jbg{width:100%;height:min(78vw,420px);bottom:auto;background-position:62% 25%;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%);opacity:.6}.jbg::after{background:linear-gradient(180deg,rgba(12,12,11,.1),rgba(12,12,11,.6))}.jg{min-height:0;padding-top:min(46vw,250px)}}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--hairD)}
+.path div{padding:24px 24px 28px 0;position:relative}
+.path div+div{padding-left:24px;border-left:1px solid var(--hairD)}
+.path b{display:block;font:300 clamp(30px,3vw,40px)/1 'Noto Serif KR',serif;letter-spacing:-.03em}
+.path span{display:block;margin-top:10px;font-size:14px;color:var(--soft)}
+.path em{font-style:normal;color:var(--white)}
+.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(36px,4vw,56px);position:relative;z-index:1}
+.hl article{background:rgba(20,20,19,.82);backdrop-filter:blur(6px);border:1px solid #3a3936;border-top:2px solid var(--white);padding:26px 26px 18px}
+.hl .he{margin:0 0 8px;font:italic 400 17px 'Cormorant Garamond',serif;color:var(--plat)}
+.hl h3{font:400 22px/1.35 'Noto Serif KR',serif;margin:0 0 16px}
+.hl h3 span{display:block;font:300 13px 'Noto Sans KR',sans-serif;letter-spacing:.04em;color:var(--soft);margin-top:4px}
+.hl ul{margin:0;padding:0;list-style:none;border-top:1px solid #3a3936}
+.hl li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2a2927;font-size:14px;color:var(--soft)}
+.hl li:last-child{border-bottom:0}
+.hl time{font:300 13px 'Noto Serif KR',serif;color:var(--plat)}
+.hl li.aw1{color:var(--white);font-weight:500}
+@media(max-width:900px){.hl{grid-template-columns:minmax(0,1fr)}}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--hairD)}
+.kpi div{padding:28px 20px 32px 0}
+.kpi div+div{padding-left:20px;border-left:1px solid var(--hairD)}
+.kpi .n{font:300 clamp(44px,4.6vw,64px)/1 'Noto Serif KR',serif;letter-spacing:-.03em}
+.kpi .n small{font:300 15px 'Noto Sans KR',sans-serif;color:var(--soft);margin-left:6px}
+.kpi p{margin:10px 0 0;font-size:14px;color:var(--plat)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tier{padding:0 28px;border-left:1px solid var(--hair)}
+.tier:first-child{padding-left:0;border-left:0}
+.tier .lat{font-size:18px;margin-bottom:4px}
+.tier h3{font-size:22px;padding-bottom:16px;border-bottom:1px solid var(--ink);margin-bottom:4px}
+.tier ol{margin:0;padding:0;list-style:none}
+.tier li{display:grid;grid-template-columns:5.6em minmax(0,1fr);align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14.5px;line-height:1.5}
+.tier time{font:300 13px 'Noto Serif KR',serif;color:var(--mute)}
+.tier li.k{font-weight:500}
+.tier li.k time{color:var(--ink)}
+.aw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.aw article{padding:24px 24px 26px 0;border-bottom:1px solid var(--hair)}
+.aw article:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--hair)}
+.aw time{font:300 13px 'Noto Serif KR',serif;color:var(--mute)}
+.aw h4{margin:8px 0 6px;font:400 18px/1.45 'Noto Serif KR',serif}
+.aw p{margin:0;font-size:13.5px;color:var(--mute)}
+.aw article.top1{background:var(--noir);color:var(--white);padding-left:24px}
+.aw article.top1 time,.aw article.top1 p{color:var(--plat)}
+.mx{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+.mx th,.mx td{padding:18px 16px;border-bottom:1px solid var(--hairD);text-align:left;vertical-align:middle}
+.mx thead th{font:italic 400 17px 'Cormorant Garamond',serif;color:var(--plat);border-bottom:1px solid var(--soft)}
+.mx thead th small{display:block;font:300 12.5px 'Noto Sans KR',sans-serif;font-style:normal;color:var(--soft);margin-top:2px}
+.mx tbody th{font:300 22px 'Noto Serif KR',serif;width:16%}
+.mx td.e{color:#55534e}
+.mx td b{font-weight:400;display:inline-flex;align-items:center;gap:8px}
+.mx td b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--white)}
+@media(max-width:900px){.path,.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.path div:nth-child(3),.kpi div:nth-child(3){padding-left:0;border-left:0}.tiers,.aw{grid-template-columns:minmax(0,1fr)}.tier{padding:0;border-left:0;margin-bottom:40px}.aw article{padding-left:0!important;border-left:0!important}.aw article.top1{padding-left:20px!important}}
+@media(max-width:640px){.mx thead{display:none}.mx,.mx tbody,.mx tr,.mx th,.mx td{display:block;width:auto}.mx tr{padding:14px 0;border-bottom:1px solid var(--hairD)}.mx th,.mx td{border:0;padding:4px 0}.mx td.e{display:none}.mx td::before{content:attr(data-k) "  ";color:var(--plat);font-size:13px}}
+</style>
+
+<section class="band jh"><div class="jbg" aria-hidden="true"></div><div class="wrap">
+<div class="jg">
+<div>
+<p class="eyebrow">Junior Chamber International</p>
+<h1>From local to global,<br>a journey with JCI</h1>
+<p class="sub">From the International Affairs Office of JCI Korea and the JCI Asia-Pacific Development Council, he will serve in 2027 as President of JCI Seoul Dongdaemun and as a JCI World Officer.</p>
+<p class="sub vis">Through JCI, he works alongside leaders around the world <b>for global development and world peace</b>.</p>
+</div>
+</div>
+<div class="hl">
+<article><p class="he">JCI APDC</p><h3>Asia-Pacific Development Council<span>APDC DO</span></h3><ul><li><time>2023~2024</time>APDC Development Officer</li><li><time>2025~2026</time>APDC Development Officer, second term</li><li class="aw1"><time>2024</time>Best APDC Development Officer Award</li></ul></article>
+<article><p class="he">JCI Committees</p><h3>JCI international committees<span>Committee · Commission</span></h3><ul><li><time>2024~2025</time>JVC Promotion Committee</li><li><time>2026</time>JCI Ethics Committee</li><li class="aw1"><time>2027</time>Skills Development Commission, World Officer</li></ul></article>
+<article><p class="he">Certified Trainer</p><h3>Certified JCI trainer<span>Area · National Trainer</span></h3><ul><li class="aw1"><time>2024</time>JCI Area Trainer certification</li><li><time>2024</time>JCI National Trainer certification</li><li><time>2025</time>JCI Korea 1st Trainer Development Course</li></ul></article>
+</div>
+</div></section>
+
+<section class="band dark" style="padding-top:clamp(40px,5vw,64px)"><div class="wrap">
+<div class="kpi">
+<div><p class="n" style="margin:0">10</p><p>International events in 8 countries and regions</p></div>
+<div><p class="n" style="margin:0">4</p><p>JCI Korea and JCI awards</p></div>
+<div><p class="n" style="margin:0">2</p><p>JCI National and Area Trainer certifications</p></div>
+<div><p class="n" style="margin:0">3</p><p>Levels of leadership: local, national, international</p></div>
+</div>
+</div></section>
+
+<section class="band light"><div class="wrap">
+<div class="head"><div><p class="lat">Roles</p><h2>Roles at every level</h2></div><p class="lede"><span>From the local chapter to international committees.</span><span>Each role led to the next.</span></p></div>
+<div class="tiers">
+<div class="tier"><p class="lat">Local</p><h3>JCI Seoul Dongdaemun</h3><ol>
+<li class="k"><time>2027</time><span>Local President</span></li>
+<li><time>2026</time><span>Vice President, External Affairs</span></li>
+<li><time>2025</time><span>Director, International Relations</span></li>
+</ol></div>
+<div class="tier"><p class="lat">National</p><h3>JCI Korea</h3><ol>
+<li class="k"><time>2026</time><span>Chair, International Awards &amp; PR Committee, International Affairs Office</span></li>
+<li><time>2025</time><span>Director, International Affairs Office</span></li>
+<li><time>2025</time><span>1st Trainer Development Course</span></li>
+<li><time>2024~2025</time><span>JVC Korea Ambassador</span></li>
+<li><time>2023~2024</time><span>Committee Member, International Affairs Office and Training Institute</span></li></ol></div>
+<div class="tier"><p class="lat">International</p><h3>Junior Chamber International</h3><ol>
+<li class="k"><time>2027</time><span>JCI Skills Development Commission (World Officer)</span></li>
+<li><time>2026</time><span>JCI Ethics Committee</span></li>
+<li><time>2025~2026</time><span>Asia-Pacific Development Council (APDC DO)</span></li>
+<li><time>2024~2025</time><span>JVC Promotion Committee</span></li>
+<li><time>2024</time><span>JCI National and Area Trainer certifications</span></li>
+<li><time>2023~2024</time><span>Asia-Pacific Development Council (APDC DO)</span></li></ol></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--stone)"><div class="wrap">
+<div class="head"><div><p class="lat">Awards</p><h2>Awards</h2></div><p class="lede"><span>From the national to the international stage,</span><span>recognition earned through the work.</span></p></div>
+<div class="aw">
+<article class="top1"><time>2024</time><h4>Best APDC Development Officer Award</h4><p>JCI</p></article>
+<article><time>2023</time><h4>International Affairs Super Hero Award</h4><p>Director General, JCI Korea International Affairs</p></article>
+<article><time>2023</time><h4>Annual Award for Outstanding Committee Member</h4><p>JCI Korea</p></article>
+<article><time>2022</time><h4>Outstanding Trainee Award</h4><p>JCI Korea</p></article>
+</div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+<div class="head"><div><p class="lat">International Events</p><h2>International events</h2></div><p class="lede"><span>10 events in four years, across 8 countries and regions in Asia.</span><span>Representing Korea at World Congresses and ASPAC conferences.</span></p></div>
+<table class="mx">
+<thead><tr><th></th><th>World Congress</th><th>ASPAC</th><th>Senate Golf</th><th>APDC Training</th></tr></thead>
+<tbody>
+<tr><th>2026</th><td data-k="World Congress"><b>Clark, Philippines</b></td><td data-k="ASPAC"><b>Niigata, Japan</b></td><td data-k="Senate Golf"><b>Malaysia</b></td><td class="e">–</td></tr>
+<tr><th>2025</th><td class="e">–</td><td class="e">–</td><td class="e">–</td><td data-k="APDC Training"><b>Taichung, Taiwan</b></td></tr>
+<tr><th>2024</th><td data-k="World Congress"><b>Taoyuan, Taiwan</b></td><td data-k="ASPAC"><b>Siem Reap, Cambodia</b></td><td data-k="Senate Golf"><b>Macao</b></td><td class="e">–</td></tr>
+<tr><th>2023</th><td class="e">–</td><td data-k="ASPAC"><b>Jakarta, Indonesia</b></td><td data-k="Senate Golf"><b>Taiwan</b></td><td data-k="APDC Training"><b>Mongolia</b></td></tr>
+</tbody></table>
+<p style="margin:56px 0 0"><a class="btn" href="en.html">Back to profile</a></p>
+</div></section>
+<script>
+{const S=[...document.querySelectorAll('body>section,body>footer')],H=()=>document.querySelector('.top').offsetHeight;document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{if(a.hasAttribute('aria-current')){e.preventDefault();return}e.preventDefault();const y=scrollY+H();let i=0;S.forEach((s,k)=>{if(s.offsetTop<=y)i=k});const s=S[i],f=Math.max(0,Math.min(1,(y-s.offsetTop)/s.offsetHeight));location.href=a.getAttribute('href')+'#pos='+i+':'+f.toFixed(4)}));const m=location.hash.match(/^#pos=(\d+):([\d.]+)$/);if(m){const go=()=>{const s=S[+m[1]];if(s)scrollTo(0,Math.max(0,s.offsetTop+(+m[2])*s.offsetHeight-H()))};history.replaceState(null,'',location.pathname+location.search);go();if(document.fonts)document.fonts.ready.then(go);addEventListener('load',go,{once:true})}}
+</script>
+</body></html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dr. Yubin Kim">
+<script>if(/^#pos=/.test(location.hash))document.documentElement.classList.add('sw')</script>
+<style>html.sw body{animation:swfade .35s ease}@keyframes swfade{from{opacity:0}}html.sw{scroll-behavior:auto}</style>
+<title>Dr. Yubin Kim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<style>
+/* VOICE a private profile from a fine maison: quiet, exact, nothing loud
+   IDEA the house's printed portfolio: black cover, hairline rules, serif figures like a watch spec sheet
+   PICTURE black portrait cover with the name set large, then a monochrome record of 2009 to 2026 at true scale
+   COLOUR one fixed palette: noir #0c0c0b, white, stone #f2f1ee, platinum #a7a6a2 hairlines
+   TYPE Cormorant Garamond for Latin and numerals, Noto Serif KR for titles, Noto Sans KR light for text
+   LAYOUT laptop: portrait 5 / name 7 on black, figure row under a hairline; phone: portrait, name, figures in two columns */
+:root{color-scheme:light;--noir:#0c0c0b;--ink:#141413;--white:#ffffff;--stone:#f2f1ee;--plat:#a7a6a2;--mute:#5f5e5a;--hair:#d9d7d1;--hairD:#2e2d2a;--soft:#c9c7c1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;margin:0;background:var(--white);color:var(--ink);font:300 16px/1.75 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Noto Serif KR',serif;font-weight:400;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,3.4vw,42px);line-height:1.2}
+.lat{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:20px;color:var(--mute);margin:0 0 10px;letter-spacing:.01em}
+.band{padding-block:clamp(48px,7vw,112px);padding-left:max(6vw,18px);padding-right:max(6vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lede{color:var(--mute);margin:14px 0 0;max-width:60ch}
+.lede span{display:block;text-wrap:balance}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--hair);margin-bottom:40px}
+.dark .head{border-color:var(--hairD)}
+@media(min-width:761px){.head{align-items:start}.head .lede{margin-top:47px;text-align:right;justify-self:end}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 24px;border:1px solid currentColor;background:transparent;color:inherit;font:400 14.5px/1 'Noto Sans KR',sans-serif;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.btn.fill{background:var(--white);color:var(--noir);border-color:var(--white)}
+.btn:hover{background:var(--white);color:var(--noir)}
+.light .btn:hover,.btn.ink:hover{background:var(--noir);color:var(--white)}
+.btn:focus-visible{outline:1px solid var(--plat);outline-offset:3px}
+.dark{background:var(--noir);color:var(--white)}
+.dark .lat,.dark .lede{color:var(--soft)}
+.dock{display:none}
+@media(max-width:760px){
+.dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:rgba(12,12,11,.96);backdrop-filter:blur(8px);border-top:1px solid var(--hairD)}
+.dock a,.dock button{min-height:48px;font-size:15px;color:var(--white);border-color:#55534e}
+.dock .fill{background:var(--white);color:var(--noir);border-color:var(--white)}
+body{padding-bottom:76px}
+.cl b{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,.fig .n,.pc h3 strong,.miles b,.ticks,.facts time,.pc li time,.cl b{font-variant-numeric:lining-nums}
+.fig .n,.pc h3 strong,.miles b,.cl b{font-family:'Noto Serif KR',serif!important;font-weight:300!important;letter-spacing:-.03em}
+.ticks,.facts time,.pc li time{font-family:'Noto Serif KR',serif!important;font-style:normal!important;font-size:13px!important;font-weight:300!important}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(12,12,11,.94);backdrop-filter:blur(8px);color:var(--white);border-bottom:1px solid var(--hairD)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(6vw,18px)}
+.mono{font:500 22px/1 'Cormorant Garamond',serif;letter-spacing:.06em}
+.top nav{display:flex;gap:28px;font-size:13.5px;letter-spacing:.04em;color:var(--soft)}
+.top nav a{color:inherit;text-decoration:none}
+.top nav a:hover{color:var(--white)}
+.top .btn{min-height:38px;padding:0 18px;font-size:13px}
+@media(max-width:820px){.top nav{display:none}}
+.tr{display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:#1b1b1a;border:1px solid var(--hairD)}
+.lang a{display:flex;align-items:center;justify-content:center;width:46px;height:32px;border-radius:7px;opacity:.5;transition:opacity .2s,background .2s}
+.lang a:hover{opacity:.85}
+.lang a[aria-current]{background:#3b3a37;opacity:1}
+.lang svg{display:block;width:24px;height:16px;border-radius:2px}
+.lang .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:520px){.top .btn{display:none}.lang a{width:42px;height:30px}}
+
+.hero{background:radial-gradient(120% 90% at 28% 70%,#f6f4f0 0%,#ebe7e1 45%,#ddd7cf 100%);color:var(--ink);padding-top:0;padding-bottom:0;overflow:hidden}
+.hg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0;align-items:stretch;min-height:min(86svh,760px)}
+.nm{padding:clamp(48px,7vw,104px) 0 clamp(48px,6vw,88px) clamp(32px,5vw,72px);align-self:center;position:relative;z-index:1}
+.nm .lat{font-size:24px;color:#5a534c}
+.nm h1{font-size:clamp(42px,4.8vw,64px);line-height:1;font-weight:300;letter-spacing:.02em}
+.nm .t{font:400 clamp(19px,1.9vw,23px)/1.5 'Noto Serif KR',serif;margin:22px 0 18px}
+.nm .d{color:#3f3a35;max-width:33em;margin:0 0 30px}
+.hero .btn{color:var(--ink)}
+.hero .btn.fill{background:var(--noir);color:var(--white);border-color:var(--noir)}
+.hero .btn:hover{background:var(--noir);color:var(--white)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px;border-top:1px solid #a99f94}
+.roles p{margin:0;padding:12px 0;border-bottom:1px solid #a99f94;font-size:14px;color:#3f3a35}
+.roles p:nth-child(odd){padding-right:16px}
+.roles a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.roles a:hover{color:var(--ink)}
+.ph{position:relative;order:-1;margin:0;align-self:stretch;container-type:size}
+.ph img{position:absolute;bottom:0;right:calc(16px - clamp(32px,5vw,72px));display:block;height:calc((min(calc((100cqh - clamp(48px,7vw,104px) - 30px) / .85),calc((100cqw + clamp(32px,5vw,72px) - 16px + (100vw - min(1180px, 100vw - 2 * max(6vw,18px))) / 4) * 1.15)) + min(100cqw,560px) * 1.1505) / 2);width:auto;max-width:none;filter:drop-shadow(0 18px 30px rgba(60,50,40,.16))}
+.ph figcaption{position:absolute;left:0;bottom:24px;font:italic 400 16px 'Cormorant Garamond',serif;color:#6b635a}
+.figband{padding-top:0;padding-bottom:clamp(40px,5vw,72px)}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.fig{padding:40px 20px 4px;border-left:1px solid var(--hairD)}
+.fig:first-child{border-left:0;padding-left:0}
+.fig .n{font:400 clamp(48px,5.4vw,72px)/1 'Cormorant Garamond',serif;letter-spacing:-.02em;white-space:nowrap}
+.fig .n small{font:300 15px 'Noto Sans KR',sans-serif;margin-left:6px;color:var(--soft)}
+.fig b{display:block;font:400 15px/1.4 'Noto Serif KR',serif;margin-top:12px}
+.fig span{display:block;font-size:13px;color:var(--plat);line-height:1.55;margin-top:6px}
+@media(max-width:980px){.hg{grid-template-columns:minmax(0,1fr);min-height:0}.ph{order:-1;height:auto;margin:0;padding-top:28px;align-self:stretch;border-bottom:1px solid #c9c1b6;display:flex;justify-content:center;container-type:normal}.ph img{position:static;height:auto;width:82%;max-width:380px}.ph figcaption{left:auto;right:0;bottom:16px}.nm{padding-top:36px;padding-left:0}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}.fig:nth-child(4){border-left:0;padding-left:0}}
+@media(max-width:560px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{border-left:0;padding-left:0;border-top:1px solid var(--hairD)}.fig:nth-child(even){padding-left:16px;border-left:1px solid var(--hairD)}.roles{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top"><div class="wrap"><span class="mono">Yubin Kim, Ph.D.</span><nav><a href="#expertise">Expertise</a><a href="#los">Lab-on-a-School</a><a href="#record">Career</a><a href="#proof">Credentials</a><a href="jci-en.html">JCI</a><a href="#refer">Referrals</a></nav><div class="tr"><div class="lang" role="group" aria-label="Language"><a href="index.html" hreflang="ko" lang="ko" title="한국어"><svg viewBox="0 0 36 24" aria-hidden="true"><rect width="36" height="24" fill="#fff"/><g transform="rotate(33.69 18 12)"><circle cx="18" cy="12" r="6" fill="#0047a0"/><path d="M12 12a6 6 0 0 1 12 0a3 3 0 0 0-6 0a3 3 0 0 1-6 0z" fill="#cd2e3a"/></g><g fill="#111"><g transform="translate(8.55 5.7) rotate(-56.31)"><rect x="-3.0" y="-2.00" width="6.0" height="1.0"/><rect x="-3.0" y="-0.50" width="6.0" height="1.0"/><rect x="-3.0" y="1.00" width="6.0" height="1.0"/></g><g transform="translate(27.45 18.3) rotate(-56.31)"><rect x="-3.0" y="-2.00" width="2.65" height="1.0"/><rect x="0.35" y="-2.00" width="2.65" height="1.0"/><rect x="-3.0" y="-0.50" width="2.65" height="1.0"/><rect x="0.35" y="-0.50" width="2.65" height="1.0"/><rect x="-3.0" y="1.00" width="2.65" height="1.0"/><rect x="0.35" y="1.00" width="2.65" height="1.0"/></g><g transform="translate(27.45 5.7) rotate(56.31)"><rect x="-3.0" y="-2.00" width="2.65" height="1.0"/><rect x="0.35" y="-2.00" width="2.65" height="1.0"/><rect x="-3.0" y="-0.50" width="6.0" height="1.0"/><rect x="-3.0" y="1.00" width="2.65" height="1.0"/><rect x="0.35" y="1.00" width="2.65" height="1.0"/></g><g transform="translate(8.55 18.3) rotate(56.31)"><rect x="-3.0" y="-2.00" width="6.0" height="1.0"/><rect x="-3.0" y="-0.50" width="2.65" height="1.0"/><rect x="0.35" y="-0.50" width="2.65" height="1.0"/><rect x="-3.0" y="1.00" width="6.0" height="1.0"/></g></g><rect width="36" height="24" fill="none" stroke="rgba(0,0,0,.15)"/></svg><span class="sr">한국어</span></a><a href="en.html" hreflang="en" lang="en" title="English" aria-current="page"><svg viewBox="0 0 38 20" aria-hidden="true"><rect width="38" height="20" fill="#fff"/><g fill="#b22234"><rect y="0.000" width="38" height="1.538"/><rect y="3.077" width="38" height="1.538"/><rect y="6.154" width="38" height="1.538"/><rect y="9.231" width="38" height="1.538"/><rect y="12.308" width="38" height="1.538"/><rect y="15.385" width="38" height="1.538"/><rect y="18.462" width="38" height="1.538"/></g><rect width="15.2" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.30" cy="1.10" r=".42"/><circle cx="3.80" cy="1.10" r=".42"/><circle cx="6.30" cy="1.10" r=".42"/><circle cx="8.80" cy="1.10" r=".42"/><circle cx="11.30" cy="1.10" r=".42"/><circle cx="13.80" cy="1.10" r=".42"/><circle cx="2.55" cy="2.85" r=".42"/><circle cx="5.05" cy="2.85" r=".42"/><circle cx="7.55" cy="2.85" r=".42"/><circle cx="10.05" cy="2.85" r=".42"/><circle cx="12.55" cy="2.85" r=".42"/><circle cx="1.30" cy="4.60" r=".42"/><circle cx="3.80" cy="4.60" r=".42"/><circle cx="6.30" cy="4.60" r=".42"/><circle cx="8.80" cy="4.60" r=".42"/><circle cx="11.30" cy="4.60" r=".42"/><circle cx="13.80" cy="4.60" r=".42"/><circle cx="2.55" cy="6.35" r=".42"/><circle cx="5.05" cy="6.35" r=".42"/><circle cx="7.55" cy="6.35" r=".42"/><circle cx="10.05" cy="6.35" r=".42"/><circle cx="12.55" cy="6.35" r=".42"/><circle cx="1.30" cy="8.10" r=".42"/><circle cx="3.80" cy="8.10" r=".42"/><circle cx="6.30" cy="8.10" r=".42"/><circle cx="8.80" cy="8.10" r=".42"/><circle cx="11.30" cy="8.10" r=".42"/><circle cx="13.80" cy="8.10" r=".42"/><circle cx="2.55" cy="9.85" r=".42"/><circle cx="5.05" cy="9.85" r=".42"/><circle cx="7.55" cy="9.85" r=".42"/><circle cx="10.05" cy="9.85" r=".42"/><circle cx="12.55" cy="9.85" r=".42"/></g></svg><span class="sr">English</span></a></div><a class="btn" href="#contact">Contact</a></div></div></header>
+
+<section class="band hero"><div class="wrap">
+<div class="hg">
+<div class="nm">
+<p class="lat">Scientist, Venture CEO, Educator</p>
+<h1>Dr. Yubin Kim</h1>
+<p class="t">An engineering Ph.D. who turns AI, R&amp;D and patents into business</p>
+<p class="d">From papers and patents in the lab to founding a venture that led government R&amp;D and commercialization. Today he mentors student research at Lab-on-a-School toward Ivy League–level admissions and builds custom AI systems for businesses.</p>
+<div class="acts"><a class="btn fill" href="tel:+821099638264">+82 10-9963-8264</a><a class="btn" href="mailto:luckydbqls@gmail.com">luckydbqls@gmail.com</a></div>
+<div class="roles"><p>Ph.D. in Chemical Engineering, UNIST</p><p>Global Ph.D. Fellowship (National Science Scholar)</p><p>Head of Research Education, Lab-on-a-School</p><p><a href="jci-en.html">JCI World Officer →</a></p><p>Advisory Member, Ulsan Free Economic Zone</p><p>CEO, education venture company</p></div>
+</div>
+<figure class="ph"><img src="img/cut.webp" alt="Dr. Yubin Kim in a lab coat"><figcaption>Dr. Yubin Kim</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band dark figband"><div class="wrap">
+<div class="figs">
+<div class="fig"><p class="n" style="margin:0">20<small>+</small></p><b>Custom business systems</b><span>Biotech, materials, education, tax and patent firms</span></div>
+<div class="fig"><p class="n" style="margin:0">11</p><b>Government R&amp;D projects</b><span>Ministries of SMEs, Science &amp; ICT, Environment</span></div>
+<div class="fig"><p class="n" style="margin:0">10</p><b>Patents</b><span>AI prediction, new materials, lab-on-a-disc</span></div>
+<div class="fig"><p class="n" style="margin:0">12</p><b>Startup competition awards</b><span>Incl. Minister of the Interior and Safety Award</span></div>
+<div class="fig"><p class="n" style="margin:0">7</p><b>SCI journal papers</b><span>13 international conference talks</span></div>
+</div>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.svc article{padding:0 28px 8px;border-left:1px solid var(--hair)}
+.svc article:first-child{padding-left:0;border-left:0}
+.svc .lat{font-size:18px}
+.svc h3{font-size:21px;line-height:1.45;margin-bottom:14px}
+.svc p.x{margin:0 0 18px;color:var(--mute);font-size:15px}
+.svc ul{margin:0;padding:0;list-style:none;font-size:14.5px;border-top:1px solid var(--hair)}
+.svc li{padding:10px 0;border-bottom:1px solid var(--hair)}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}.svc article:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}.svc article{padding-left:0;border-left:0}}
+</style>
+<section class="band light" id="expertise"><div class="wrap">
+<div class="head"><div><p class="lat">Expertise</p><h2>What I can do for you</h2></div><p class="lede"><span>Not consulting that ends with a report.</span><span>With a scientist’s rigor and a founder’s drive, I deliver results that actually run.</span></p></div>
+<div class="svc">
+<article><p class="lat">AI Systems</p><h3>Scattered business data, one integrated system</h3><p class="x">Custom systems built to last, starting from how your data is structured on the ground.</p><ul><li>Daily site reports, approvals, cost dashboards</li><li>Management accounting, sales and CRM automation</li><li>AI organizes, people confirm</li></ul></article>
+<article><p class="lat">R&amp;D Funding</p><h3>Government projects, from planning to commercialization</h3><p class="x">Backed by hands-on experience leading projects for three Korean ministries.</p><ul><li>Business and R&amp;D proposal planning</li><li>Project execution and performance management</li><li>Venture and R&amp;D department certification</li></ul></article>
+<article><p class="lat">Intellectual Property</p><h3>Patent strategy that protects technology and creates value</h3><p class="x">As the inventor on 10 patents, I design research direction and IP together.</p><ul><li>Patent-driven R&amp;D direction</li><li>Prior-art search and strategy reports</li><li>Filing support with patent attorneys</li></ul></article>
+<article><p class="lat">Venture Advisory</p><h3>Tech startups for researchers, from design to growth</h3><p class="x">Working alongside professors, Ph.D.s and tech founders through each stage.</p><ul><li>Business models, investment and guarantee readiness</li><li>Pitch coaching for competitions and demo days</li><li>Education and research program design</li></ul></article>
+</div>
+</div></section>
+
+<style>
+.los{background:var(--stone)}
+.lg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.lphoto{display:block;width:100%;aspect-ratio:1100/798;object-fit:cover;margin:0 0 28px}
+.lfig{margin:0 0 clamp(40px,5vw,64px)}
+.lfig img{display:block;width:100%;height:auto;aspect-ratio:1500/793;object-fit:cover}
+.lfig figcaption{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;padding-top:14px;border-bottom:1px solid var(--hair);padding-bottom:14px;font-size:14px;color:var(--mute)}
+.lfig figcaption span{font:italic 400 18px 'Cormorant Garamond',serif;color:var(--ink)}
+@media(max-width:600px){.lfig figcaption{grid-template-columns:minmax(0,1fr)}}
+.lq{font:400 clamp(22px,2.4vw,30px)/1.55 'Noto Serif KR',serif;margin:0 0 28px}
+.lp{color:var(--mute);margin:0 0 28px}
+.facts{margin:0;padding:0;list-style:none;border-top:1px solid var(--hair)}
+.facts li{display:grid;grid-template-columns:6.5em minmax(0,1fr);align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--hair);font-size:14.5px}
+.facts time{font:italic 500 17px/1.4 'Cormorant Garamond',serif;color:var(--mute);white-space:nowrap}
+.prog{display:grid;gap:0;border-top:1px solid var(--ink)}
+.prog article{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);align-items:center;gap:24px;padding:26px 0;border-bottom:1px solid var(--hair)}
+.prog .lat{font-size:17px;margin:0 0 4px}
+.prog h3{font-size:24px}
+.prog p{margin:0;color:var(--mute);font-size:15px}
+.prog p b{font-weight:500;color:var(--ink)}
+.ip{display:flex;flex-wrap:wrap;align-items:flex-start;align-self:start;gap:10px;margin-top:28px}
+.web{margin-top:24px;align-self:start;justify-self:start}
+.url{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.ip span{border:1px solid var(--hair);background:var(--white);padding:8px 16px;font-size:13.5px}
+@media(max-width:900px){.lg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.prog article{grid-template-columns:minmax(0,1fr);gap:8px}.facts li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band los" id="los"><div class="wrap">
+<div class="head"><div><p class="lat">Lab-on-a-School</p><h2>Lab-on-a-School, a premium education venture</h2></div><p class="lede"><span>In the age of AI, memorizing answers is no longer enough.</span><span>Lab-on-a-School brings the future of learning into schools first, where students ask their own questions and research their own answers.</span></p></div>
+<figure class="lfig"><img src="img/conf.jpg" alt="Students holding certificates with parents and instructors at The Admission Narrative Conference"><figcaption><span>The Admission Narrative Conference</span>Students who completed the Narrative program presented their own stories to their parents and received certificates.</figcaption></figure>
+<div class="lg">
+<div>
+<p class="lq">Research education, taught by a Ph.D., inside the school.</p>
+<p class="lp">In partnership with Cornerstone Collegiate Academy of Seoul (CCAS), an international school, we run classes and programs on campus. Students build scientific thinking in regular electives, and those who want more continue into research paper, project and career design programs. Students mentored this way have gone on to Ivy League–level universities.</p>
+<ul class="facts">
+<li><time>2022</time><span>Two copyrights for advanced science education materials; patent filed for a carbon quantum dot lab education system</span></li>
+<li><time>Aug 2024</time><span>Science Ensemble launched as a regular elective at CCAS</span></li>
+<li><time>Dec 2024</time><span>Science Ensemble Conference, a middle and high school science poster session</span></li>
+<li><time>2025</time><span>Partnerships signed with four education institutions</span></li>
+<li><time>Now</time><span>Teaching Science Ensemble for grades 8 and 9</span></li>
+</ul>
+</div>
+<div class="prog">
+<article><div><p class="lat">Thesis</p><h3>Research Paper</h3></div><p>Students form a research question from their own interests, then work through literature review and analysis <b>all the way to submission to a high school journal</b>.</p></article>
+<article><div><p class="lat">Narrative</p><h3>Narrative</h3></div><p>In three weeks, students start from their interests to build <b>a three-year activity roadmap for grades 9 to 11</b> and a one-minute personal narrative, then present it to their parents.</p></article>
+<article><div><p class="lat">Project</p><h3>Passion Project</h3></div><p>We <b>design, match and mentor</b> a project tailored to each student, creating deep work that stands out in an application.</p></article>
+<div class="ip"><span>Ivy League–level admissions</span><span>Taught by Ph.D.s</span><span>Run inside schools</span><span>Research for US admissions</span></div>
+<a class="btn ink web" href="https://labonaschool.com" target="_blank" rel="noopener">Visit Lab-on-a-School <span aria-hidden="true">↗</span></a>
+<p class="url">labonaschool.com</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.chap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:-40px}
+.chap article{padding:36px 32px 8px;border-left:1px solid var(--hairD)}
+.chap article:first-child{padding-left:0;border-left:0}
+.chap .cn{margin:0;font:italic 400 18px 'Cormorant Garamond',serif;color:var(--plat)}
+.chap .cy{margin:6px 0 18px;font:300 clamp(34px,3.6vw,48px)/1.1 'Noto Serif KR',serif;letter-spacing:-.03em}
+.chap h3{font-size:22px;margin-bottom:10px}
+.chap .cd{margin:0 0 22px;font-size:14.5px;color:var(--soft)}
+.chap ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--hairD)}
+.chap li{padding:11px 0;border-bottom:1px solid var(--hairD);font-size:14px}
+.miles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--hairD)}
+.miles div{padding:22px 22px 0 0}
+.miles div+div{padding-left:22px;border-left:1px solid var(--hairD)}
+.miles b{font:400 26px/1 'Cormorant Garamond',serif;display:block;margin-bottom:10px}
+.miles p{margin:0;font-size:14px;color:var(--soft)}
+@media(max-width:860px){.miles{grid-template-columns:repeat(2,minmax(0,1fr))}.miles div:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:900px){.chap{grid-template-columns:minmax(0,1fr)}.chap article{padding:32px 0 8px;border-left:0}.chap article+article{border-top:1px solid var(--hairD);margin-top:24px}}
+@media(max-width:560px){.ticks span:nth-child(even){display:none}.miles{grid-template-columns:minmax(0,1fr)}.miles div+div{padding-left:0;border-left:0}}
+</style>
+<section class="band dark" id="record"><div class="wrap">
+<div class="head"><div><p class="lat">Record, 2009 to 2026</p><h2>From research to ventures, from ventures to education and AI</h2></div><p class="lede"><span>Ten years of research, seven years of building companies.</span><span>That experience now drives my work in education and AI.</span></p></div>
+<div class="chap">
+<article><p class="cn">I. Research</p><p class="cy">2009 – 2019</p><h3>Researcher</h3><p class="cd">From B.S. to Ph.D. at UNIST, researching lab-on-a-disc systems and water analysis.</p><ul><li>Ph.D. in Chemical Engineering, B.S. with honors, UNIST</li><li>Global Ph.D. Fellowship, National Science Scholar</li><li>7 SCI papers, 13 international conference talks</li></ul></article>
+<article><p class="cn">II. Venture</p><p class="cy">2019 – Now</p><h3>Founder</h3><p class="cd">Founded a venture on his research and grew it into environmental AI, new materials and hydrogen.</p><ul><li>Founder and CEO of a venture company</li><li>11 government R&amp;D projects, 10 patents</li><li>12 startup awards, KODIT First Penguin</li></ul></article>
+<article><p class="cn">III. Education &amp; AI</p><p class="cy">2024 – Now</p><h3>Educator, AI builder</h3><p class="cd">Bringing research experience to student education and to companies’ AI transformation.</p><ul><li>Lab-on-a-School, regular classes at CCAS</li><li>20+ custom business systems built</li><li>JCI World Officer</li></ul></article>
+</div>
+</div></section>
+
+<style>
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.pc{padding:0 28px;border-left:1px solid var(--hair)}
+.pc:first-child{padding-left:0;border-left:0}
+.pc h3{display:flex;align-items:baseline;gap:12px;font-size:19px;padding-bottom:16px;border-bottom:1px solid var(--ink);margin-bottom:6px}
+.pc h3 strong{font:400 44px/1 'Cormorant Garamond',serif}
+.pc ol{margin:0;padding:0;list-style:none}
+.pc li{display:grid;grid-template-columns:3.4em minmax(0,1fr);align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:14px;line-height:1.5}
+.pc li time{font:italic 500 16px/1.4 'Cormorant Garamond',serif;color:var(--mute)}
+.pc li small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:48px}
+.certs span{border:1px solid var(--hair);padding:9px 16px;font-size:13.5px}
+.pubs{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;border-top:1px solid var(--ink);padding-top:24px}
+.pubs h3{font-size:19px}
+.pubs ul{margin:0;padding:0;list-style:none}
+.pubs li{padding:10px 0;border-bottom:1px solid var(--hair);font:400 17px/1.45 'Cormorant Garamond',serif}
+.pubs i{color:var(--mute)}
+.pubs li span{font:300 13px 'Noto Sans KR',sans-serif;color:var(--mute)}
+@media(max-width:980px){.pg{grid-template-columns:minmax(0,1fr);row-gap:48px}.pc{padding-left:0;border-left:0}.pubs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band light" id="proof"><div class="wrap">
+<div class="head"><div><p class="lat">Credentials</p><h2>The record behind the numbers</h2></div><p class="lede"><span>Proven by results, not words.</span><span>Every step so far is the foundation for the next challenge.</span></p></div>
+<div class="pg">
+<div class="pc"><h3><strong>11</strong>Government R&amp;D projects</h3><ol id="pjList"></ol></div>
+<div class="pc"><h3><strong>12</strong>Startup competition awards</h3><ol id="awList"></ol></div>
+<div class="pc"><h3><strong>10</strong>Patents</h3><ol id="ptList"></ol></div>
+</div>
+<div class="certs"><span>Global Ph.D. Fellowship, National Science Scholar (2013)</span><span>Certified venture company</span><span>ISO 9001 quality management</span><span>Accredited R&amp;D department</span><span>KODIT First Penguin</span><span>Ulsan Legend 50 company</span><span>K-water partner startup</span><span>Defense venture partner company</span></div>
+<div class="pubs"><div><p class="lat">Selected Papers</p><h3>Selected papers</h3></div><ul>
+<li>Rapid and Automated Quantification of Microalgal Lipids on a Spinning Disc. <i>Analytical Chemistry</i>, 2015 <span>First author</span></li>
+<li>Lab-on-a-disc for Simultaneous Determination of Total Phenolic Content and Antioxidant Activity in Beverage Samples. <i>Lab on a Chip</i>, 2016 <span>Co-first author</span></li>
+<li>Lab-on-a-disc for Simultaneous Determination of Nutrients in Water. <i>Analytical Chemistry</i>, 2013</li>
+<li>Centrifugal Microfluidic System for a Fully Automated N-fold Serial Dilution. <i>Sensors and Actuators B</i>, 2018</li>
+<li>Prediction of Algal Bloom in Nakdong River, Korea using LSTM. <i>IEEE IWIS</i>, 2020 <span>AI paper</span></li>
+</ul></div>
+</div></section>
+
+<style>
+.refer{background:var(--stone)}
+.rg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.rl{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.rl li{display:grid;grid-template-columns:2.4em minmax(0,1fr);align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--hair)}
+.rl i{font:italic 400 24px/1.1 'Cormorant Garamond',serif;color:var(--mute)}
+.rl b{display:block;font:400 17px/1.5 'Noto Serif KR',serif}
+.rl span{color:var(--mute);font-size:14px}
+.pitch{background:var(--noir);color:var(--white);padding:clamp(24px,3vw,40px)}
+.pitch .lat{color:var(--plat)}
+.pitch h3{font-size:21px;margin-bottom:18px}
+.pitch p.q{font:400 16px/1.85 'Noto Serif KR',serif;margin:0 0 26px;color:#ecebe8}
+.pitch .note{font-size:13px;color:var(--plat);margin:16px 0 0}
+@media(max-width:880px){.rg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band refer" id="refer"><div class="wrap">
+<div class="head"><div><p class="lat">Referrals</p><h2>Who to introduce</h2></div><p class="lede"><span>If you hear any of these concerns, please connect us.</span><span>In the first conversation, I map out where to start.</span></p></div>
+<div class="rg">
+<ul class="rl">
+<li><i>i.</i><div><b>SME owners running operations on spreadsheets, chat apps and paper</b><span>Companies whose numbers are scattered and take hours to reconcile every month</span></div></li>
+<li><i>ii.</i><div><b>Tech companies preparing for government grants</b><span>A strong idea, but unsure how to write the proposal or structure the project</span></div></li>
+<li><i>iii.</i><div><b>Companies with patents they are not using</b><span>Registered, but never tied to research direction or revenue</span></div></li>
+<li><i>iv.</i><div><b>Professors, Ph.D.s and researchers considering a startup</b><span>People who want to turn research into a company and a product</span></div></li>
+<li><i>v.</i><div><b>Parents of international school students preparing for US admissions</b><span>Families wondering how to start research, papers or projects</span></div></li>
+</ul>
+<div class="pitch">
+<p class="lat">For your introduction</p>
+<h3>How to introduce me</h3>
+<p class="q" id="pitchText">I’d like to introduce Dr. Yubin Kim, an engineering Ph.D. from UNIST and a Global Ph.D. Fellowship recipient (National Science Scholar). A tech founder with 10 patents and 11 government R&amp;D projects, and CEO of an education venture, he has mentored international school students at Lab-on-a-School into Ivy League–level universities and has rebuilt the workflows of more than 20 organizations as custom AI systems. If you are thinking about operations, government projects, patents or your child’s research, he is worth a conversation. Phone +82 10-9963-8264, luckydbqls@gmail.com</p>
+<button class="btn fill" id="copyBtn" type="button">Copy introduction</button>
+<p class="note">Ready to paste into a message or email.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.foot .fg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end}
+.foot h2{font-size:clamp(24px,3.1vw,39px);font-weight:300}
+.foot .lede{margin-top:16px}
+.cl{border-top:1px solid var(--hairD)}
+.cl div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid var(--hairD)}
+.cl span{display:block;font:italic 400 16px 'Cormorant Garamond',serif;color:var(--plat)}
+.cl b{display:block;font:400 clamp(15px,1.8vw,21px)/1.2 'Cormorant Garamond',serif;letter-spacing:.01em;white-space:nowrap}
+.cl .btn{min-height:40px;padding:0 18px;font-size:13px}
+.fine{margin:56px 0 0;padding-top:20px;border-top:1px solid var(--hairD);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--plat)}
+.fine .mono{font-size:18px;color:var(--white)}
+@media(max-width:780px){.foot .fg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band dark foot" id="contact"><div class="wrap">
+<div class="fg">
+<div><p class="lat">Contact</p><h2>Get in touch</h2><p class="lede"><span>Operations, government projects, patents, or your child’s research.</span><span>We’ll map out the first steps on our first call.</span></p></div>
+<div class="cl">
+<div><div style="padding:0;border:0"><span>Telephone</span><b>+82 10-9963-8264</b></div><button class="btn" type="button" data-copy="+82 10-9963-8264">Copy</button></div>
+<div><div style="padding:0;border:0"><span>E-mail</span><b>luckydbqls@gmail.com</b></div><button class="btn" type="button" data-copy="luckydbqls@gmail.com">Copy</button></div>
+<div><div style="padding:0;border:0"><span>Lab-on-a-School</span><b>labonaschool.com</b></div><a class="btn" href="https://labonaschool.com" target="_blank" rel="noopener">Visit</a></div>
+</div>
+</div>
+<div class="fine"><span class="mono">Yubin Kim, Ph.D.</span><span>Achievements on this page are based on his CV and company records.</span></div>
+</div></footer>
+
+<nav class="dock" aria-label="Quick contact"><a class="btn fill" href="tel:+821099638264">Call</a><button class="btn" type="button" id="dockCopy">Copy intro</button></nav>
+
+<script>
+{
+const Y0=2009,Y1=2027;
+const pct=d=>{const [y,m]=d.split('-').map(Number);return Math.min(100,Math.max(0,((y+(m-1)/12)-Y0)/(Y1-Y0)*100))};
+const projects=[
+["2018-09","2019-06","Drone-based unmanned environmental analysis system","MSS, Tech Innovation Startup"],
+["2019-06","2020-01","Smart water-quality sensors with AI water management","MSS, Early-Stage Startup Package"],
+["2019-06","2020-06","Integrated water management system with sensors and AI","MSS, Startup Growth R&D"],
+["2020-07","2022-07","Water-quality prediction AI from big data","MSS, Big Data R&D"],
+["2020-12","2022-12","Smart water monitoring with lab-chip and buoy devices","MSS, Strategic R&D"],
+["2021-09","2021-12","Polyphenol extraction from spent coffee grounds","MSIT, Innopolis R&D"],
+["2021-09","2022-06","High-performance carbon materials from waste","MSS, KISED"],
+["2021-09","2022-09","Commercializing carbon-nanoparticle fluorescence imaging","MSIT, Innopolis R&D"],
+["2023-03","2023-06","Green hydrogen production with carbon aerogels","MSS, Exploratory R&D"],
+["2023-04","2023-09","Bio applications of carbon quantum dots from organic waste","Ministry of Environment, Eco-Startup"],
+["2025-06","2028-05","High-efficiency hydrogen with nano-platinum Pt-C catalysts","MSS, Early-Career Researcher Program"]];
+const awards=[
+["2018","Defense Technology Startup Competition, Top Excellence Award","Commissioner, DAPA"],
+["2018","Next-Generation Entrepreneurs Club Venture Contest, Grand Prize","Next-Generation Entrepreneurs Club"],
+["2018","Joint Startup Competition of Korean Science & Technology Universities, Excellence Award","FuturePlay"],
+["2019","Ulsan Public Data Startup Competition, Grand Prize","Mayor of Ulsan"],
+["2019","Seoul Water Industry Startup Contest, Excellence Award","Mayor of Seoul"],
+["2019","National Public Data Startup Competition, Excellence Award","Minister of the Interior and Safety"],
+["2020","Ulsan Public Data Startup Competition, Encouragement Award","President, Ulsan IT Industry Promotion Agency"],
+["2020","K-water Environmental Big Data Contest, Top Excellence Award","K-water"],
+["2020","Southeast Megacity Startup Idea Competition, Excellence Award","Mayor of Busan"],
+["2020","Korea Water Industry Innovation Startup Awards, Excellence Award","Ministry of Environment"],
+["2021","SK hynix Social Problem-Solving Idea Contest, Encouragement Award","SK hynix"],
+["2022","Ulju Innopolis Campus Demo Day, Top Award","Mayor of Ulsan"]];
+const patents=[
+["2016","Microfluidic device and its control system","10-1638941"],
+["2018","Apparatus and method for measuring microalgal lipids","10-1912436"],
+["2021","System and method for predicting environmental change","10-2272084"],
+["2021","Carbon quantum dots and method of manufacture","10-2284758"],
+["2021","Woven fabric and sanitary product for disease detection","10-2300084"],
+["2021","Method and device for predicting algae concentration","10-2346272"],
+["2022","Method and device for predicting algae concentration","10-2414640"],
+["2025","Novel carbon quantum dots and method of manufacture","10-2749930"],
+["2025","Carbon quantum dots by steam hydrothermal synthesis","10-2749935"],
+["2025","Method for preparing carbon aerogel precursors","10-2760636"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const li=(y,t,s)=>`<li><time>${esc(y)}</time><div>${esc(t)}<small>${esc(s)}</small></div></li>`;
+document.getElementById('pjList').innerHTML=projects.slice().reverse().map(p=>li(p[0].slice(0,4),p[2],p[3])).join('');
+document.getElementById('awList').innerHTML=awards.slice().reverse().map(a=>li(a[0],a[1],a[2])).join('');
+document.getElementById('ptList').innerHTML=patents.slice().reverse().map(a=>li(a[0],a[1],'Reg. No. '+a[2])).join('');
+const copy=async(t,btn)=>{const o=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='Copied';}catch(e){btn.textContent='Press and hold to copy';}setTimeout(()=>btn.textContent=o,1800)};
+document.getElementById('copyBtn').addEventListener('click',e=>copy(document.getElementById('pitchText').textContent,e.currentTarget));
+document.getElementById('dockCopy').addEventListener('click',e=>copy(document.getElementById('pitchText').textContent,e.currentTarget));
+{const S=[...document.querySelectorAll('body>section,body>footer')],H=()=>document.querySelector('.top').offsetHeight;document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{if(a.hasAttribute('aria-current')){e.preventDefault();return}e.preventDefault();const y=scrollY+H();let i=0;S.forEach((s,k)=>{if(s.offsetTop<=y)i=k});const s=S[i],f=Math.max(0,Math.min(1,(y-s.offsetTop)/s.offsetHeight));location.href=a.getAttribute('href')+'#pos='+i+':'+f.toFixed(4)}));const m=location.hash.match(/^#pos=(\d+):([\d.]+)$/);if(m){const go=()=>{const s=S[+m[1]];if(s)scrollTo(0,Math.max(0,s.offsetTop+(+m[2])*s.offsetHeight-H()))};history.replaceState(null,'',location.pathname+location.search);go();if(document.fonts)document.fonts.ready.then(go);addEventListener('load',go,{once:true})}}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',e=>copy(b.dataset.copy,e.currentTarget)));
+}
+</script>
+</body>
+</html>
