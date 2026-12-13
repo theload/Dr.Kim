@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>2027 한국JC 국제실 대시보드</title>
+<style>
+:root{--color-fg:#130F2D;--color-fg-muted:#55526E;--color-bg:#F3F7FB;--color-panel:#FFFFFF;--color-border-line:#D5E1EC;--color-ok:#1d7a4c;--color-warn:#a35f00;--color-bad:#c0392f;
+--cds-radius:10px;--cds-chart-muted:#c9d6e3;--cds-chart-axis:#c9d6e3;--cds-text-secondary:#55526E;--cds-surface-popover:#fff;--cds-border:#D5E1EC;--cds-shadow-popover:0 4px 16px rgba(19,15,45,.12);
+--font-anthropic-sans:'Plus Jakarta Sans','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;--font-anthropic-serif:var(--font-anthropic-sans);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--color-fg:#F4F6FA;--color-fg-muted:#A9A6C4;--color-bg:#130F2D;--color-panel:#1E1A3D;--color-border-line:#322E58;--color-ok:#3fbf7f;--color-warn:#e0a030;--color-bad:#ec7e7e;--cds-chart-muted:#3a3566;--cds-surface-popover:#1E1A3D;--cds-border:#322E58;--cds-text-secondary:#A9A6C4;color-scheme:dark}}
+body{margin:0;background:var(--color-bg);color:var(--color-fg)}
+#dash-root{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+.dash-skeleton{opacity:.5}
+.ia-band + .ia-lede{margin-top:16px}
+</style>
+</head>
+<body>
+<div id="dash-root">
+<script type="application/json" id="ia-data">{"checklist": [{"no": 1, "id": "C0", "event": "공통 · 연초 준비 · 연말 정리", "code": "c001", "task": "국제실 워크숍 · 매뉴얼 v0.2 배포 · 위원회 배정", "detail": "연수용 틀 · 예시를 임원들이 채워 나간다", "rule": "2026. 12. 13.", "due": "2026-12-13", "owner": "국제실 전원", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "3-3"}, {"no": 2, "id": "C0", "event": "공통 · 연초 준비 · 연말 정리", "code": "c002", "task": "LOM 회장 사업설명회 · 국제실 홍보물 배포", "detail": "ASPAC · 세네타 · 연차표창 · 임원 모집 · APDC DO 홍보", "rule": "2026. 12. 19.", "due": "2026-12-19", "owner": "국제실장", "assignee": "", "status": "진행 중", "done": "", "memo": "예시) 홍보물 초안 v2 · 편집 링크 공유함 · Kinn_연수 폴더", "manual": ""}, {"no": 3, "id": "C0", "event": "공통 · 연초 준비 · 연말 정리", "code": "c003", "task": "소통 채널 · 회의 일정 정하기", "detail": "단톡방 · 공유 폴더 · 정기 회의", "rule": "12월", "due": "2026-12-31", "owner": "간사", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-1"}, {"no": 4, "id": "C0", "event": "공통 · 연초 준비 · 연말 정리", "code": "c004", "task": "임원 · 전문위원 모집 · 위원회 배정 확정", "detail": "신청서 취합 · 위원회별 명단", "rule": "1월", "due": "2027-01-31", "owner": "국제실장", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "1-2"}, {"no": 5, "id": "C0", "event": "공통 · 연초 준비 · 연말 정리", "code": "c005", "task": "여행사 지정", "detail": "한 곳과 1년 계약 · 중앙회장 좌석 · 룸 타입", "rule": "1월", "due": "2027-01-31", "owner": "국제실장", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-3"}, {"no": 6, "id": "C0", "event": "공통 · 연초 준비 · 연말 정리", "code": "c006", "task": "예산 편성", "detail": "행사별 예산서 → 집행 → 정산 한 묶음", "rule": "1월", "due": "2027-01-31", "owner": "국제실장", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-4"}, {"no": 7, "id": "C0", "event": "공통 · 연초 준비 · 연말 정리", "code": "c007", "task": "자매국 담당 팀 구성", "detail": "대만 · 일본 · 몽골 담당 팀", "rule": "1월", "due": "2027-01-31", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "1-2"}, {"no": 8, "id": "C0", "event": "공통 · 연초 준비 · 연말 정리", "code": "c008", "task": "매뉴얼 임원 작성본 취합 → v0.3", "detail": "03_임원 작성본 폴더에 모아 정리", "rule": "1월", "due": "2027-01-31", "owner": "간사", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": ""}, {"no": 9, "id": "C0", "event": "공통 · 연초 준비 · 연말 정리", "code": "c009", "task": "참석 희망 조사 · 참석 매트릭스 취합", "detail": "E01–E18 행사별 참석자", "rule": "1–2월", "due": "2027-02-28", "owner": "간사", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "3-2"}, {"no": 10, "id": "C0", "event": "공통 · 연초 준비 · 연말 정리", "code": "c010", "task": "자매JC · JCI 연말 감사 서신", "detail": "1년 교류에 대한 감사 · 다음 해 일정", "rule": "12월", "due": "2027-12-20", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "8-2"}, {"no": 11, "id": "C0", "event": "공통 · 연초 준비 · 연말 정리", "code": "c011", "task": "매뉴얼 개정 · 행사별 파일 정리", "detail": "이 체크리스트의 교훈을 매뉴얼에 반영", "rule": "12월", "due": "2027-12-31", "owner": "국제실 전원", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-5"}, {"no": 12, "id": "C0", "event": "공통 · 연초 준비 · 연말 정리", "code": "c012", "task": "2028 국제실 인수인계", "detail": "상신 · 수상 목록 · 연락처 · 체크리스트 · 파일 위치", "rule": "12월", "due": "2027-12-31", "owner": "간사", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-5"}, {"no": 13, "id": "E01", "event": "대만JC · 몽골JC 정기총회", "code": "E0101", "task": "참석자 명단", "detail": "중앙회장 · 회장단 · 감사 · 상무위원 · 영문 이름 · 직책", "rule": "D-8주", "due": "2026-11-14", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 14, "id": "E01", "event": "대만JC · 몽골JC 정기총회", "code": "E0102", "task": "항공권", "detail": "여행사 선정 · 중앙회장 좌석 업그레이드", "rule": "D-7주", "due": "2026-11-21", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 15, "id": "E01", "event": "대만JC · 몽골JC 정기총회", "code": "E0103", "task": "숙박", "detail": "호텔 룸 타입을 참석자 명단과 같이 전달", "rule": "D-5주", "due": "2026-12-05", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 16, "id": "E01", "event": "대만JC · 몽골JC 정기총회", "code": "E0104", "task": "인사말", "detail": "중앙회장 인사말 영문 작성 · 출발 전 메일", "rule": "D-4주", "due": "2026-12-12", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 17, "id": "E01", "event": "대만JC · 몽골JC 정기총회", "code": "E0105", "task": "선물", "detail": "상대국 중앙회장 1개 · 상대국 임원 약 30개 · 라벨", "rule": "D-4주", "due": "2026-12-12", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 18, "id": "E01", "event": "대만JC · 몽골JC 정기총회", "code": "E0106", "task": "비상연락망", "detail": "참석자방 · 상대국 국제실 임원 연락처", "rule": "D-5일", "due": "2027-01-04", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 19, "id": "E01", "event": "대만JC · 몽골JC 정기총회", "code": "E0107", "task": "화물 · 부식", "detail": "수하물 수량 · 대표단 스티커 · 컵라면 등", "rule": "D-5일", "due": "2027-01-04", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 20, "id": "E01", "event": "대만JC · 몽골JC 정기총회", "code": "E0108", "task": "룸리스트", "detail": "방 번호 · 숙박자 명단", "rule": "D-1", "due": "2027-01-08", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 21, "id": "E01", "event": "대만JC · 몽골JC 정기총회", "code": "E0109", "task": "일정 공지", "detail": "상대국 국제실과 확인 → 총무 · 의전 → 전날 저녁 공지 (행사 중 매일)", "rule": "D-1부터 매일", "due": "2027-01-08", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 22, "id": "E01", "event": "대만JC · 몽골JC 정기총회", "code": "E0110", "task": "감사 서신", "detail": "상대국 · 주최 측 · 안내 임원에게 영문 감사 메일", "rule": "귀국 1주", "due": "2027-01-17", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "8-2"}, {"no": 23, "id": "E01", "event": "대만JC · 몽골JC 정기총회", "code": "E0111", "task": "정산서 제출", "detail": "영수증 사진 · 공동경비", "rule": "귀국 2주", "due": "2027-01-24", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-4"}, {"no": 24, "id": "E01", "event": "대만JC · 몽골JC 정기총회", "code": "E0112", "task": "결과 회의 · 보고서", "detail": "개요 · 한 일 · 성과 · 예산 · 교훈 · 사진 (부록 G)", "rule": "귀국 2주", "due": "2027-01-24", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-8"}, {"no": 25, "id": "E02", "event": "일본JC 정기총회", "code": "E0201", "task": "참석자 명단", "detail": "중앙회장 · 회장단 · 감사 · 상무위원 · 영문 이름 · 직책", "rule": "D-8주", "due": "2026-11-26", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 26, "id": "E02", "event": "일본JC 정기총회", "code": "E0202", "task": "항공권", "detail": "여행사 선정 · 중앙회장 좌석 업그레이드", "rule": "D-7주", "due": "2026-12-03", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 27, "id": "E02", "event": "일본JC 정기총회", "code": "E0203", "task": "숙박", "detail": "호텔 룸 타입을 참석자 명단과 같이 전달", "rule": "D-5주", "due": "2026-12-17", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 28, "id": "E02", "event": "일본JC 정기총회", "code": "E0204", "task": "인사말", "detail": "중앙회장 인사말 영문 작성 · 출발 전 메일", "rule": "D-4주", "due": "2026-12-24", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 29, "id": "E02", "event": "일본JC 정기총회", "code": "E0205", "task": "선물", "detail": "상대국 중앙회장 1개 · 상대국 임원 약 30개 · 라벨", "rule": "D-4주", "due": "2026-12-24", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 30, "id": "E02", "event": "일본JC 정기총회", "code": "E0206", "task": "비상연락망", "detail": "참석자방 · 상대국 국제실 임원 연락처", "rule": "D-5일", "due": "2027-01-16", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 31, "id": "E02", "event": "일본JC 정기총회", "code": "E0207", "task": "화물 · 부식", "detail": "수하물 수량 · 대표단 스티커 · 컵라면 등", "rule": "D-5일", "due": "2027-01-16", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 32, "id": "E02", "event": "일본JC 정기총회", "code": "E0208", "task": "룸리스트", "detail": "방 번호 · 숙박자 명단", "rule": "D-1", "due": "2027-01-20", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 33, "id": "E02", "event": "일본JC 정기총회", "code": "E0209", "task": "일정 공지", "detail": "상대국 국제실과 확인 → 총무 · 의전 → 전날 저녁 공지 (행사 중 매일)", "rule": "D-1부터 매일", "due": "2027-01-20", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 34, "id": "E02", "event": "일본JC 정기총회", "code": "E0210", "task": "감사 서신", "detail": "상대국 · 주최 측 · 안내 임원에게 영문 감사 메일", "rule": "귀국 1주", "due": "2027-01-31", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "8-2"}, {"no": 35, "id": "E02", "event": "일본JC 정기총회", "code": "E0211", "task": "정산서 제출", "detail": "영수증 사진 · 공동경비", "rule": "귀국 2주", "due": "2027-02-07", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-4"}, {"no": 36, "id": "E02", "event": "일본JC 정기총회", "code": "E0212", "task": "결과 회의 · 보고서", "detail": "개요 · 한 일 · 성과 · 예산 · 교훈 · 사진 (부록 G)", "rule": "귀국 2주", "due": "2027-02-07", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-8"}, {"no": 37, "id": "E03", "event": "한국JC 정기총회 · 이취임식 (해외 손님 영접)", "code": "", "task": "초청 메일", "detail": "WP · EVP · VP · 대표단에 일정표 · 참석 확인", "rule": "D-8주", "due": "2026-11-20", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-3"}, {"no": 38, "id": "E03", "event": "한국JC 정기총회 · 이취임식 (해외 손님 영접)", "code": "", "task": "인사말 안내", "detail": "참석 확인된 VIP · 대표단에 인사말 여부", "rule": "D-6주", "due": "2026-12-04", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-3"}, {"no": 39, "id": "E03", "event": "한국JC 정기총회 · 이취임식 (해외 손님 영접)", "code": "", "task": "예산서", "detail": "차량 · 키트 · 현수막 · 인터내셔널 나이트", "rule": "D-6주", "due": "2026-12-04", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-4"}, {"no": 40, "id": "E03", "event": "한국JC 정기총회 · 이취임식 (해외 손님 영접)", "code": "", "task": "인터내셔널 나이트", "detail": "장소 · 사회자 · 시나리오", "rule": "D-4주", "due": "2026-12-18", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-7"}, {"no": 41, "id": "E03", "event": "한국JC 정기총회 · 이취임식 (해외 손님 영접)", "code": "", "task": "명단 · 항공 일정", "detail": "해외 손님 도착 · 출발", "rule": "D-3주", "due": "2026-12-25", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-3"}, {"no": 42, "id": "E03", "event": "한국JC 정기총회 · 이취임식 (해외 손님 영접)", "code": "", "task": "숙박", "detail": "VIP · 대표단 · 국제실 임원", "rule": "D-3주", "due": "2026-12-25", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-3"}, {"no": 43, "id": "E03", "event": "한국JC 정기총회 · 이취임식 (해외 손님 영접)", "code": "", "task": "차량 · 버스", "detail": "VIP 승용차 · 대표단 버스 · 기사 연락처", "rule": "D-2주", "due": "2027-01-01", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-3"}, {"no": 44, "id": "E03", "event": "한국JC 정기총회 · 이취임식 (해외 손님 영접)", "code": "", "task": "키트 · 현수막", "detail": "방에 넣을 키트 · 공항 현수막", "rule": "D-1주", "due": "2027-01-08", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-8"}, {"no": 45, "id": "E03", "event": "한국JC 정기총회 · 이취임식 (해외 손님 영접)", "code": "", "task": "내빈별 업무분담표", "detail": "통역 · 의전 · 운전 담당", "rule": "D-1주", "due": "2027-01-08", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-2"}, {"no": 46, "id": "E03", "event": "한국JC 정기총회 · 이취임식 (해외 손님 영접)", "code": "", "task": "영문 일정표", "detail": "대표단 수만큼", "rule": "D-3일", "due": "2027-01-12", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-3"}, {"no": 47, "id": "E03", "event": "한국JC 정기총회 · 이취임식 (해외 손님 영접)", "code": "", "task": "공항 영접", "detail": "현수막 · 꽃다발 · 차량", "rule": "도착일", "due": "2027-01-15", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-1"}, {"no": 48, "id": "E03", "event": "한국JC 정기총회 · 이취임식 (해외 손님 영접)", "code": "", "task": "감사 서신", "detail": "해외 손님 귀국 뒤", "rule": "행사 후 1주", "due": "2027-01-22", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "8-2"}, {"no": 49, "id": "E04", "event": "ASPAC 사전답사", "code": "", "task": "1차 답사 일정 · 만날 사람 확정", "detail": "COC와 일정 협의", "rule": "D-4주", "due": "2027-01-21", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-5"}, {"no": 50, "id": "E04", "event": "ASPAC 사전답사", "code": "", "task": "답사단 항공 · 숙박", "detail": "", "rule": "D-3주", "due": "2027-01-28", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-5"}, {"no": 51, "id": "E04", "event": "ASPAC 사전답사", "code": "", "task": "COC 선물", "detail": "COC 집행위원장 · 담당자", "rule": "D-1주", "due": "2027-02-11", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-5"}, {"no": 52, "id": "E04", "event": "ASPAC 사전답사", "code": "", "task": "현장 · 사진 · 도면 · 견적", "detail": "행사장 · 동선 · 코리아 나이트 장소 · 부스 · 음향 · 음식", "rule": "현장", "due": "2027-02-18", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-5"}, {"no": 53, "id": "E04", "event": "ASPAC 사전답사", "code": "", "task": "결과 보고 · 참가 안내서 작성 시작", "detail": "중앙회장 보고", "rule": "귀국 1주", "due": "2027-02-27", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-5 · 5-6"}, {"no": 54, "id": "E04", "event": "ASPAC 사전답사", "code": "", "task": "2차 답사 · 코리아 나이트 장소 · 업체 확정", "detail": "호텔 · 조찬회의 장소 · 가격 협상", "rule": "3월", "due": "2027-03-31", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-5 · 5-8"}, {"no": 55, "id": "E05", "event": "ASPAC 세네타 골프대회", "code": "", "task": "참가 조사", "detail": "세네타 · 역대 임원 · 회원 골퍼 · 비골퍼", "rule": "D-12주", "due": "2026-12-31", "owner": "세네타", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-4"}, {"no": 56, "id": "E05", "event": "ASPAC 세네타 골프대회", "code": "", "task": "팀 구성안", "detail": "중앙회장 · 사무총장 상의", "rule": "D-10주", "due": "2027-01-14", "owner": "세네타", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-4"}, {"no": 57, "id": "E05", "event": "ASPAC 세네타 골프대회", "code": "", "task": "등록 · 등록금", "detail": "팀별 등록 · 영문 이름 · 핸디캡 · 기한은 주최 측 마감을 직접 입력", "rule": "주최 측 마감", "due": "", "owner": "세네타", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-4"}, {"no": 58, "id": "E05", "event": "ASPAC 세네타 골프대회", "code": "", "task": "항공 · 숙박", "detail": "골프백 수하물 포함", "rule": "D-7주", "due": "2027-02-04", "owner": "세네타", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-4"}, {"no": 59, "id": "E05", "event": "ASPAC 세네타 골프대회", "code": "", "task": "입국 (e-VOA)", "detail": "인도네시아 도착비자 【확인】", "rule": "D-4주", "due": "2027-02-25", "owner": "세네타", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-4"}, {"no": 60, "id": "E05", "event": "ASPAC 세네타 골프대회", "code": "", "task": "조 편성 · 연락망", "detail": "참석자방 · 조장", "rule": "D-5일", "due": "2027-03-20", "owner": "세네타", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-4"}, {"no": 61, "id": "E05", "event": "ASPAC 세네타 골프대회", "code": "", "task": "정산 · 결과 보고", "detail": "", "rule": "귀국 2주", "due": "2027-04-11", "owner": "세네타", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-8"}, {"no": 62, "id": "E06", "event": "한국JC의 날 (JCI 임원 방한)", "code": "", "task": "방한 일정 확정", "detail": "세계회장 · EVP · VP · 전년 세계대회에서 협의한 일정 확인", "rule": "1월", "due": "2027-01-31", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-6"}, {"no": 63, "id": "E06", "event": "한국JC의 날 (JCI 임원 방한)", "code": "", "task": "방문 로컬 선정", "detail": "로컬 3곳", "rule": "D-8주", "due": "2027-01-22", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-6"}, {"no": 64, "id": "E06", "event": "한국JC의 날 (JCI 임원 방한)", "code": "", "task": "영문 일정표", "detail": "", "rule": "D-5주", "due": "2027-02-12", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-6"}, {"no": 65, "id": "E06", "event": "한국JC의 날 (JCI 임원 방한)", "code": "", "task": "선물", "detail": "중앙회장 선물 1개", "rule": "D-2주", "due": "2027-03-05", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-6"}, {"no": 66, "id": "E06", "event": "한국JC의 날 (JCI 임원 방한)", "code": "", "task": "감사 서신", "detail": "", "rule": "행사 후 1주", "due": "2027-03-26", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "8-2"}, {"no": 67, "id": "E07", "event": "1분기 대면회의", "code": "", "task": "1분기 대면회의 · 진행 점검", "detail": "이 체크리스트로 위원회별 진행 확인 · 기록 공유", "rule": "당일", "due": "2027-03-13", "owner": "국제실장", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-2"}, {"no": 68, "id": "E08", "event": "타이중 ASPAC 발대식", "code": "", "task": "발대식 준비", "detail": "순서 · 장소 · 대표단 업무분담", "rule": "D-1주", "due": "2027-04-17", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-4"}, {"no": 69, "id": "E08", "event": "타이중 ASPAC 발대식", "code": "", "task": "발대식 · 대표단 조직 발표", "detail": "", "rule": "당일", "due": "2027-04-24", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-4"}, {"no": 70, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "목표 공유 · 지구 안내", "detail": "등록 목표 500명", "rule": "D-20주", "due": "2026-12-31", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-7"}, {"no": 71, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "회원 참가 안내서 로컬 배포", "detail": "1차 답사 결과로 작성", "rule": "D-12주", "due": "2027-02-25", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-6"}, {"no": 72, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "항공 · 숙박 블록 확보", "detail": "여행사 · 중앙회장 좌석 · 룸 타입부터", "rule": "D-12주 (권장)", "due": "2027-02-25", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-3"}, {"no": 73, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "등록 현황 점검 · 독려", "detail": "조기 등록 마감 전", "rule": "D-8주", "due": "2027-03-25", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-2"}, {"no": 74, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "코리아 나이트 컨셉 · 업체 계약", "detail": "장소 · 무대 · 음향 · 음식", "rule": "D-8주", "due": "2027-03-25", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-8"}, {"no": 75, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "인사말 · 선물 · 화물 준비", "detail": "중앙회장 인사말 영문 · 선물 · 공동 짐", "rule": "D-4주", "due": "2027-04-22", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-5"}, {"no": 76, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "2028 여수 홍보물 · 부스", "detail": "리플릿 · 포스터 · 각국 초청", "rule": "D-4주", "due": "2027-04-22", "owner": "ASPAC 준비", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-8"}, {"no": 77, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "점검회의 1차", "detail": "등록 · 숙박 · 역할", "rule": "D-30", "due": "2027-04-20", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-7"}, {"no": 78, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "점검회의 2차", "detail": "등록 · 숙박 · 역할", "rule": "D-7", "due": "2027-05-13", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-7"}, {"no": 79, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "선발대", "detail": "2명 · 물품 · 룸리스트", "rule": "D-1", "due": "2027-05-19", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-7"}, {"no": 80, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "현장 운영 · 매일 저녁 회의", "detail": "태극기 · 좌석 · 조찬회의", "rule": "현장", "due": "2027-05-20", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-6"}, {"no": 81, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "감사 서신", "detail": "상대국 · 주최 측 · 안내 임원에게 영문 감사 메일", "rule": "귀국 1주", "due": "2027-05-30", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "8-2"}, {"no": 82, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "정산서 제출", "detail": "영수증 사진 · 공동경비", "rule": "귀국 2주", "due": "2027-06-06", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-4"}, {"no": 83, "id": "E09", "event": "JCI ASPAC 2027", "code": "", "task": "결과 회의 · 보고서", "detail": "개요 · 한 일 · 성과 · 예산 · 교훈 · 사진 (부록 G)", "rule": "귀국 2주", "due": "2027-06-06", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-8"}, {"no": 84, "id": "E10", "event": "2분기 대면회의", "code": "", "task": "2분기 대면회의 · 진행 점검", "detail": "이 체크리스트로 위원회별 진행 확인 · 기록 공유", "rule": "당일", "due": "2027-06-12", "owner": "국제실장", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-2"}, {"no": 85, "id": "E11", "event": "JCI Academy · UN 서밋", "code": "", "task": "참가 추천 공지 · 추천자 선정", "detail": "", "rule": "D-8주", "due": "2027-05-31", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-9"}, {"no": 86, "id": "E11", "event": "JCI Academy · UN 서밋", "code": "", "task": "등록 · 항공 지원", "detail": "", "rule": "D-4주", "due": "2027-06-28", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-9"}, {"no": 87, "id": "E11", "event": "JCI Academy · UN 서밋", "code": "", "task": "결과 공유", "detail": "참가자 보고 · 사진", "rule": "행사 후 2주", "due": "2027-08-13", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-8"}, {"no": 88, "id": "E12", "event": "대만JC 전국회원대회", "code": "", "task": "참석자 명단", "detail": "중앙회장 · 회장단 · 감사 · 상무위원 · 영문 이름 · 직책", "rule": "D-8주", "due": "2027-07-02", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 89, "id": "E12", "event": "대만JC 전국회원대회", "code": "", "task": "항공권", "detail": "여행사 선정 · 중앙회장 좌석 업그레이드", "rule": "D-7주", "due": "2027-07-09", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 90, "id": "E12", "event": "대만JC 전국회원대회", "code": "", "task": "숙박", "detail": "호텔 룸 타입을 참석자 명단과 같이 전달", "rule": "D-5주", "due": "2027-07-23", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 91, "id": "E12", "event": "대만JC 전국회원대회", "code": "", "task": "인사말", "detail": "중앙회장 인사말 영문 작성 · 출발 전 메일", "rule": "D-4주", "due": "2027-07-30", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 92, "id": "E12", "event": "대만JC 전국회원대회", "code": "", "task": "선물", "detail": "상대국 중앙회장 1개 · 상대국 임원 약 30개 · 라벨", "rule": "D-4주", "due": "2027-07-30", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 93, "id": "E12", "event": "대만JC 전국회원대회", "code": "", "task": "비상연락망", "detail": "참석자방 · 상대국 국제실 임원 연락처", "rule": "D-5일", "due": "2027-08-22", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 94, "id": "E12", "event": "대만JC 전국회원대회", "code": "", "task": "화물 · 부식", "detail": "수하물 수량 · 대표단 스티커 · 컵라면 등", "rule": "D-5일", "due": "2027-08-22", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 95, "id": "E12", "event": "대만JC 전국회원대회", "code": "", "task": "룸리스트", "detail": "방 번호 · 숙박자 명단", "rule": "D-1", "due": "2027-08-26", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 96, "id": "E12", "event": "대만JC 전국회원대회", "code": "", "task": "일정 공지", "detail": "상대국 국제실과 확인 → 총무 · 의전 → 전날 저녁 공지 (행사 중 매일)", "rule": "D-1부터 매일", "due": "2027-08-26", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 97, "id": "E12", "event": "대만JC 전국회원대회", "code": "", "task": "감사 서신", "detail": "상대국 · 주최 측 · 안내 임원에게 영문 감사 메일", "rule": "귀국 1주", "due": "2027-09-05", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "8-2"}, {"no": 98, "id": "E12", "event": "대만JC 전국회원대회", "code": "", "task": "정산서 제출", "detail": "영수증 사진 · 공동경비", "rule": "귀국 2주", "due": "2027-09-12", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-4"}, {"no": 99, "id": "E12", "event": "대만JC 전국회원대회", "code": "", "task": "결과 회의 · 보고서", "detail": "개요 · 한 일 · 성과 · 예산 · 교훈 · 사진 (부록 G)", "rule": "귀국 2주", "due": "2027-09-12", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-8"}, {"no": 100, "id": "E13", "event": "일본JC 전국회원대회", "code": "", "task": "참석자 명단", "detail": "중앙회장 · 회장단 · 감사 · 상무위원 · 영문 이름 · 직책", "rule": "D-8주", "due": "2027-07-29", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 101, "id": "E13", "event": "일본JC 전국회원대회", "code": "", "task": "항공권", "detail": "여행사 선정 · 중앙회장 좌석 업그레이드", "rule": "D-7주", "due": "2027-08-05", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 102, "id": "E13", "event": "일본JC 전국회원대회", "code": "", "task": "숙박", "detail": "호텔 룸 타입을 참석자 명단과 같이 전달", "rule": "D-5주", "due": "2027-08-19", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 103, "id": "E13", "event": "일본JC 전국회원대회", "code": "", "task": "인사말", "detail": "중앙회장 인사말 영문 작성 · 출발 전 메일", "rule": "D-4주", "due": "2027-08-26", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 104, "id": "E13", "event": "일본JC 전국회원대회", "code": "", "task": "선물", "detail": "상대국 중앙회장 1개 · 상대국 임원 약 30개 · 라벨", "rule": "D-4주", "due": "2027-08-26", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 105, "id": "E13", "event": "일본JC 전국회원대회", "code": "", "task": "비상연락망", "detail": "참석자방 · 상대국 국제실 임원 연락처", "rule": "D-5일", "due": "2027-09-18", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 106, "id": "E13", "event": "일본JC 전국회원대회", "code": "", "task": "화물 · 부식", "detail": "수하물 수량 · 대표단 스티커 · 컵라면 등", "rule": "D-5일", "due": "2027-09-18", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 107, "id": "E13", "event": "일본JC 전국회원대회", "code": "", "task": "룸리스트", "detail": "방 번호 · 숙박자 명단", "rule": "D-1", "due": "2027-09-22", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 108, "id": "E13", "event": "일본JC 전국회원대회", "code": "", "task": "일정 공지", "detail": "상대국 국제실과 확인 → 총무 · 의전 → 전날 저녁 공지 (행사 중 매일)", "rule": "D-1부터 매일", "due": "2027-09-22", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-1 · 5-2"}, {"no": 109, "id": "E13", "event": "일본JC 전국회원대회", "code": "", "task": "감사 서신", "detail": "상대국 · 주최 측 · 안내 임원에게 영문 감사 메일", "rule": "귀국 1주", "due": "2027-10-03", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "8-2"}, {"no": 110, "id": "E13", "event": "일본JC 전국회원대회", "code": "", "task": "정산서 제출", "detail": "영수증 사진 · 공동경비", "rule": "귀국 2주", "due": "2027-10-10", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-4"}, {"no": 111, "id": "E13", "event": "일본JC 전국회원대회", "code": "", "task": "결과 회의 · 보고서", "detail": "개요 · 한 일 · 성과 · 예산 · 교훈 · 사진 (부록 G)", "rule": "귀국 2주", "due": "2027-10-10", "owner": "교류", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-8"}, {"no": 112, "id": "E14", "event": "3분기 대면회의", "code": "", "task": "3분기 대면회의 · 진행 점검", "detail": "이 체크리스트로 위원회별 진행 확인 · 기록 공유", "rule": "당일", "due": "2027-09-04", "owner": "국제실장", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-2"}, {"no": 113, "id": "E15", "event": "한국JC 전국회원대회 (해외 손님 영접)", "code": "", "task": "주관 JC 협의", "detail": "역할 나누기 · 담당자", "rule": "D-12주", "due": "2027-07-09", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-5"}, {"no": 114, "id": "E15", "event": "한국JC 전국회원대회 (해외 손님 영접)", "code": "", "task": "초청 메일", "detail": "JCI 임원 · 대표단 · 참석 확인", "rule": "D-8주", "due": "2027-08-06", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-5"}, {"no": 115, "id": "E15", "event": "한국JC 전국회원대회 (해외 손님 영접)", "code": "", "task": "예산서", "detail": "국제실 부담분", "rule": "D-6주", "due": "2027-08-20", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-4"}, {"no": 116, "id": "E15", "event": "한국JC 전국회원대회 (해외 손님 영접)", "code": "", "task": "인터내셔널 나이트", "detail": "장소 · 사회자 · 시나리오", "rule": "D-4주", "due": "2027-09-03", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-7"}, {"no": 117, "id": "E15", "event": "한국JC 전국회원대회 (해외 손님 영접)", "code": "", "task": "명단 · 항공", "detail": "해외 손님", "rule": "D-3주", "due": "2027-09-10", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-5"}, {"no": 118, "id": "E15", "event": "한국JC 전국회원대회 (해외 손님 영접)", "code": "", "task": "숙박 · 차량", "detail": "주관 JC와 확인", "rule": "D-3주", "due": "2027-09-10", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-5"}, {"no": 119, "id": "E15", "event": "한국JC 전국회원대회 (해외 손님 영접)", "code": "", "task": "키트 · 현수막", "detail": "", "rule": "D-1주", "due": "2027-09-24", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-8"}, {"no": 120, "id": "E15", "event": "한국JC 전국회원대회 (해외 손님 영접)", "code": "", "task": "내빈별 업무분담표", "detail": "통역 · 의전 · 운전 담당", "rule": "D-1주", "due": "2027-09-24", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-2"}, {"no": 121, "id": "E15", "event": "한국JC 전국회원대회 (해외 손님 영접)", "code": "", "task": "환영의 밤 전 식사", "detail": "VIP · 대표단", "rule": "당일", "due": "2027-10-01", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-5"}, {"no": 122, "id": "E15", "event": "한국JC 전국회원대회 (해외 손님 영접)", "code": "", "task": "감사 서신", "detail": "해외 손님 귀국 뒤", "rule": "행사 후 1주", "due": "2027-10-09", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "8-2"}, {"no": 123, "id": "E16", "event": "나고야 세계대회 발대식", "code": "", "task": "발대식 준비", "detail": "순서 · 장소 · 대표단 업무분담", "rule": "D-1주", "due": "2027-10-02", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-4"}, {"no": 124, "id": "E16", "event": "나고야 세계대회 발대식", "code": "", "task": "발대식 · 대표단 조직 발표", "detail": "", "rule": "당일", "due": "2027-10-09", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-4"}, {"no": 125, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "조기 등록 안내 (USD 590)", "detail": "지구 안내 · 2027. 2. 28. 마감", "rule": "2. 28.", "due": "2027-02-28", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-12"}, {"no": 126, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "사전 등록 현황 점검", "detail": "", "rule": "8월", "due": "2027-08-31", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-12"}, {"no": 127, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "일반 등록 마감 (USD 650)", "detail": "그 뒤 USD 750", "rule": "9. 15.", "due": "2027-09-15", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-12"}, {"no": 128, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "항공 · 숙박 블록 확보", "detail": "여행사", "rule": "D-12주 (권장)", "due": "2027-08-10", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-3"}, {"no": 129, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "나고야 2028 여수 초청 홍보", "detail": "리플릿 · 각국 중앙회장 초청", "rule": "D-4주", "due": "2027-10-05", "owner": "ASPAC 준비", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-12"}, {"no": 130, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "점검회의 1차", "detail": "등록 · 숙박 · 역할 · Credentials", "rule": "D-30", "due": "2027-10-03", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-12"}, {"no": 131, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "점검회의 2차", "detail": "등록 · 숙박 · 역할 · Credentials", "rule": "D-7", "due": "2027-10-26", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-12"}, {"no": 132, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "선발대", "detail": "2명 · 물품 · 룸리스트", "rule": "D-1", "due": "2027-11-01", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "5-12"}, {"no": 133, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "다음 해 JCI 임원 방한 일정 협의", "detail": "세계회장 · EVP · VP", "rule": "현장", "due": "2027-11-02", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "6-6"}, {"no": 134, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "다음 해 대회 사전등록 안내", "detail": "", "rule": "귀국 1주", "due": "2027-11-13", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "3-3"}, {"no": 135, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "감사 서신", "detail": "상대국 · 주최 측 · 안내 임원에게 영문 감사 메일", "rule": "귀국 1주", "due": "2027-11-13", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "8-2"}, {"no": 136, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "정산서 제출", "detail": "영수증 사진 · 공동경비", "rule": "귀국 2주", "due": "2027-11-20", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "2-4"}, {"no": 137, "id": "E17", "event": "JCI 세계대회 2027", "code": "", "task": "결과 회의 · 보고서", "detail": "개요 · 한 일 · 성과 · 예산 · 교훈 · 사진 (부록 G)", "rule": "귀국 2주", "due": "2027-11-20", "owner": "대회", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "4-8"}, {"no": 138, "id": "E18", "event": "결산 대면회의", "code": "", "task": "결산 대면회의 · 1년 결과 · 교훈", "detail": "위원회별 결과 · 다음 해에 바꿀 것", "rule": "당일", "due": "2027-12-11", "owner": "국제실장", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "3-3"}, {"no": 139, "id": "AW", "event": "연차표창 (아태 · 세계) 상신", "code": "", "task": "아태 · 로컬 안내 · 양식 배포", "detail": "공문 · 설명회 · 한글 작성 양식", "rule": "2월", "due": "2027-02-15", "owner": "포상", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "7-4"}, {"no": 140, "id": "AW", "event": "연차표창 (아태 · 세계) 상신", "code": "", "task": "아태 · 로컬 신청 수집 · 1차 심사", "detail": "사진 약 50장 · 2분 영상 · 보도 링크", "rule": "3월", "due": "2027-03-31", "owner": "포상", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "7-4"}, {"no": 141, "id": "AW", "event": "연차표창 (아태 · 세계) 상신", "code": "", "task": "아태 · 번역 · JCI 제출", "detail": "번역 담당 전문위원", "rule": "4월 【JCI 마감】", "due": "2027-04-30", "owner": "포상", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "7-4"}, {"no": 142, "id": "AW", "event": "연차표창 (아태 · 세계) 상신", "code": "", "task": "아태 · 시상 대응", "detail": "수상자 동선 · 태극기 · 꽃다발 (타이중)", "rule": "5월", "due": "2027-05-20", "owner": "포상", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "7-4"}, {"no": 143, "id": "AW", "event": "연차표창 (아태 · 세계) 상신", "code": "", "task": "세계 · 로컬 안내 공문", "detail": "아태 수상작은 자동 상신", "rule": "7월", "due": "2027-07-31", "owner": "포상", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "7-4"}, {"no": 144, "id": "AW", "event": "연차표창 (아태 · 세계) 상신", "code": "", "task": "세계 · 로컬 신청 수집", "detail": "한글 신청", "rule": "9월 초", "due": "2027-09-10", "owner": "포상", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "7-4"}, {"no": 145, "id": "AW", "event": "연차표창 (아태 · 세계) 상신", "code": "", "task": "세계 · 1차 심사 · 번역", "detail": "", "rule": "9월", "due": "2027-09-30", "owner": "포상", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "7-4"}, {"no": 146, "id": "AW", "event": "연차표창 (아태 · 세계) 상신", "code": "", "task": "세계 · JCI 제출", "detail": "", "rule": "10월 초 【JCI 마감】", "due": "2027-10-10", "owner": "포상", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "7-4"}, {"no": 147, "id": "AW", "event": "연차표창 (아태 · 세계) 상신", "code": "", "task": "세계 · 시상 대응", "detail": "수상자 동선 · 태극기 (나고야)", "rule": "11월", "due": "2027-11-02", "owner": "포상", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "7-4"}, {"no": 148, "id": "AW", "event": "연차표창 (아태 · 세계) 상신", "code": "", "task": "상신 · 수상 목록 정리", "detail": "다음 해 포상 위원회에 인계", "rule": "12월", "due": "2027-12-15", "owner": "포상", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "7-4"}, {"no": 149, "id": "DO", "event": "APDC Development Officer 추천", "code": "", "task": "후보 발굴", "detail": "전문위원 중 언어 능력 · 의지 있는 회원", "rule": "3월", "due": "2027-03-31", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "10-9"}, {"no": 150, "id": "DO", "event": "APDC Development Officer 추천", "code": "", "task": "JCI 공지 확인 · 추천 · 중앙회 제출", "detail": "자격 · 일정은 JCI 공지 뒤 기한 입력", "rule": "【JCI 공지】", "due": "", "owner": "관계", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "10-9"}, {"no": 151, "id": "YS", "event": "2028 여수 ASPAC 준비 협력", "code": "", "task": "여수 COC와 홍보 역할 · 일정 협의", "detail": "타이중 · 나고야 홍보 계획", "rule": "2월", "due": "2027-02-28", "owner": "ASPAC 준비", "assignee": "", "status": "예정", "done": "", "memo": "", "manual": "1-3"}], "events": [{"id": "E01", "month": "1월", "start": "2027-01-09", "end": "2027-01-10", "name": "대만JC·몽골JC 정기총회", "place": "대만", "kind": "해외", "committee": "교류", "language": "중", "note": "잠정 날짜", "tentative": true, "owner": "교류"}, {"id": "E02", "month": "1월", "start": "2027-01-21", "end": "2027-01-24", "name": "일본JC 정기총회", "place": "일본", "kind": "해외", "committee": "교류", "language": "일", "note": "잠정 날짜", "tentative": true, "owner": "교류"}, {"id": "E03", "month": "1월", "start": "2027-01-15", "end": null, "name": "한국JC 정기총회 · 이취임식", "place": "국내", "kind": "국내", "committee": "관계", "language": "영", "note": "잠정 날짜", "tentative": true, "owner": "관계"}, {"id": "E04", "month": "2월", "start": "2027-02-18", "end": "2027-02-20", "name": "ASPAC 사전답사", "place": "대만 타이중", "kind": "해외", "committee": "대회", "language": "중", "note": "잠정 날짜", "tentative": true, "owner": "대회"}, {"id": "E05", "month": "3월", "start": "2027-03-25", "end": "2027-03-28", "name": "ASPAC 세네타 골프대회", "place": "인도네시아 자카르타", "kind": "해외", "committee": "세네타", "language": "영", "note": "잠정 날짜", "tentative": true, "owner": "세네타"}, {"id": "E06", "month": "3월", "start": "2027-03-19", "end": null, "name": "한국JC의 날 (JCI 임원 방한)", "place": "국내", "kind": "국내", "committee": "관계", "language": "영", "note": "", "tentative": false, "owner": "관계"}, {"id": "E07", "month": "3월", "start": "2027-03-13", "end": null, "name": "1분기 대면회의", "place": "국내", "kind": "국내", "committee": "실장", "language": "없음", "note": "잠정 날짜", "tentative": true, "owner": "국제실장"}, {"id": "E08", "month": "4–5월", "start": "2027-04-24", "end": null, "name": "타이중 ASPAC 발대식", "place": "국내", "kind": "국내", "committee": "대회", "language": "없음", "note": "잠정 날짜", "tentative": true, "owner": "대회"}, {"id": "E09", "month": "5월", "start": "2027-05-20", "end": "2027-05-23", "name": "JCI ASPAC", "place": "대만 타이중", "kind": "해외", "committee": "대회", "language": "영", "note": "본부호텔 The Lin Hotel · TICEC", "tentative": false, "owner": "대회"}, {"id": "E10", "month": "6월", "start": "2027-06-12", "end": null, "name": "2분기 대면회의", "place": "국내", "kind": "국내", "committee": "실장", "language": "없음", "note": "잠정 날짜", "tentative": true, "owner": "국제실장"}, {"id": "E11", "month": "7월", "start": "2027-07-26", "end": "2027-07-30", "name": "JCI Academy · UN 서밋", "place": "장소 미정", "kind": "해외", "committee": "관계", "language": "영", "note": "잠정 날짜", "tentative": true, "owner": "관계"}, {"id": "E12", "month": "8월", "start": "2027-08-27", "end": "2027-08-29", "name": "대만JC 전국회원대회", "place": "대만", "kind": "해외", "committee": "교류", "language": "중", "note": "잠정 날짜", "tentative": true, "owner": "교류"}, {"id": "E13", "month": "9월", "start": "2027-09-23", "end": "2027-09-26", "name": "일본JC 전국회원대회", "place": "일본", "kind": "해외", "committee": "교류", "language": "일", "note": "잠정 날짜", "tentative": true, "owner": "교류"}, {"id": "E14", "month": "9월", "start": "2027-09-04", "end": null, "name": "3분기 대면회의", "place": "국내", "kind": "국내", "committee": "실장", "language": "없음", "note": "잠정 날짜", "tentative": true, "owner": "국제실장"}, {"id": "E15", "month": "10월", "start": "2027-10-01", "end": "2027-10-02", "name": "한국JC 전국회원대회", "place": "국내", "kind": "국내", "committee": "관계", "language": "영", "note": "잠정 날짜", "tentative": true, "owner": "관계"}, {"id": "E16", "month": "10월", "start": "2027-10-09", "end": null, "name": "나고야 세계대회 발대식", "place": "국내", "kind": "국내", "committee": "대회", "language": "없음", "note": "잠정 날짜", "tentative": true, "owner": "대회"}, {"id": "E17", "month": "11월", "start": "2027-11-02", "end": "2027-11-06", "name": "JCI 세계대회", "place": "일본 나고야", "kind": "해외", "committee": "대회", "language": "영", "note": "Nagoya Congress Center · 조기 등록 USD 590 (2. 28.)", "tentative": false, "owner": "대회"}, {"id": "E18", "month": "12월", "start": "2027-12-11", "end": null, "name": "결산 대면회의", "place": "국내", "kind": "국내", "committee": "실장", "language": "없음", "note": "잠정 날짜", "tentative": true, "owner": "국제실장"}], "programs": [{"key": "golf", "order": 1, "title": "ASPAC 세네타 골프대회", "short": "세네타 골프", "ids": "E05", "aw": "", "also_owner": "", "main_event": "E05", "owner": "세네타", "start": "2027-03-25", "end": "2027-03-28", "tentative": true, "place": "인도네시아 자카르타", "venue": "골프장 · 본부호텔 확인 필요", "goal": "골프 12팀 · 비골퍼 40명", "goal_note": "2023 목표 기준, 워크숍 확정본으로 고침", "facts": "함께 열리는 회의|JCI APDC 회의 · ASPAC 세네타 회의;;참석 대상|중앙회장 · 회장단 · 감사 · 한국JC 임원 · 회원 · 국제실 임원(외국어);;기간|2박 3일 또는 3박 4일;;입국|인도네시아 도착비자(e-VOA) 확인 필요", "points": "1월 안에 골프팀 구성 계획표를 만들어 중앙회장 · 사무총장과 상의;;참가자 · 등록 목록 확보, 등록금 납부 확인;;세네타 골프 참가 때 아태대회 COC와 미팅을 꼭 잡는다;;골프백 항공 수하물 규정 · 세네타 만찬 복장 안내;;관광은 COC가 제공하지 않으면 한국JC 회원끼리 시내 관광", "outputs": "골프팀 현황표;;세네타 · 역대 임원 참석 명단;;JCI Foundation 기부 안내;;골프대회 결과 · 다음 대회 정보 (인계)", "manual": "5-4 · 7-6"}, {"key": "aspac", "order": 2, "title": "JCI ASPAC 2027 타이중", "short": "타이중 ASPAC", "ids": "E04,E08,E09", "aw": "아태", "also_owner": "", "main_event": "E09", "owner": "대회", "start": "2027-05-20", "end": "2027-05-23", "tentative": false, "place": "대만 타이중", "venue": "타이중 국제전시컨벤션센터(TICEC) · 본부호텔 The Lin Hotel", "goal": "한국JC 등록 500명", "goal_note": "코리아 나이트 부스 · 대표단 한 팀 운영 · 2028 여수 홍보", "facts": "연결 행사|사전답사 2. 18.~20.(잠정) · 2차 답사 3월 · 발대식 4. 24.(잠정);;아태 연차표창|4월 JCI 제출 (포상 위원회);;현지 정보|시차 -1시간 · 110V(어댑터 필요) · 신대만달러 · 무비자 90일 · 온라인 입국신고 확인;;참석 대상|중앙회장 · 회장단 · 감사 · 한국JC 임원 · 회원 · 국제실 임원", "points": "코리아 나이트는 한 가지 주제로 통일하고 2028 여수 코너를 둔다;;선발대 2명이 본진 하루 전 도착해 룸리스트 · 물품 점검;;매일 저녁 국제실 회의 (그 전에 총무실 · 의전실과 다음 날 일정 회의);;영어 가능 임원이 중앙회장 전 일정 통역 · 개막식 · 연차표창 대표단 좌석 확보;;준비물: 태극기 중형 · 소형, 리플릿 1,000장 이상, 포스터 30장 이상, 부식", "outputs": "회원 참가 안내서 (1차 답사 뒤 로컬 배포);;예산서 · 체크리스트 · 업무분담표;;결과 보고서 (귀국 2주 안)", "manual": "5-5 · 5-6 · 5-7 · 5-8"}, {"key": "wc", "order": 3, "title": "JCI 세계대회 2027 나고야", "short": "나고야 세계대회", "ids": "E16,E17", "aw": "세계", "also_owner": "", "main_event": "E17", "owner": "대회", "start": "2027-11-02", "end": "2027-11-06", "tentative": false, "place": "일본 나고야", "venue": "Nagoya Congress Center · 보조 IG Arena · 본부호텔 ANA Crowne Plaza Grand Court Nagoya", "goal": "대표단 · 코리아 나이트 · 연차표창 · 총회 대응", "goal_note": "주최 JCI Japan · JCI Nagoya, 테마 \"Shape the Future with ONE SPIRIT\"", "facts": "등록|조기 USD 590 (~2. 28.) · 일반 USD 650 (~9. 15.) · 그 뒤 USD 750, 공식 사이트 jciwc27.com;;연결 행사|발대식 10. 9.(잠정);;세계 연차표창|9월 한글 신청 · 10월 초 JCI 제출 (포상 위원회);;현지 정보|시차 없음 · 100V(어댑터 필요) · 엔 · 무비자 90일 · Visit Japan Web 입국 등록 권장", "points": "총회 투표: 투표 대표(Credentials) 등록 · 위임(Proxy) · 안건 사전 검토 (관계 · 사무국);;JCI 임원 선거: 후보 · 코커스 일정 · 한국JC 입장 정리 (중앙회장 결정);;차년도 세계회장 · EVP · VP와 다음 해 방한 일정 협의 (관계);;ASPAC과 같은 일: 협찬 · 코리아 나이트 · 입장 퍼포먼스 · 선발대 · 비상연락망;;나고야에서 2028 여수 홍보 · 각국 중앙회장 초청 (ASPAC 준비)", "outputs": "예산서 · 체크리스트 · 업무분담표;;결과 보고서 (귀국 2주 안);;다음 해 대회 사전등록 안내", "manual": "5-12 · 7-4"}, {"key": "yeosu", "order": 4, "title": "JCI ASPAC 2028 여수", "short": "2028 여수 ASPAC", "ids": "YS", "aw": "", "also_owner": "ASPAC 준비", "main_event": "", "owner": "ASPAC 준비", "start": "", "end": "", "tentative": true, "place": "전남 여수", "venue": "일자 · 장소 확인 필요", "goal": "2027 모든 국제 행사에서 여수 홍보 · 각국 초청", "goal_note": "2019 서귀포 이후 한국에서 다시 열리는 아시아 · 태평양 지역대회", "facts": "연중|2028 준비 측(여수 COC)과 연락 · 정기 협의;;5월 타이중|코리아 나이트 여수 코너 · 영상;;11월 나고야|여수 홍보 · 각국 중앙회장 초청;;연중|자매국 행사에서 여수 초청", "points": "각국 초청 대상 목록(중앙회장 · 국제실장 · JCI 임원)을 만들고 반응을 기록;;여수 홍보물 · 영상을 타이중 전에 준비 (리플릿 · 포스터);;코리아 나이트 디스플레이를 한국JC · 2028 여수로 통일;;2028 참가 목표 · 예산 제안을 연말까지 정리", "outputs": "각국 초청 대상 목록;;여수 홍보물 · 영상;;2028 참가 목표 · 예산 제안;;2028 국제실에 넘길 것: 초청 대상 반응 · 준비 측 연락 창구 · 홍보물 원본", "manual": "1-3 · 5-8 · 7-5"}], "goals": [{"goal": "타이중 ASPAC 한국JC 등록", "target": 500, "unit": "명", "event_id": "E09", "note": "코리아 나이트 부스 · 대표단 한 팀 운영"}, {"goal": "해외 국제대회 참가", "target": 2, "unit": "회", "event_id": "", "note": "ASPAC 타이중 · 세계대회 나고야"}, {"goal": "세네타 골프대회 골프팀", "target": 12, "unit": "팀", "event_id": "E05", "note": "비골퍼 40명 함께 (2023 목표 기준)"}, {"goal": "세네타 골프대회 비골퍼", "target": 40, "unit": "명", "event_id": "E05", "note": "2023 목표 기준"}, {"goal": "2028 여수 ASPAC 홍보", "target": null, "unit": "", "event_id": "", "note": "2027 모든 국제 행사에서 여수 홍보 · 각국 초청"}], "wc_fees": [{"tier": "조기 등록", "until": "2027-02-28", "usd": 590}, {"tier": "일반 등록", "until": "2027-09-15", "usd": 650}, {"tier": "늦은 등록", "until": null, "usd": 750}], "glossary": [{"category": "기본 구성", "abbr": "JCI", "english": "Junior Chamber International", "korean": "국제청년회의소", "no": 1}, {"category": "기본 구성", "abbr": "NOM", "english": "National Organization Member", "korean": "국가청년회의소", "no": 2}, {"category": "기본 구성", "abbr": "", "english": "Potential NOM", "korean": "잠정회원국", "no": 3}, {"category": "기본 구성", "abbr": "", "english": "Provisional NOM", "korean": "준회원국", "no": 4}, {"category": "기본 구성", "abbr": "", "english": "Fully Affiliated NOM", "korean": "정회원국", "no": 5}, {"category": "기본 구성", "abbr": "ROM", "english": "Regional Organization Member", "korean": "지구청년회의소", "no": 6}, {"category": "기본 구성", "abbr": "", "english": "State JC", "korean": "미국 주 청년회의소", "no": 7}, {"category": "기본 구성", "abbr": "LOM", "english": "Local Organization Member", "korean": "지방회의소", "no": 8}, {"category": "기본 구성", "abbr": "", "english": "Local Chapter", "korean": "지방회의소", "no": 9}, {"category": "JCI 직책", "abbr": "WP", "english": "JCI President", "korean": "세계회장", "no": 10}, {"category": "JCI 직책", "abbr": "IPP", "english": "Immediate Past President", "korean": "직전회장", "no": 11}, {"category": "JCI 직책", "abbr": "PP", "english": "Past President", "korean": "역대회장", "no": 12}, {"category": "JCI 직책", "abbr": "GLC", "english": "General Legal Counselor", "korean": "법제상임부회장", "no": 13}, {"category": "JCI 직책", "abbr": "TREAS", "english": "Treasurer", "korean": "재정상임부회장", "no": 14}, {"category": "JCI 직책", "abbr": "EVP", "english": "Executive Vice President", "korean": "상임부회장", "no": 15}, {"category": "JCI 직책", "abbr": "VP", "english": "Vice President", "korean": "부회장", "no": 16}, {"category": "JCI 직책", "abbr": "SG", "english": "JCI Secretary General", "korean": "JCI 사무총장", "no": 17}, {"category": "JCI 직책", "abbr": "TROT", "english": "Training for Trainers", "korean": "연수원 교수를 위한 연수", "no": 18}, {"category": "JCI 직책", "abbr": "", "english": "JCI Officer", "korean": "JCI 임원", "no": 19}, {"category": "JCI 직책", "abbr": "CP", "english": "Chairperson", "korean": "위원장", "no": 20}, {"category": "JCI 직책", "abbr": "CEATTP", "english": "Chief Executive Assistant to the President", "korean": "세계회장 수석 상임 보좌역", "no": 21}, {"category": "JCI 직책", "abbr": "", "english": "JCI Senator", "korean": "세네타 회원", "no": 22}, {"category": "JCI 직책", "abbr": "", "english": "Candidates", "korean": "후보자", "no": 23}, {"category": "JCI 직책", "abbr": "", "english": "JCI Appointee", "korean": "JCI 임명직 임원", "no": 24}, {"category": "한국JC 직책", "abbr": "NP", "english": "National President", "korean": "중앙회장", "no": 25}, {"category": "한국JC 직책", "abbr": "IPP", "english": "Immediate Past President", "korean": "직전중앙회장", "no": 26}, {"category": "한국JC 직책", "abbr": "SEVP", "english": "Senior Executive Vice President", "korean": "상임부회장", "no": 27}, {"category": "한국JC 직책", "abbr": "EVP", "english": "Executive Vice President", "korean": "부회장", "no": 28}, {"category": "한국JC 직책", "abbr": "", "english": "Audit", "korean": "감사", "no": 29}, {"category": "한국JC 직책", "abbr": "SG", "english": "Secretary General", "korean": "사무총장", "no": 30}, {"category": "한국JC 직책", "abbr": "VP", "english": "Vice President", "korean": "실장", "no": 31}, {"category": "한국JC 직책", "abbr": "", "english": "Chairman", "korean": "위원장", "no": 32}, {"category": "한국JC 직책", "abbr": "", "english": "Director", "korean": "이사", "no": 33}, {"category": "한국JC 직책", "abbr": "", "english": "NOM Member", "korean": "전문위원", "no": 34}, {"category": "한국JC 직책", "abbr": "", "english": "Regional", "korean": "지구", "no": 35}, {"category": "한국JC 직책", "abbr": "", "english": "Local", "korean": "로컬", "no": 36}, {"category": "회의", "abbr": "GA", "english": "General Assembly", "korean": "총회", "no": 37}, {"category": "회의", "abbr": "BOD", "english": "Board of Directors Meeting", "korean": "이사회", "no": 38}, {"category": "회의", "abbr": "JBM", "english": "January Board of Director's Meeting", "korean": "1월 이사회", "no": 39}, {"category": "회의", "abbr": "", "english": "Executive Committee Meeting", "korean": "상무위원회", "no": 40}, {"category": "회의", "abbr": "MYE", "english": "Mid-Year Executive Committee Meeting", "korean": "연중 상무위원회", "no": 41}, {"category": "회의", "abbr": "", "english": "Committee Meeting", "korean": "위원회 회의", "no": 42}, {"category": "회의", "abbr": "", "english": "Joint Executive Board Meeting", "korean": "합동상무위원회", "no": 43}, {"category": "회의", "abbr": "", "english": "Constitution and Policy Manual", "korean": "정관 및 운영규정 매뉴얼", "no": 44}, {"category": "위원회·조직", "abbr": "", "english": "Growth & Development Committee", "korean": "성장발전 위원회", "no": 45}, {"category": "위원회·조직", "abbr": "", "english": "UN External Affairs Committee", "korean": "UN 대외협력 위원회", "no": 46}, {"category": "위원회·조직", "abbr": "", "english": "Sponsorship Committee", "korean": "스폰서십 위원회", "no": 47}, {"category": "위원회·조직", "abbr": "", "english": "Peace is Possible Committee", "korean": "피스 이즈 파서블 위원회", "no": 48}, {"category": "위원회·조직", "abbr": "", "english": "Skills Development Committee", "korean": "능력개발 위원회", "no": 49}, {"category": "위원회·조직", "abbr": "", "english": "Alumni Relations Committee", "korean": "특우회 위원회", "no": 50}, {"category": "위원회·조직", "abbr": "", "english": "Audit Committee", "korean": "감사 위원회", "no": 51}, {"category": "위원회·조직", "abbr": "", "english": "Strategic Committee", "korean": "전략 위원회", "no": 52}, {"category": "위원회·조직", "abbr": "", "english": "JCI Foundation Committee", "korean": "JCI 기금관리위원회", "no": 53}, {"category": "위원회·조직", "abbr": "APDC", "english": "JCI Asia Pacific Development Council", "korean": "아시아태평양개발위원회", "no": 54}, {"category": "위원회·조직", "abbr": "", "english": "APDC Councilor", "korean": "APDC 카운슬러", "no": 55}, {"category": "위원회·조직", "abbr": "APDC DO", "english": "APDC Development Officer", "korean": "APDC 개발위원", "no": 56}, {"category": "위원회·조직", "abbr": "", "english": "JCI Senate", "korean": "세네타 조직", "no": 57}, {"category": "위원회·조직", "abbr": "COC", "english": "Conference Organizing Committee", "korean": "조직위원회", "no": 58}, {"category": "공식 연수", "abbr": "", "english": "JCI Impact", "korean": "JCI 공식연수 프로그램(임팩트)", "no": 59}, {"category": "공식 연수", "abbr": "", "english": "JCI Achieve", "korean": "JCI 공식연수 프로그램(어취브)", "no": 60}, {"category": "공식 연수", "abbr": "", "english": "JCI Admin", "korean": "JCI 공식연수 프로그램(어드민)", "no": 61}, {"category": "국제대회", "abbr": "", "english": "NOM President Meeting", "korean": "중앙회장 회의", "no": 62}, {"category": "국제대회", "abbr": "", "english": "First Timer Orientation", "korean": "첫 참가자 오리엔테이션", "no": 63}, {"category": "국제대회", "abbr": "", "english": "World Presidential Reception", "korean": "세계회장 리셉션", "no": 64}, {"category": "국제대회", "abbr": "", "english": "Opening Ceremony", "korean": "개회식", "no": 65}, {"category": "국제대회", "abbr": "", "english": "Award Ceremony", "korean": "연차표창", "no": 66}, {"category": "국제대회", "abbr": "TOYP", "english": "The Outstanding Young Persons", "korean": "세계청년대상", "no": 67}, {"category": "국제대회", "abbr": "", "english": "Morning Show", "korean": "모닝쇼", "no": 68}, {"category": "국제대회", "abbr": "WC", "english": "World Congress", "korean": "세계대회", "no": 69}, {"category": "국제대회", "abbr": "ASPAC", "english": "JCI Asia-Pacific Conference", "korean": "아시아 태평양 지역대회", "no": 70}, {"category": "국제대회", "abbr": "", "english": "ASPAC Senate Golf", "korean": "아태지역 세네타골프", "no": 71}, {"category": "국제대회", "abbr": "", "english": "(국가명) Night", "korean": "각국 나이트 행사", "no": 72}, {"category": "국제대회", "abbr": "", "english": "Gala", "korean": "폐막연회", "no": 73}, {"category": "국제대회", "abbr": "", "english": "VIP Luncheon", "korean": "VIP 오찬 (초대장 필요)", "no": 74}, {"category": "국제대회", "abbr": "", "english": "Senate Dinner, Senate Party", "korean": "세네타 저녁 만찬, 파티", "no": 75}, {"category": "국제대회", "abbr": "", "english": "Delegates", "korean": "등록자", "no": 76}, {"category": "국제대회", "abbr": "", "english": "Twinning Ceremony", "korean": "자매결연식", "no": 77}, {"category": "국제대회", "abbr": "", "english": "Global Village", "korean": "글로벌 빌리지", "no": 78}, {"category": "국제대회", "abbr": "", "english": "Election", "korean": "투표, 선거", "no": 79}, {"category": "국제대회", "abbr": "", "english": "Registration", "korean": "등록", "no": 80}, {"category": "국제대회", "abbr": "", "english": "JCI Sales", "korean": "JCI 용품 판매", "no": 81}, {"category": "기타", "abbr": "", "english": "JCI Foundation", "korean": "JCI 기금", "no": 82}, {"category": "기타", "abbr": "PoA", "english": "Plan of Action", "korean": "플랜 오브 액션", "no": 83}, {"category": "기타", "abbr": "HQ", "english": "JCI Headquarters", "korean": "JCI 본부", "no": 84}, {"category": "기타", "abbr": "SDG", "english": "Sustainable Development Goals", "korean": "지속가능발전목표", "no": 85}], "attendance": [], "budget": [], "spending2026": [], "task_edits": [], "att_edits": []}</script>
+<script>window.dash = (() => {
+  const raw = JSON.parse(document.getElementById('ia-data').textContent);
+  const calcs = {}; const draws = {}; const subs = []; let cache = {};
+  let params = { owner: '', status: '', q: '', gq: '', tab: '' };
+  try { const h = new URLSearchParams(location.search).get('tab'); if (h) params.tab = h; } catch (e) {}
+  const data = (id) => {
+    if (raw[id]) return { status: 'ok', data: raw[id] };
+    if (calcs[id]) { if (!cache[id]) { const c = calcs[id]; cache[id] = { status: 'ok', data: c.fn(...c.inputs.map((i) => data(i).data)) }; } return cache[id]; }
+    return { status: 'missing', data: [] };
+  };
+  const drawAll = () => {
+    subs.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+    document.querySelectorAll('[data-draw]').forEach((el) => { const f = draws[el.dataset.draw]; if (f) { try { f(el); } catch (e) { console.error(el.dataset.draw, e); } } });
+  };
+  let started = false;
+  return {
+    calc: (id, o) => { calcs[id] = o; },
+    loader: () => {},
+    draw: (n, f) => { if (typeof f === 'function') { draws[n] = f; return; } if (!started) return; document.querySelectorAll(`[data-draw="${n}"]`).forEach((el) => { try { draws[n] && draws[n](el); } catch (e) { console.error(e); } }); },
+    data,
+    params: () => params,
+    setParams: (p) => { for (const k in p) params[k] = p[k] == null ? '' : p[k]; cache = {}; if (started) drawAll(); },
+    resetParams: () => {},
+    onData: (f) => { subs.push(f); },
+    colors: ['#0097D7', '#B08800', '#1F4789', '#2E8F8F', '#7a4fb8', '#d97757', '#5f6b73', '#52b788'],
+    setLink: () => {}, refresh: () => {},
+    _start: () => { started = true; drawAll(); }
+  };
+})();
+</script>
+<style>
+.ia{--bad:var(--color-bad);--warn:var(--color-warn);--ok:var(--color-ok);--gap:18px;display:flex;flex-direction:column;gap:28px;font-family:var(--font-anthropic-sans);font-size:15px;line-height:1.5;color:var(--color-fg)}
+.ia h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,3.6vw,36px);line-height:1.15;margin:0}
+.ia h2{font-size:20px;font-weight:600;margin:0}
+.ia h3{font-size:15px;font-weight:600;margin:0}
+.ia p{margin:0}
+.ia-muted{color:var(--color-fg-muted)}
+.ia-small{font-size:13px}
+.ia-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px;padding:20px;min-width:0}
+.ia-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
+.ia-lede{font-size:17px;margin-top:8px;max-width:72ch}
+.ia-lede b{font-weight:600}
+.ia-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ia-nav a{font-size:14px;color:inherit;text-decoration:none;border:1px solid var(--color-border-line);border-radius:999px;padding:5px 12px;background:var(--color-panel)}
+.ia-nav a:hover{border-color:var(--color-fg-muted)}
+
+.ia-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.ia-tile{border-radius:14px;padding:18px 20px;border:1px solid var(--color-border-line);background:var(--color-panel)}
+.ia-tile .lab{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.ia-tile .num{font-family:var(--font-anthropic-serif);font-size:46px;line-height:1.05;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.ia-tile .num small{font-family:var(--font-anthropic-sans);font-size:18px;margin-left:3px;color:var(--color-fg-muted)}
+.ia-tile .sub{font-size:13px;color:var(--color-fg-muted)}
+.ia-tile.t-bad{background:color-mix(in srgb,var(--bad) 9%,var(--color-panel));border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.ia-tile.t-bad .lab,.ia-tile.t-bad .num{color:var(--bad)}
+.ia-tile.t-warn{background:color-mix(in srgb,var(--warn) 10%,var(--color-panel));border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.ia-tile.t-warn .lab,.ia-tile.t-warn .num{color:var(--warn)}
+.ia-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+
+.ia-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ia-chip{font:inherit;font-size:14px;padding:6px 13px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.ia-chip:hover{border-color:var(--color-fg-muted)}
+.ia-chip[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.ia-seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:999px;overflow:hidden}
+.ia-seg button{font:inherit;font-size:13px;padding:5px 12px;border:0;background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.ia-seg button[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg)}
+.ia-filters{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+
+.ia-now{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.ia-col h3{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:16px}
+.ia-col.c-bad h3{color:var(--bad)}
+.ia-col.c-warn h3{color:var(--warn)}
+.ia-col.c-next h3{color:var(--color-fg)}
+.ia-list{display:flex;flex-direction:column;gap:8px}
+.ia-task{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:12px;border:1px solid var(--color-border-line);background:var(--color-bg)}
+.ia-task.k-bad{border-left:5px solid var(--bad)}
+.ia-task.k-warn{border-left:5px solid var(--warn)}
+.ia-task.k-next{border-left:5px solid var(--color-border-line)}
+.ia-when{text-align:center;line-height:1.15}
+.ia-when b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.ia-when span{display:block;font-size:12px;font-weight:600;margin-top:3px}
+.k-bad .ia-when span{color:var(--bad)}
+.k-warn .ia-when span{color:var(--warn)}
+.ia-task .t{font-size:15.5px;font-weight:600}
+.ia-task .d{font-size:13px;color:var(--color-fg-muted);margin-top:2px}
+.ia-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ia-tag{font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--color-border-line);white-space:nowrap;background:var(--color-panel)}
+.ia-tag.own{border-color:transparent;color:#fff;font-weight:600}
+.ia-empty{padding:14px;border-radius:12px;border:1px dashed var(--color-border-line);color:var(--color-fg-muted);font-size:14px}
+
+.ia-bars{display:flex;flex-direction:column;gap:12px}
+.ia-bar-row{display:grid;grid-template-columns:110px 1fr 170px;gap:12px;align-items:center}
+.ia-bar-name{font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px}
+.ia-bar{height:14px;border-radius:7px;background:color-mix(in srgb,var(--color-fg) 9%,transparent);overflow:hidden;display:flex}
+.ia-bar i{display:block;height:100%}
+.ia-bar-num{font-size:13px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.ia-bar-num .b{color:var(--bad);font-weight:600}
+.ia-bar-num .w{color:var(--warn);font-weight:600}
+@media (max-width:560px){.ia-bar-row{grid-template-columns:1fr}.ia-bar-num{text-align:left}}
+.ia-key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--color-fg-muted)}
+.ia-key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+.ia-cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}
+.ia-month{border:1px solid var(--color-border-line);border-radius:12px;padding:10px 12px;min-height:92px;background:var(--color-bg)}
+.ia-month.now{border:2px solid var(--color-fg)}
+.ia-month .mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.ia-month .mh b{font-size:15px}
+.ia-ev{display:block;font-size:13.5px;line-height:1.35;padding:5px 8px;border-radius:7px;margin-bottom:5px;background:var(--color-panel);border-left:4px solid var(--color-border-line)}
+.ia-ev .dd{font-weight:700;font-variant-numeric:tabular-nums;margin-right:4px}
+.ia-ev .pl{display:block;font-size:12px;color:var(--color-fg-muted)}
+.ia-ev.past{opacity:.45}
+
+.ia-ev-list{display:flex;flex-direction:column}
+.ia-evrow{display:grid;grid-template-columns:92px 1fr 170px;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--color-border-line)}
+.ia-evrow:last-child{border-bottom:0}
+.ia-evrow .dt{font-variant-numeric:tabular-nums;font-weight:600}
+.ia-evrow .dt span{display:block;font-size:12px;font-weight:400;color:var(--color-fg-muted)}
+.ia-evrow .nm{font-weight:600}
+.ia-evrow .meta{font-size:13px;color:var(--color-fg-muted)}
+.ia-evrow .pg{font-size:12.5px;color:var(--color-fg-muted);text-align:right}
+.ia-evrow .pg .ia-bar{height:8px;margin-top:5px}
+.ia-evrow.past{opacity:.45}
+@media (max-width:620px){.ia-evrow{grid-template-columns:80px 1fr}.ia-evrow .pg{grid-column:2;text-align:left}}
+
+.ia-scroll{overflow:auto}
+.ia table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.ia th,.ia td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.ia thead th{font-weight:600;color:var(--color-fg-muted);font-size:13px;white-space:nowrap;position:sticky;top:0;background:var(--color-panel)}
+.ia td.n,.ia th.n{text-align:right;white-space:nowrap}
+.ia td.late{color:var(--bad);font-weight:600}
+.ia td.soon{color:var(--warn);font-weight:600}
+.ia-pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;white-space:nowrap;border:1px solid var(--color-border-line)}
+.ia-pill.s-done{background:color-mix(in srgb,var(--ok) 15%,transparent);border-color:transparent;color:var(--ok)}
+.ia-pill.s-doing{background:color-mix(in srgb,var(--color-fg) 10%,transparent);border-color:transparent;font-weight:600}
+.ia-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.ia-input{font:inherit;font-size:16px;padding:7px 11px;border-radius:9px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg)}
+.ia-input[type=search]{min-width:min(100%,260px)}
+
+.ia-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.ia-goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.ia-goal .num{font-family:var(--font-anthropic-serif);font-size:40px;line-height:1.1;margin:6px 0 2px}
+.ia-goal .num small{font-family:var(--font-anthropic-sans);font-size:17px;margin-left:3px;color:var(--color-fg-muted)}
+.ia-fees{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.ia-fee{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 10px;border-radius:9px;background:var(--color-bg);border:1px solid var(--color-border-line)}
+.ia-fee.cur{border:2px solid var(--color-fg)}
+.ia-fee b{font-size:18px;font-variant-numeric:tabular-nums}
+
+.ia-chart{position:relative;min-height:250px}
+.ia-chart svg{display:block;width:100%}
+.ia-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:6px 9px;font-size:12px;white-space:nowrap}
+.ia details>summary{cursor:pointer;font-weight:600;font-size:15px;padding:4px 0}
+.ia details[open]>summary{margin-bottom:12px}
+.ia-note{font-size:14px;padding:12px 14px;border-radius:10px;background:var(--color-bg);border:1px solid var(--color-border-line)}
+.ia-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:6px;border-radius:14px;background:var(--color-panel);border:1px solid var(--color-border-line)}
+.ia-tab{font:inherit;font-size:15px;font-weight:600;padding:9px 16px;border-radius:10px;border:0;background:transparent;color:var(--color-fg-muted);cursor:pointer}
+.ia-tab:hover{color:var(--color-fg);background:var(--color-bg)}
+.ia-tab[aria-selected="true"]{background:var(--color-fg);color:var(--color-bg)}
+.ia-pane{display:flex;flex-direction:column;gap:28px}
+.ia-pane[hidden]{display:none}
+.ia-core{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.ia-corecard{font:inherit;text-align:left;cursor:pointer;color:inherit;display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;border:1px solid var(--color-border-line);border-top:6px solid var(--color-border-line);background:var(--color-panel)}
+.ia-corecard:hover{border-color:var(--color-fg-muted)}
+.ia-corecard .cc-t{font-size:17px;font-weight:700}
+.ia-corecard .cc-d{font-family:var(--font-anthropic-serif);font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.ia-corecard .cc-m{font-size:13px;color:var(--color-fg-muted)}
+.ia-corecard .cc-s{font-size:13px}
+.ia-corecard .cc-s b.bad{color:var(--bad)}
+.ia-corecard .cc-s b.warn{color:var(--warn)}
+.ia-corecard .cc-go{font-size:13px;font-weight:600;margin-top:4px}
+.ia-hero{border-radius:16px;padding:24px;border:1px solid var(--color-border-line);border-left:8px solid var(--color-fg);background:var(--color-panel)}
+.ia-hero .hx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start}
+.ia-hero .h-title{font-family:var(--font-anthropic-serif);font-size:clamp(26px,3.4vw,34px);line-height:1.15}
+.ia-hero .h-when{font-size:18px;font-weight:600;margin-top:6px}
+.ia-hero .h-where{font-size:14px;color:var(--color-fg-muted);margin-top:2px}
+.ia-hero .h-dday{font-family:var(--font-anthropic-serif);font-size:56px;line-height:1;font-variant-numeric:tabular-nums;text-align:right}
+.ia-hero .h-dday small{display:block;font-family:var(--font-anthropic-sans);font-size:13px;color:var(--color-fg-muted);margin-top:4px}
+.ia-hero .h-goal{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--color-bg);border:1px solid var(--color-border-line)}
+.ia-hero .h-goal b{font-size:18px}
+.ia-hero .h-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px;margin-top:14px}
+.ia-hero .h-stat{padding:10px 12px;border-radius:10px;background:var(--color-bg);border:1px solid var(--color-border-line)}
+.ia-hero .h-stat .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.ia-hero .h-stat .l{font-size:12.5px;color:var(--color-fg-muted)}
+.ia-hero .h-stat.bad .v{color:var(--bad)}
+.ia-hero .h-stat.warn .v{color:var(--warn)}
+.ia-tl{display:flex;flex-direction:column}
+.ia-tl .mo{font-size:13px;font-weight:700;color:var(--color-fg-muted);padding:14px 0 6px;border-bottom:1px solid var(--color-border-line)}
+.ia-tl .mo:first-child{padding-top:0}
+.ia-tlrow{display:grid;grid-template-columns:64px 82px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--color-border-line)}
+.ia-tlrow .dt{font-weight:700;font-variant-numeric:tabular-nums}
+.ia-tlrow .dl{font-size:12.5px;font-weight:600;color:var(--color-fg-muted)}
+.ia-tlrow.late .dl{color:var(--bad)}
+.ia-tlrow.soon .dl{color:var(--warn)}
+.ia-tlrow.done{opacity:.55}
+.ia-tlrow .tt{font-weight:600}
+@media (max-width:560px){.ia-tlrow{grid-template-columns:56px 1fr}.ia-tlrow .dl{grid-column:1}.ia-tlrow .tx{grid-column:2;grid-row:1 / span 2}.ia-tlrow .st{grid-column:2}}
+.ia-facts{display:flex;flex-direction:column;gap:10px}
+.ia-fact{display:grid;grid-template-columns:110px 1fr;gap:10px;font-size:14px}
+.ia-fact .k{font-weight:600;color:var(--color-fg-muted)}
+.ia-points{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:14.5px}
+.ia-side{display:flex;flex-direction:column;gap:16px}
+.ia-months{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;align-items:end;height:210px;padding-top:8px}
+.ia-mcol{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:100%;min-width:0}
+.ia-mcol .cnt{font-size:12.5px;font-weight:700;text-align:center;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.ia-mcol .stk{display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden}
+.ia-mcol .stk i{display:block;width:100%}
+.ia-mcol .lab{font-size:12px;color:var(--color-fg-muted);text-align:center;margin-top:5px;border-top:1px solid var(--color-border-line);padding-top:4px}
+.ia-mcol.now .lab{color:var(--color-fg);font-weight:700}
+.ia-memo{font-size:12.5px;margin-top:3px;color:var(--color-fg-muted)}
+.ia-tag.who{background:var(--color-bg)}
+.ia-tag.nobody{border-style:dashed;color:var(--color-fg-muted)}
+.ia-band{position:relative;overflow:hidden;border-radius:18px;padding:30px 30px 28px;background:var(--ia-brand,var(--color-fg));color:#fff}
+.ia-band .k{position:relative;z-index:1;font-size:13px;font-weight:700;letter-spacing:.1em}
+.ia-band h1{position:relative;z-index:1;color:#fff;font-weight:600;margin-top:8px}
+.ia-band .s{position:relative;z-index:1;font-size:15px;font-weight:500;margin-top:8px}
+.ia-ripple{position:absolute;right:-70px;top:50%;width:320px;height:320px;transform:translateY(-50%);color:rgba(255,255,255,.22);pointer-events:none}
+@media (max-width:560px){.ia-ripple{right:-150px;opacity:.6}}
+.ia h2{border-left:4px solid var(--ia-brand,var(--color-fg));padding-left:10px}
+.ia .ia-band h1{border:0;padding:0}
+.ia-tab[aria-selected="true"],.ia-chip[aria-pressed="true"]{background:var(--ia-brand,var(--color-fg));border-color:var(--ia-brand,var(--color-fg));color:#fff}
+.ia-nav a:hover{border-color:var(--ia-brand,var(--color-fg-muted));color:var(--ia-brand,inherit)}
+.ia-tile{border-top:4px solid var(--ia-brand,var(--color-border-line))}
+.ia-tile.t-warn{border-top-color:var(--warn)}
+.ia-tile:not(.t-warn) .num{color:var(--ia-brand,var(--color-fg))}
+.ia-tile .num small{color:var(--color-fg-muted)}
+.ia-tile .num,.ia-corecard .cc-d,.ia-hero .h-dday,.ia-goal .num{font-weight:600}
+.ia-hero{border-left-color:var(--ia-brand,var(--color-fg))}
+.ia-corecard .cc-go{color:var(--ia-brand,inherit)}
+.ia-month.now{border-color:var(--ia-brand,var(--color-fg))}
+.ia-fee.cur{border-color:var(--ia-brand,var(--color-fg))}
+.ia,.ia *{word-break:keep-all;overflow-wrap:break-word;hyphens:manual}
+.ia h1,.ia h2,.ia h3{text-wrap:balance}
+.ia-btn{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:9px;border:1px solid var(--ia-brand,var(--color-fg));background:var(--ia-brand,var(--color-fg));color:#fff;cursor:pointer}
+.ia-btn.ghost{background:transparent;color:var(--color-fg);border-color:var(--color-border-line)}
+.ia-btn.sm{font-size:12.5px;padding:3px 10px;border-radius:7px}
+.ia-editor{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:40px 14px;background:rgba(19,15,45,.45);overflow:auto}
+.ia-editor[hidden]{display:none}
+.ia-editor-box{width:min(100%,520px);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.ia-editor label,.ia-attform label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--color-fg-muted)}
+.ia-editor .ia-input,.ia-attform .ia-input{width:100%;box-sizing:border-box}
+.ia-editor .row,.ia-attform .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ia-edtitle{font-size:15px;font-weight:600}
+.ia-attform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;padding:14px;border-radius:12px;background:var(--color-bg);border:1px solid var(--color-border-line);margin-bottom:16px}
+.ia-attform[hidden]{display:none}
+.ia-ok-msg{color:var(--color-ok)}
+.ia-bad-msg{color:var(--color-bad)}
+.ia-tag.edited{border-color:var(--ia-brand,var(--color-fg));color:var(--ia-brand,var(--color-fg));font-weight:600}
+.ia-att{display:flex;flex-direction:column;gap:12px}
+.ia-attev{padding:12px 14px;border-radius:12px;border:1px solid var(--color-border-line);background:var(--color-bg)}
+.ia-attev .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-weight:600}
+.ia-attev .c{font-size:13px;color:var(--color-fg-muted);font-weight:400}
+.ia-attev .names{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ia-person{display:inline-flex;align-items:center;gap:4px;font-size:13px;padding:2px 4px 2px 9px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-panel)}
+.ia-person button{font:inherit;font-size:12px;border:0;background:transparent;color:var(--color-fg-muted);cursor:pointer;padding:0 4px}
+.ia-person.edited{border-color:var(--ia-brand,var(--color-fg))}
+</style>
+
+<div class="ia">
+
+<header id="top">
+  <div class="ia-band">
+    <svg class="ia-ripple" viewBox="0 0 300 300" aria-hidden="true" focusable="false"><circle cx="150" cy="150" r="14" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="16.0 6" transform="rotate(0 150 150)"/><circle cx="150" cy="150" r="32" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="44.3 6" transform="rotate(15 150 150)"/><circle cx="150" cy="150" r="50" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="72.5 6" transform="rotate(30 150 150)"/><circle cx="150" cy="150" r="68" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="100.8 6" transform="rotate(45 150 150)"/><circle cx="150" cy="150" r="86" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="129.1 6" transform="rotate(60 150 150)"/><circle cx="150" cy="150" r="104" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="157.4 6" transform="rotate(75 150 150)"/></svg>
+    <div class="k">JCI KOREA · INTERNATIONAL AFFAIRS</div>
+    <h1>2027 한국JC 국제실 대시보드</h1>
+    <div class="s">타이중 ASPAC · 나고야 세계대회 · 세네타 골프 · 2028 여수 ASPAC</div>
+  </div>
+  <p class="ia-lede">앞으로 2주 안에 <b class="dash-skeleton" data-draw="lede-soon" data-source="c_kpi" data-field="soon" data-row="0">—</b>건이 마감됩니다. 다음 행사는 <b data-draw="lede-next" data-source="c_next" data-field="name" data-row="0">—</b>(<span data-draw="lede-next-date" data-source="c_next" data-field="start" data-row="0">—</span>)입니다.</p>
+  <p class="ia-muted ia-small" style="margin-top:6px">할 일과 기한은 「2027 국제실 업무 Progress Check List」, 날짜는 대부분 잠정입니다. 이 페이지는 국제실 관리자용 대시보드를 옮긴 읽기 전용 사본입니다(기준 2026-12-13 16:23). 할 일 상태와 참석은 관리자 대시보드에서 입력하고, 갱신 때 이 페이지에 반영됩니다.</p>
+  <div class="ia-tabs" role="tablist" aria-label="대시보드 탭">
+    <button class="ia-tab" role="tab" data-tab="all" aria-selected="true">전체 현황</button>
+    <button class="ia-tab" role="tab" data-tab="golf" aria-selected="false">세네타 골프</button>
+    <button class="ia-tab" role="tab" data-tab="aspac" aria-selected="false">타이중 ASPAC</button>
+    <button class="ia-tab" role="tab" data-tab="wc" aria-selected="false">나고야 세계대회</button>
+    <button class="ia-tab" role="tab" data-tab="yeosu" aria-selected="false">2028 여수 ASPAC</button>
+  </div>
+</header>
+
+<div class="ia-pane" data-pane="all">
+
+<section id="core" data-embeddable>
+  <div class="ia-head"><h2>핵심 사업</h2><p class="ia-muted ia-small">카드를 누르면 사업별 탭으로 갑니다.</p></div>
+  <div class="ia-core" data-draw="core-cards" data-source="c_prog"></div>
+</section>
+
+<nav class="ia-nav" aria-label="바로가기">
+  <a href="#now">지금 할 일</a><a href="#committee">위원회별 진행</a><a href="#calendar">연간 일정</a><a href="#events">행사별 준비</a><a href="#all">전체 체크리스트</a><a href="#goals">목표</a><a href="#glossary">JCI 용어</a>
+</nav>
+
+<section class="ia-tiles" id="kpis">
+  <div class="ia-tile t-warn" id="kpi-soon" data-embeddable>
+    <div class="lab"><span class="ia-dot" style="background:var(--color-warn)"></span>2주 안 마감</div>
+    <div class="num"><span data-draw="k-soon" data-source="c_kpi" data-field="soon" data-row="0">—</span><small>건</small></div>
+    <div class="sub">오늘부터 14일 안</div>
+  </div>
+  <div class="ia-tile" id="kpi-rate" data-embeddable>
+    <div class="lab">전체 진행률</div>
+    <div class="num"><span data-draw="k-rate" data-source="c_kpi" data-field="rate_pct" data-row="0">—</span><small>%</small></div>
+    <div class="sub">완료 <span data-draw="k-done" data-source="c_kpi" data-field="done" data-row="0">—</span> · 진행 중 <span data-draw="k-doing" data-source="c_kpi" data-field="doing" data-row="0">—</span> · 전체 <span data-draw="k-total" data-source="c_kpi" data-field="total" data-row="0">—</span>건</div>
+  </div>
+  <div class="ia-tile" id="kpi-next" data-embeddable>
+    <div class="lab">다음 행사까지</div>
+    <div class="num">D-<span data-draw="k-next" data-source="c_next" data-field="days" data-row="0">—</span></div>
+    <div class="sub" data-draw="k-next-sub">—</div>
+  </div>
+  <div class="ia-tile" id="kpi-assign" data-embeddable>
+    <div class="lab">담당자 배정</div>
+    <div class="num"><span data-draw="k-assigned" data-source="c_kpi" data-field="assigned" data-row="0">—</span><small>/ <span data-draw="k-total2" data-source="c_kpi" data-field="total" data-row="0">—</span>건</small></div>
+    <div class="sub">체크리스트 담당자 칸이 채워진 할 일</div>
+  </div>
+  <div class="ia-tile" id="kpi-events" data-embeddable>
+    <div class="lab">2027 국제실 행사</div>
+    <div class="num"><span data-draw="k-ev" data-source="c_kpi" data-field="events" data-row="0">—</span><small>개</small></div>
+    <div class="sub">해외 <span data-draw="k-abroad" data-source="c_kpi" data-field="abroad" data-row="0">—</span> · 국내 <span data-draw="k-home" data-source="c_kpi" data-field="home" data-row="0">—</span></div>
+  </div>
+</section>
+
+<section class="ia-card" id="now" data-embeddable>
+  <div class="ia-head">
+    <div>
+      <h2>지금 할 일</h2>
+      <p class="ia-muted ia-small" style="margin-top:4px">위원회를 고르면 그 위원회 일만 보입니다. 아래 전체 체크리스트에도 같이 적용됩니다.</p>
+    </div>
+  </div>
+  <div class="ia-filters">
+    <div class="ia-chips ia-owner-chips" role="group" aria-label="주관 위원회">
+      <button class="ia-chip" data-owner="" aria-pressed="true">전체</button>
+      <button class="ia-chip" data-owner="국제실장" aria-pressed="false">국제실장</button>
+      <button class="ia-chip" data-owner="간사" aria-pressed="false">간사</button>
+      <button class="ia-chip" data-owner="국제실 전원" aria-pressed="false">국제실 전원</button>
+      <button class="ia-chip" data-owner="관계" aria-pressed="false">관계</button>
+      <button class="ia-chip" data-owner="교류" aria-pressed="false">교류</button>
+      <button class="ia-chip" data-owner="대회" aria-pressed="false">대회</button>
+      <button class="ia-chip" data-owner="포상" aria-pressed="false">포상</button>
+      <button class="ia-chip" data-owner="ASPAC 준비" aria-pressed="false">ASPAC 준비</button>
+      <button class="ia-chip" data-owner="세네타" aria-pressed="false">세네타</button>
+    </div>
+  </div>
+  <div class="ia-now">
+    <div class="ia-col c-warn">
+      <h3><span class="ia-dot" style="background:var(--color-warn)"></span>2주 안 마감 <span data-draw="now-soon-n">—</span></h3>
+      <div class="ia-list" data-draw="now-soon" data-source="c_tasks"></div>
+    </div>
+    <div class="ia-col c-next">
+      <h3><span class="ia-dot" style="background:var(--color-border-line)"></span>그다음 (15~45일) <span data-draw="now-next-n">—</span></h3>
+      <div class="ia-list" data-draw="now-next" data-source="c_tasks"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ia-card" id="committee" data-embeddable>
+  <div class="ia-head">
+    <div>
+      <h2>위원회별 진행</h2>
+      <p class="ia-muted ia-small" style="margin-top:4px">분기 대면회의(1분기 · 2분기 · 3분기 · 결산)에서 이 진행 현황으로 위원회별 점검을 합니다.</p>
+    </div>
+    <div class="ia-key"><span><i style="background:var(--color-ok)"></i>완료</span><span><i style="background:var(--color-fg)"></i>진행 중</span><span><i style="background:var(--color-warn)"></i>보류</span><span><i style="background:color-mix(in srgb,var(--color-fg) 9%,transparent)"></i>예정</span></div>
+  </div>
+  <div class="ia-bars" data-draw="owner-bars" data-source="c_owner"></div>
+</section>
+
+<section class="ia-card" id="months" data-embeddable>
+  <div class="ia-head">
+    <div>
+      <h2>월별 업무량</h2>
+      <p class="ia-muted ia-small" style="margin-top:4px">기한이 든 달마다 할 일이 몇 건인지, 주관 위원회 색으로 쌓았습니다. 바쁜 달을 미리 보고 일을 나눌 때 씁니다.</p>
+    </div>
+    <div class="ia-key" data-draw="month-key">—</div>
+  </div>
+  <div class="ia-months" data-draw="month-bars" data-source="c_month" role="img" aria-label="2026년 12월부터 2027년 12월까지 월별 할 일 수"></div>
+</section>
+
+<section class="ia-card" id="calendar" data-embeddable>
+  <div class="ia-head">
+    <h2>2027 연간 일정</h2>
+    <div class="ia-key" data-draw="cal-key">—</div>
+  </div>
+  <div class="ia-cal" data-draw="cal" data-source="c_events"></div>
+</section>
+
+<section class="ia-card" id="events" data-embeddable>
+  <div class="ia-head">
+    <div>
+      <h2>행사별 준비 현황</h2>
+      <p class="ia-muted ia-small" style="margin-top:4px">행사마다 체크리스트 할 일이 몇 건이고, 그중 몇 건이 끝났는지 봅니다.</p>
+    </div>
+  </div>
+  <div class="ia-ev-list" data-draw="ev-list" data-source="c_eventprog"></div>
+</section>
+
+<section class="ia-card" id="all" data-embeddable>
+  <div class="ia-head">
+    <div>
+      <h2>전체 체크리스트</h2>
+      <p class="ia-muted ia-small" style="margin-top:4px" data-draw="all-count">—</p>
+    </div>
+  </div>
+  <div class="ia-tools">
+    <select class="ia-input ia-status" aria-label="상태">
+      <option value="">모든 상태</option><option value="열린 일">완료 안 된 일</option><option>예정</option><option>진행 중</option><option>완료</option><option>보류</option>
+    </select>
+    <input class="ia-input ia-search" type="search" placeholder="할 일, 행사, 담당자 찾기 (예: 숙박, ASPAC)" aria-label="체크리스트 찾기">
+  </div>
+  <div class="ia-scroll" style="max-height:560px">
+    <table data-source="c_tasks" data-row-key="no">
+      <thead><tr><th data-field="due">기한</th><th class="n">남은 날</th><th data-field="event">행사</th><th data-field="task">할 일</th><th data-field="owner">주관</th><th data-field="assignee">담당자</th><th data-field="status">상태</th><th data-field="rule">기준</th></tr></thead>
+      <tbody data-draw="all-body"></tbody>
+    </table>
+  </div>
+</section>
+
+
+<section id="goals">
+  <div class="ia-head"><h2>2027 목표</h2></div>
+  <div class="ia-goals">
+    <div class="ia-card ia-goal" id="goal-aspac" data-embeddable>
+      <h3>타이중 ASPAC 한국JC 등록</h3>
+      <div class="num"><span data-draw="g-aspac" data-source="goals" data-field="target" data-where="goal=타이중 ASPAC 한국JC 등록">—</span><small>명</small></div>
+      <p class="ia-muted ia-small">5. 20.~23. 대만 타이중 · 코리아 나이트 부스</p>
+    </div>
+    <div class="ia-card ia-goal" id="goal-golf" data-embeddable>
+      <h3>세네타 골프대회</h3>
+      <div class="num"><span data-draw="g-golf" data-source="goals" data-field="target" data-where="goal=세네타 골프대회 골프팀">—</span><small>팀</small></div>
+      <p class="ia-muted ia-small">비골퍼 <span data-draw="g-nongolf" data-source="goals" data-field="target" data-where="goal=세네타 골프대회 비골퍼">—</span>명 함께 · 3월 자카르타</p>
+    </div>
+    <div class="ia-card ia-goal" id="goal-wc" data-embeddable>
+      <h3>나고야 세계대회 등록비 (1인)</h3>
+      <div class="ia-fees" data-draw="fees" data-source="wc_fees"></div>
+    </div>
+    <div class="ia-card ia-goal" id="goal-yeosu" data-embeddable>
+      <h3>2028 여수 ASPAC</h3>
+      <div class="num" style="font-size:30px">홍보 · 초청</div>
+      <p class="ia-muted ia-small">타이중과 나고야에서 여수를 알리고 각국을 초청합니다. 주관 ASPAC 준비.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ia-card" id="attendance" data-embeddable>
+  <div class="ia-head">
+    <div>
+      <h2>행사 참석</h2>
+      <p class="ia-muted ia-small" style="margin-top:4px">◎ 필수(역할) · ● 확정 · ○ 희망 · △ 미정 · × 불가. 원본 참석 매트릭스와 대시보드에서 입력한 참석을 합쳐 보여 줍니다.</p>
+    </div>
+  </div>
+  <div class="ia-att" data-draw="att-board" data-source="c_att"></div>
+</section>
+
+
+<section class="ia-card" id="glossary" data-embeddable>
+  <details>
+    <summary>JCI 용어 찾기 (85개)</summary>
+    <div class="ia-tools"><input class="ia-input ia-gsearch" type="search" placeholder="약자, 영문, 한글 (예: EVP, 세네타)" aria-label="용어 찾기"></div>
+    <div class="ia-scroll" style="max-height:420px">
+      <table data-source="glossary" data-row-key="no">
+        <thead><tr><th data-field="abbr">약자</th><th data-field="english">영문</th><th data-field="korean">한글</th><th data-field="category">분류</th></tr></thead>
+        <tbody data-draw="glos-body"></tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+</div>
+
+<div class="ia-pane" data-pane="golf" hidden>
+  <section class="ia-hero" id="hero-golf" data-embeddable data-draw="hero-golf" data-source="c_prog"></section>
+  <div class="ia-two">
+    <section class="ia-card" id="tasks-golf" data-embeddable>
+      <div class="ia-head"><h2>할 일 타임라인</h2><span class="ia-muted ia-small" data-draw="tcount-golf">—</span></div>
+      <div class="ia-tl" data-draw="tl-golf" data-source="c_progtasks"></div>
+    </section>
+    <div class="ia-side">
+      <section class="ia-card" id="info-golf" data-embeddable>
+        <h2 style="margin-bottom:12px">핵심 정보</h2>
+        <div class="ia-facts" data-draw="facts-golf" data-source="programs"></div>
+      </section>
+      <section class="ia-card">
+        <h2 style="margin-bottom:12px">준비 포인트</h2>
+        <ul class="ia-points" data-draw="points-golf" data-source="programs"></ul>
+      </section>
+      <section class="ia-card">
+        <h2 style="margin-bottom:12px">만들어 남길 것</h2>
+        <ul class="ia-points" data-draw="outputs-golf" data-source="programs"></ul>
+        <p class="ia-muted ia-small" style="margin-top:10px" data-draw="manual-golf">—</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="ia-pane" data-pane="aspac" hidden>
+  <section class="ia-hero" id="hero-aspac" data-embeddable data-draw="hero-aspac" data-source="c_prog"></section>
+  <div class="ia-two">
+    <section class="ia-card" id="tasks-aspac" data-embeddable>
+      <div class="ia-head"><h2>할 일 타임라인</h2><span class="ia-muted ia-small" data-draw="tcount-aspac">—</span></div>
+      <div class="ia-tl" data-draw="tl-aspac" data-source="c_progtasks"></div>
+    </section>
+    <div class="ia-side">
+      <section class="ia-card" id="info-aspac" data-embeddable>
+        <h2 style="margin-bottom:12px">핵심 정보</h2>
+        <div class="ia-facts" data-draw="facts-aspac" data-source="programs"></div>
+      </section>
+      <section class="ia-card">
+        <h2 style="margin-bottom:12px">준비 포인트</h2>
+        <ul class="ia-points" data-draw="points-aspac" data-source="programs"></ul>
+      </section>
+      <section class="ia-card">
+        <h2 style="margin-bottom:12px">만들어 남길 것</h2>
+        <ul class="ia-points" data-draw="outputs-aspac" data-source="programs"></ul>
+        <p class="ia-muted ia-small" style="margin-top:10px" data-draw="manual-aspac">—</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="ia-pane" data-pane="wc" hidden>
+  <section class="ia-hero" id="hero-wc" data-embeddable data-draw="hero-wc" data-source="c_prog"></section>
+  <div class="ia-two">
+    <section class="ia-card" id="tasks-wc" data-embeddable>
+      <div class="ia-head"><h2>할 일 타임라인</h2><span class="ia-muted ia-small" data-draw="tcount-wc">—</span></div>
+      <div class="ia-tl" data-draw="tl-wc" data-source="c_progtasks"></div>
+    </section>
+    <div class="ia-side">
+      <section class="ia-card" id="info-wc" data-embeddable>
+        <h2 style="margin-bottom:12px">핵심 정보</h2>
+        <div class="ia-facts" data-draw="facts-wc" data-source="programs"></div>
+      </section>
+      <section class="ia-card">
+        <h2 style="margin-bottom:12px">준비 포인트</h2>
+        <ul class="ia-points" data-draw="points-wc" data-source="programs"></ul>
+      </section>
+      <section class="ia-card">
+        <h2 style="margin-bottom:12px">만들어 남길 것</h2>
+        <ul class="ia-points" data-draw="outputs-wc" data-source="programs"></ul>
+        <p class="ia-muted ia-small" style="margin-top:10px" data-draw="manual-wc">—</p>
+      </section>
+      <section class="ia-card"><h2>등록비 (1인)</h2><div class="ia-fees" data-draw="fees-wc" data-source="wc_fees"></div></section>
+    </div>
+  </div>
+</div>
+
+<div class="ia-pane" data-pane="yeosu" hidden>
+  <section class="ia-hero" id="hero-yeosu" data-embeddable data-draw="hero-yeosu" data-source="c_prog"></section>
+  <div class="ia-two">
+    <section class="ia-card" id="tasks-yeosu" data-embeddable>
+      <div class="ia-head"><h2>할 일 타임라인</h2><span class="ia-muted ia-small" data-draw="tcount-yeosu">—</span></div>
+      <div class="ia-tl" data-draw="tl-yeosu" data-source="c_progtasks"></div>
+    </section>
+    <div class="ia-side">
+      <section class="ia-card" id="info-yeosu" data-embeddable>
+        <h2 style="margin-bottom:12px">핵심 정보</h2>
+        <div class="ia-facts" data-draw="facts-yeosu" data-source="programs"></div>
+      </section>
+      <section class="ia-card">
+        <h2 style="margin-bottom:12px">준비 포인트</h2>
+        <ul class="ia-points" data-draw="points-yeosu" data-source="programs"></ul>
+      </section>
+      <section class="ia-card">
+        <h2 style="margin-bottom:12px">만들어 남길 것</h2>
+        <ul class="ia-points" data-draw="outputs-yeosu" data-source="programs"></ul>
+        <p class="ia-muted ia-small" style="margin-top:10px" data-draw="manual-yeosu">—</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+
+<footer class="ia-muted ia-small">
+  <p>출처: 2027 국제실 업무 Progress Check List v1(2026-12-13) · 2027 국제실 행사 참석 매트릭스 · 국제실 예산 2024~2027 · 2027 국제실 업무매뉴얼 v0.2 · JCI 용어정리. 남은 날과 알림은 이 페이지를 연 날을 기준으로 다시 계산합니다. 예산 · 지출 내역은 이 공개 사본에 싣지 않았습니다.</p>
+</footer>
+
+</div>
+
+<script>
+{
+const OWNERS = ['국제실장', '간사', '국제실 전원', '관계', '교류', '대회', '포상', 'ASPAC 준비', '세네타'];
+const today0 = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const pd = (s) => { if (!s) return null; const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+window.iaU = { OWNERS, pd, today0 };
+
+dash.calc('c_tasks', {
+  title: '체크리스트 (오늘 기준 알림)',
+  description: 'Progress Check List의 할 일 151건에 오늘 기준 남은 날과 알림(2주 이내)을 붙입니다. 2027년을 위한 대시보드라 기한이 지난 일은 따로 표시하지 않고, 완료된 일은 알림이 없습니다.',
+  inputs: ['checklist', 'task_edits'],
+  fn: (rows, edits) => {
+    const t = new Date(); const today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    const p = (s) => { if (!s) return null; const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+    const ed = new Map(); edits.forEach((e) => { const n = Number(e.no); if (n) ed.set(n, e); });
+    return rows.map((r0) => {
+      const e = ed.get(Number(r0.no));
+      const r = e ? { ...r0, status: e.status || r0.status, done: e.done ?? r0.done, assignee: e.assignee ?? r0.assignee, attendees: e.attendees ?? r0.attendees, memo: e.memo ?? r0.memo } : r0;
+      const due = p(r.due); const days = due ? Math.round((due - today) / 864e5) : null;
+      const open = r.status !== '완료';
+      const alert = !open ? '완료' : days == null || days < 0 ? '' : days <= 14 ? '2주 이내' : '';
+      return { no: r.no, id: r.id, event: r.event, task: r.task, detail: r.detail, rule: r.rule, due: r.due, days, owner: r.owner, assignee: r.assignee || '', status: r.status, alert, memo: r.memo || '', manual: r.manual, done_date: r.done || '', attendees: r.attendees || '',
+        edited: !!e, edit_by: e ? e.by || '' : '', edit_at: e ? e.at || '' : '',
+        orig_status: r0.status, orig_done_date: r0.done || '', orig_assignee: r0.assignee || '', orig_attendees: r0.attendees || '', orig_memo: r0.memo || '' };
+    });
+  }
+});
+
+dash.calc('c_att', {
+  title: '행사 참석 (원본 + 대시보드 입력)',
+  description: '원본 참석 매트릭스의 참석에 대시보드에서 입력한 참석을 덮어씁니다. 같은 사람·같은 행사는 가장 나중 입력이 이깁니다. 원본과 다른 입력은 원본 반영 대기입니다.',
+  inputs: ['attendance', 'att_edits', 'c_events'],
+  fn: (orig, edits, evs) => {
+    const k = (n, e) => `${String(n || '').trim()}|${e}`;
+    const map = new Map();
+    orig.forEach((a) => { if (a.name && a.event_id) map.set(k(a.name, a.event_id), { name: String(a.name).trim(), event_id: a.event_id, status: a.status || '', role: a.role || '', from: '원본', orig: a.status || '', at: '', by: '', id: '' }); });
+    edits.slice().sort((a, b) => String(a.at || '').localeCompare(String(b.at || ''))).forEach((e) => {
+      if (!e.name || !e.event_id) return;
+      const key = k(e.name, e.event_id); const before = map.get(key);
+      map.set(key, { name: String(e.name).trim(), event_id: e.event_id, status: e.status || '', role: e.role || '', from: '대시보드', orig: before ? before.orig : '', at: e.at || '', by: e.by || '', id: e.id || '' });
+    });
+    return [...map.entries()].map(([key, r]) => { const ev = evs.find((x) => x.id === r.event_id); return { key, ...r, event: ev ? ev.name : r.event_id, start: ev ? ev.start : '', pending: r.from === '대시보드' && r.status !== r.orig }; });
+  }
+});
+
+dash.calc('c_pending', {
+  title: '원본 반영 대기',
+  description: '대시보드에서 입력해 원본과 달라진 할 일 칸과 참석. 관리자가 원본을 고친 뒤 다시 읽으면 같아진 항목은 빠집니다.',
+  inputs: ['c_tasks', 'c_att'],
+  fn: (t, att) => {
+    const out = [];
+    const L = { status: '상태', done_date: '완료일', assignee: '담당자', attendees: '참석자', memo: '메모' };
+    t.filter((r) => r.edited).forEach((r) => {
+      const ch = Object.keys(L).filter((f) => String(r[f] || '') !== String(r['orig_' + f] || '')).map((f) => `${L[f]}: ${r['orig_' + f] || '빈칸'} → ${r[f] || '빈칸'}`);
+      if (ch.length) out.push({ key: `t${r.no}`, kind: '할 일', target: `${r.event} · ${r.task}`, change: ch.join(' / '), by: r.edit_by, at: r.edit_at });
+    });
+    att.filter((a) => a.pending).forEach((a) => out.push({ key: `a${a.key}`, kind: '참석', target: `${a.event} · ${a.name}`, change: `${a.orig || '빈칸'} → ${a.status}${a.role ? ' ' + a.role : ''}`, by: a.by, at: a.at }));
+    return out.sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+  }
+});
+
+dash.calc('c_kpi', {
+  title: '머리 숫자',
+  description: '전체 할 일 수, 완료와 진행 중 수, 2주 이내 수, 진행률(완료 ÷ 전체), 2027 행사 수(해외·국내).',
+  inputs: ['c_tasks', 'events'],
+  fn: (t, ev) => [{
+    events: ev.length,
+    abroad: ev.filter((e) => e.kind === '해외').length,
+    home: ev.filter((e) => e.kind === '국내').length,
+    total: t.length,
+    done: t.filter((r) => r.status === '완료').length,
+    doing: t.filter((r) => r.status === '진행 중').length,
+    hold: t.filter((r) => r.status === '보류').length,
+    assigned: t.filter((r) => String(r.assignee || '').trim()).length,
+    late: t.filter((r) => r.alert === '기한 지남').length,
+    soon: t.filter((r) => r.alert === '2주 이내').length,
+    rate_pct: t.length ? Math.round(t.filter((r) => r.status === '완료').length / t.length * 100) : null
+  }]
+});
+
+dash.calc('c_owner', {
+  title: '위원회별 진행',
+  description: '주관 위원회마다 할 일 수, 상태별 수, 기한 지남, 2주 이내, 진행률.',
+  inputs: ['c_tasks'],
+  fn: (t) => ['국제실장', '간사', '국제실 전원', '관계', '교류', '대회', '포상', 'ASPAC 준비', '세네타'].map((o) => {
+    const r = t.filter((x) => x.owner === o); const done = r.filter((x) => x.status === '완료').length;
+    return { owner: o, total: r.length, done, doing: r.filter((x) => x.status === '진행 중').length, hold: r.filter((x) => x.status === '보류').length,
+      assigned: r.filter((x) => String(x.assignee || '').trim()).length,
+      todo: r.filter((x) => x.status === '예정').length, late: r.filter((x) => x.alert === '기한 지남').length, soon: r.filter((x) => x.alert === '2주 이내').length,
+      rate_pct: r.length ? Math.round(done / r.length * 100) : null };
+  })
+});
+
+dash.calc('c_events', {
+  title: '2027 행사',
+  description: '행사 목록(E01–E18)에 오늘 기준 남은 날과 지난 행사 여부를 붙입니다.',
+  inputs: ['events'],
+  fn: (events) => {
+    const t = new Date(); const today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    const p = (s) => { if (!s) return null; const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+    return events.map((e) => ({ id: e.id, name: e.name, start: e.start, end: e.end, place: e.place, kind: e.kind, owner: e.owner, language: e.language, note: e.note,
+      days: Math.round((p(e.start) - today) / 864e5), past: p(e.end || e.start) < today }));
+  }
+});
+
+dash.calc('c_next', {
+  title: '다음 행사',
+  description: '아직 끝나지 않은 행사 가운데 시작일이 가장 이른 것.',
+  inputs: ['c_events'],
+  fn: (evs) => evs.filter((e) => !e.past).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 1).map((e) => ({ id: e.id, name: e.name, start: e.start, place: e.place, days: e.days }))
+});
+
+dash.calc('c_eventprog', {
+  title: '행사별 준비 현황',
+  description: '행사(와 공통·연차표창 등 묶음)마다 체크리스트 할 일 수, 완료, 기한 지남, 2주 이내 수.',
+  inputs: ['c_tasks', 'c_events'],
+  fn: (t, evs) => {
+    const ids = [...new Set(t.map((r) => r.id))];
+    return ids.map((id) => {
+      const r = t.filter((x) => x.id === id); const e = evs.find((x) => x.id === id);
+      const done = r.filter((x) => x.status === '완료').length;
+      return { id, name: e ? e.name : r[0].event, start: e ? e.start : null, end: e ? e.end : null, place: e ? e.place : '', owner: e ? e.owner : r[0].owner, kind: e ? e.kind : '',
+        days: e ? e.days : null, past: e ? e.past : false, items: r.length, done, late: r.filter((x) => x.alert === '기한 지남').length, soon: r.filter((x) => x.alert === '2주 이내').length,
+        rate_pct: r.length ? Math.round(done / r.length * 100) : null };
+    }).sort((a, b) => (a.start || '9999').localeCompare(b.start || '9999'));
+  }
+});
+
+dash.calc('c_years', {
+  title: '연도별 예산·지출·집행률',
+  description: '항목별 예산과 지출을 연도마다 더하고, 지출을 예산으로 나눈 집행률.',
+  inputs: ['budget'],
+  fn: (budget) => [2024, 2025, 2026].map((y) => {
+    const rows = budget.filter((r) => Number(r.year) === y);
+    const b = rows.reduce((s, r) => s + (Number(r.budget) || 0), 0);
+    const s = rows.reduce((s2, r) => s2 + (Number(r.spend) || 0), 0);
+    return { year: y, budget: b, spend: s, rate: b ? s / b : null, rate_pct: b ? Math.round(s / b * 100) : null };
+  })
+});
+
+dash.calc('c_items', {
+  title: '2026 항목별 집행률',
+  description: '2026년 목마다 지출을 예산으로 나눈 값. 예산이 없는 목은 집행률을 비웁니다.',
+  inputs: ['budget'],
+  fn: (budget) => budget.filter((r) => Number(r.year) === 2026).map((r) => ({ item: r.item, group: r.group, budget: r.budget, spend: r.spend, rate_pct: r.budget ? Math.round((Number(r.spend) || 0) / r.budget * 100) : null })).sort((a, b) => (b.budget || 0) - (a.budget || 0))
+});
+
+dash.calc('c_month', {
+  title: '월별 업무량',
+  description: '체크리스트 월별 칸(26.12–27.12)처럼, 기한이 든 달마다 할 일 수를 주관 위원회별로 셉니다. 완료된 일도 셉니다.',
+  inputs: ['c_tasks'],
+  fn: (t) => {
+    const months = ['2026-12', '2027-01', '2027-02', '2027-03', '2027-04', '2027-05', '2027-06', '2027-07', '2027-08', '2027-09', '2027-10', '2027-11', '2027-12'];
+    const owners = ['국제실장', '간사', '국제실 전원', '관계', '교류', '대회', '포상', 'ASPAC 준비', '세네타'];
+    const out = [];
+    months.forEach((m) => owners.forEach((o) => {
+      const n = t.filter((r) => String(r.due || '').startsWith(m) && r.owner === o).length;
+      out.push({ key: `${m}|${o}`, month: m, owner: o, count: n, done: t.filter((r) => String(r.due || '').startsWith(m) && r.owner === o && r.status === '완료').length });
+    }));
+    return out;
+  }
+});
+
+dash.calc('c_progtasks', {
+  title: '핵심 사업별 할 일',
+  description: '체크리스트 할 일을 핵심 사업(세네타 골프, 타이중 ASPAC, 나고야 세계대회, 2028 여수)에 나눕니다. 사업의 행사 ID, 연차표창(아태·세계) 할 일, 주관이 ASPAC 준비인 할 일로 묶습니다.',
+  inputs: ['programs', 'c_tasks'],
+  fn: (progs, t) => {
+    const out = [];
+    progs.forEach((p) => {
+      const ids = String(p.ids || '').split(',').filter(Boolean);
+      t.filter((r) => ids.includes(r.id) || (p.aw && r.id === 'AW' && String(r.task).startsWith(p.aw)) || (p.also_owner && r.owner === p.also_owner))
+        .forEach((r) => out.push({ key: `${p.key}-${r.no}`, prog: p.key, no: r.no, due: r.due, days: r.days, task: r.task, detail: r.detail, event: r.event, owner: r.owner, status: r.status, alert: r.alert, rule: r.rule }));
+    });
+    return out;
+  }
+});
+
+dash.calc('c_prog', {
+  title: '핵심 사업 요약',
+  description: '핵심 사업마다 일정, 장소, 목표, 오늘 기준 남은 날, 할 일 수, 완료, 기한 지남, 2주 이내 수.',
+  inputs: ['programs', 'c_progtasks'],
+  fn: (progs, pt) => {
+    const t = new Date(); const today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    const p = (s) => { if (!s) return null; const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+    return progs.slice().sort((a, b) => a.order - b.order).map((g) => {
+      const r = pt.filter((x) => x.prog === g.key); const done = r.filter((x) => x.status === '완료').length;
+      return { key: g.key, title: g.title, short: g.short, owner: g.owner, start: g.start, end: g.end, tentative: g.tentative, place: g.place, venue: g.venue,
+        goal: g.goal, goal_note: g.goal_note, days: g.start ? Math.round((p(g.start) - today) / 864e5) : null,
+        items: r.length, done, late: r.filter((x) => x.alert === '기한 지남').length, soon: r.filter((x) => x.alert === '2주 이내').length,
+        rate_pct: r.length ? Math.round(done / r.length * 100) : null };
+    });
+  }
+});
+}
+</script>
+
+<script>
+{
+const { OWNERS, pd } = window.iaU;
+const ok = (id) => dash.data(id).status === 'ok';
+const rows = (id) => ok(id) ? dash.data(id).data : [];
+const one = (id) => rows(id)[0] || null;
+const unsk = (el, id) => { if (dash.data(id).status !== 'loading') el.classList.remove('dash-skeleton'); };
+const txt = (el, v) => { el.textContent = v; };
+const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+const td = (text, cls) => mk('td', cls, text == null ? '' : text);
+const md = (s) => { const d = pd(s); return d ? `${d.getMonth() + 1}. ${d.getDate()}.` : '기한 미정'; };
+const dd = (n) => n == null || n < 0 ? '' : n === 0 ? '오늘' : `D-${n}`;
+const won = (n) => n == null ? '' : Number(n).toLocaleString('ko-KR');
+const COLOR_ORDER = ['대회', '세네타', '교류', 'ASPAC 준비', '관계', '포상', '국제실장', '간사'];
+const colorOf = (o) => { const i = COLOR_ORDER.indexOf(o); const c = dash.colors || []; return i < 0 || i >= c.length ? 'var(--color-fg-muted)' : c[i]; };
+const inkOn = (c) => { const m = /^#([0-9a-f]{6})$/i.exec(String(c || '')); if (!m) return '#fff'; const n = parseInt(m[1], 16); const l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; return l > 0.6 ? '#130f2d' : '#fff'; };
+const brand = () => { const c = (dash.colors || [])[0]; if (c) document.querySelectorAll('.ia').forEach((r) => r.style.setProperty('--ia-brand', c)); };
+brand();
+const failBox = (el, id, msg) => { const s = dash.data(id).status; if (s === 'ok') return false; el.replaceChildren(); if (s === 'error') el.append(mk('p', 'ia-empty', msg || '불러오지 못했습니다')); return true; };
+const failTb = (tb, id, cols) => { const s = dash.data(id).status; if (s === 'ok') return false; tb.replaceChildren(); if (s === 'error') { const r = mk('tr'); const c = td('불러오지 못했습니다', 'ia-muted'); c.colSpan = cols; r.append(c); tb.append(r); } return true; };
+const owner = () => dash.params().owner || '';
+const byOwner = (r) => !owner() || r.owner === owner();
+
+dash.draw('lede-soon', (el) => { const k = one('c_kpi'); txt(el, k ? k.soon : '—'); unsk(el, 'c_kpi'); });
+dash.draw('lede-next', (el) => { const n = one('c_next'); txt(el, n ? n.name : (ok('c_next') ? '없음' : '—')); });
+dash.draw('lede-next-date', (el) => { const n = one('c_next'); txt(el, n ? md(n.start) : '—'); });
+dash.draw('k-ev', (el) => { const k = one('c_kpi'); txt(el, k ? k.events : '—'); });
+dash.draw('k-abroad', (el) => { const k = one('c_kpi'); txt(el, k ? k.abroad : '—'); });
+dash.draw('k-home', (el) => { const k = one('c_kpi'); txt(el, k ? k.home : '—'); });
+const yrRow = (y) => rows('c_years').find((r) => r.year === y);
+dash.draw('b-rate', (el) => { const r = yrRow(2026); txt(el, r ? r.rate_pct : '—'); });
+dash.draw('b-rate25', (el) => { const r = yrRow(2025); txt(el, r ? r.rate_pct : '—'); });
+dash.draw('k-assigned', (el) => { const k = one('c_kpi'); txt(el, k ? k.assigned : '—'); });
+dash.draw('k-total2', (el) => { const k = one('c_kpi'); txt(el, k ? k.total : '—'); });
+dash.draw('month-key', (el) => {
+  el.replaceChildren(...OWNERS.map((o) => { const s = mk('span'); const i = mk('i'); i.style.background = colorOf(o); s.append(i, document.createTextNode(o)); return s; }));
+});
+dash.draw('month-bars', (el) => {
+  if (failBox(el, 'c_month')) return;
+  const all = rows('c_month'); const months = [...new Set(all.map((r) => r.month))];
+  const tot = (m) => all.filter((r) => r.month === m).reduce((s, r) => s + r.count, 0);
+  const max = Math.max(1, ...months.map(tot)); const t = new Date(); const cur = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}`;
+  el.replaceChildren(...months.map((m) => {
+    const col = mk('div', 'ia-mcol' + (m === cur ? ' now' : '')); col.dataset.key = m;
+    const n = tot(m); const stk = mk('div', 'stk'); stk.style.height = `${n / max * 160}px`;
+    all.filter((r) => r.month === m && r.count).forEach((r) => { const i = mk('i'); i.style.height = `${r.count / n * 100}%`; i.style.background = colorOf(r.owner); i.title = `${r.owner} ${r.count}건`; stk.append(i); });
+    const [y, mm] = m.split('-'); col.append(mk('div', 'cnt', n || ''), stk, mk('div', 'lab', `${y.slice(2)}.${Number(mm)}`));
+    col.title = `${y}년 ${Number(mm)}월 · ${n}건`;
+    return col;
+  }));
+});
+dash.draw('k-soon', (el) => { const k = one('c_kpi'); txt(el, k ? k.soon : '—'); });
+dash.draw('k-rate', (el) => { const k = one('c_kpi'); txt(el, k ? k.rate_pct : '—'); });
+dash.draw('k-done', (el) => { const k = one('c_kpi'); txt(el, k ? k.done : '—'); });
+dash.draw('k-doing', (el) => { const k = one('c_kpi'); txt(el, k ? k.doing : '—'); });
+dash.draw('k-total', (el) => { const k = one('c_kpi'); txt(el, k ? k.total : '—'); });
+dash.draw('k-next', (el) => { const n = one('c_next'); txt(el, n ? n.days : '—'); });
+dash.draw('k-next-sub', (el) => { const n = one('c_next'); txt(el, n ? `${n.name} · ${md(n.start)} · ${n.place}` : '—'); });
+
+const taskCard = (r, kind) => {
+  const card = mk('div', `ia-task k-${kind}`); card.dataset.key = String(r.no);
+  const w = mk('div', 'ia-when'); w.append(mk('b', null, md(r.due)), mk('span', null, dd(r.days)));
+  const body = mk('div'); body.append(mk('div', 't', r.task));
+  if (r.detail) body.append(mk('div', 'd', r.detail));
+  const tags = mk('div', 'ia-tags');
+  const o = mk('span', 'ia-tag own', r.owner); o.style.background = colorOf(r.owner); o.style.color = inkOn(colorOf(r.owner)); tags.append(o);
+  tags.append(mk('span', 'ia-tag', r.event));
+  if (r.status === '진행 중') tags.append(mk('span', 'ia-tag', '진행 중'));
+  tags.append(String(r.assignee || '').trim() ? mk('span', 'ia-tag who', `담당 ${r.assignee}`) : mk('span', 'ia-tag nobody', '담당 미정'));
+  body.append(tags);
+  if (r.edited) tags.append(mk('span', 'ia-tag edited', '대시보드 수정'));
+  if (r.memo) body.append(mk('div', 'ia-memo', `메모: ${r.memo}`));
+  if (window.iaCan && window.iaCan.write) { const eb = edBtn(r.no); eb.style.marginTop = '8px'; body.append(eb); }
+  card.append(w, body); return card;
+};
+const nowList = (pick, kind, emptyMsg) => (el) => {
+  if (failBox(el, 'c_tasks')) return;
+  const list = rows('c_tasks').filter(byOwner).filter(pick).sort((a, b) => a.due.localeCompare(b.due));
+  el.replaceChildren(...list.map((r) => taskCard(r, kind)));
+  if (!list.length) el.append(mk('p', 'ia-empty', emptyMsg));
+};
+const isLate = (r) => r.alert === '기한 지남';
+const isSoon = (r) => r.alert === '2주 이내';
+const isNext = (r) => r.status !== '완료' && r.days != null && r.days > 14 && r.days <= 45;
+dash.draw('now-soon', nowList(isSoon, 'warn', '2주 안에 마감되는 일이 없습니다.'));
+dash.draw('now-next', nowList(isNext, 'next', '이 기간에 마감되는 일이 없습니다.'));
+const cnt = (pick) => (el) => { txt(el, ok('c_tasks') ? `${rows('c_tasks').filter(byOwner).filter(pick).length}건` : '—'); };
+dash.draw('now-soon-n', cnt(isSoon));
+dash.draw('now-next-n', cnt(isNext));
+
+dash.draw('owner-bars', (el) => {
+  if (failBox(el, 'c_owner')) return;
+  el.replaceChildren(...rows('c_owner').map((r) => {
+    const row = mk('div', 'ia-bar-row'); row.dataset.key = r.owner;
+    const nm = mk('div', 'ia-bar-name'); const dot = mk('span', 'ia-dot'); dot.style.background = colorOf(r.owner); nm.append(dot, document.createTextNode(r.owner));
+    const bar = mk('div', 'ia-bar'); bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', `${r.owner}: 전체 ${r.total}건 중 완료 ${r.done}, 진행 중 ${r.doing}`);
+    const seg = (n, c) => { const i = mk('i'); i.style.width = `${r.total ? n / r.total * 100 : 0}%`; i.style.background = c; return i; };
+    bar.append(seg(r.done, 'var(--color-ok)'), seg(r.doing, 'var(--color-fg)'), seg(r.hold, 'var(--color-warn)'));
+    const num = mk('div', 'ia-bar-num'); num.append(document.createTextNode(`완료 ${r.done}/${r.total} · 담당 ${r.assigned}`));
+    if (r.late) { num.append(document.createTextNode(' · ')); num.append(mk('span', 'b', `지남 ${r.late}`)); }
+    if (r.soon) { num.append(document.createTextNode(' · ')); num.append(mk('span', 'w', `2주 ${r.soon}`)); }
+    row.append(nm, bar, num); return row;
+  }));
+});
+
+dash.draw('cal-key', (el) => {
+  el.replaceChildren(...['관계', '교류', '대회', '세네타', '국제실장'].map((o) => { const s = mk('span'); const i = mk('i'); i.style.background = colorOf(o); s.append(i, document.createTextNode(o)); return s; }));
+});
+dash.draw('cal', (el) => {
+  if (failBox(el, 'c_events', '일정을 불러오지 못했습니다')) return;
+  const evs = rows('c_events'); const t = new Date();
+  el.replaceChildren(...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((m) => {
+    const box = mk('div', 'ia-month' + (t.getFullYear() === 2027 && t.getMonth() + 1 === m ? ' now' : ''));
+    const list = evs.filter((e) => pd(e.start).getMonth() + 1 === m).sort((a, b) => a.start.localeCompare(b.start));
+    const h = mk('div', 'mh'); h.append(mk('b', null, `${m}월`), mk('span', 'ia-muted ia-small', list.length ? `${list.length}개` : '')); box.append(h);
+    list.forEach((e) => {
+      const s = mk('span', 'ia-ev' + (e.past ? ' past' : '')); s.style.borderLeftColor = colorOf(e.owner);
+      s.append(mk('span', 'dd', `${pd(e.start).getDate()}일`), document.createTextNode(e.name), mk('span', 'pl', `${e.place} · ${e.owner}${e.past ? '' : ' · ' + dd(e.days)}`));
+      box.append(s);
+    });
+    return box;
+  }));
+});
+
+dash.draw('ev-list', (el) => {
+  if (failBox(el, 'c_eventprog')) return;
+  el.replaceChildren(...rows('c_eventprog').map((r) => {
+    const row = mk('div', 'ia-evrow' + (r.past ? ' past' : '')); row.dataset.key = r.id;
+    const dt = mk('div', 'dt', r.start ? md(r.start) : '연중'); dt.append(mk('span', null, r.past ? '지남' : r.days != null ? dd(r.days) : r.id));
+    const mid = mk('div'); mid.append(mk('div', 'nm', r.name));
+    const meta = mk('div', 'ia-tags'); const o = mk('span', 'ia-tag own', r.owner); o.style.background = colorOf(r.owner); o.style.color = inkOn(colorOf(r.owner)); meta.append(o);
+    if (r.place) meta.append(mk('span', 'ia-tag', r.place));
+    mid.append(meta);
+    const pg = mk('div', 'pg'); const line = mk('div');
+    line.append(document.createTextNode(`할 일 ${r.done}/${r.items}`));
+    if (r.late) { line.append(document.createTextNode(' · ')); const b = mk('b', null, `지남 ${r.late}`); b.style.color = 'var(--color-bad)'; line.append(b); }
+    if (r.soon) { line.append(document.createTextNode(' · ')); const b = mk('b', null, `2주 ${r.soon}`); b.style.color = 'var(--color-warn)'; line.append(b); }
+    const bar = mk('div', 'ia-bar'); const i = mk('i'); i.style.width = `${r.items ? r.done / r.items * 100 : 0}%`; i.style.background = 'var(--color-ok)'; bar.append(i);
+    pg.append(line, bar); row.append(dt, mid, pg); return row;
+  }));
+});
+
+const allRows = () => {
+  const st = dash.params().status || ''; const q = String(dash.params().q || '').trim().toLowerCase();
+  return rows('c_tasks').filter(byOwner)
+    .filter((r) => !st || (st === '열린 일' ? r.status !== '완료' : r.status === st))
+    .filter((r) => !q || [r.task, r.detail, r.event, r.owner, r.assignee, r.memo].some((v) => String(v || '').toLowerCase().includes(q)))
+    .sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
+};
+dash.draw('all-count', (el) => { txt(el, ok('c_tasks') ? `${allRows().length}건 표시 · 기한 순` : '—'); });
+dash.draw('all-body', (tb) => {
+  if (failTb(tb, 'c_tasks', 9)) return;
+  const list = allRows();
+  tb.replaceChildren(...list.map((r) => {
+    const tr = mk('tr'); tr.dataset.key = String(r.no);
+    const cls = r.alert === '기한 지남' ? 'n late' : r.alert === '2주 이내' ? 'n soon' : 'n ia-muted';
+    const st = mk('td'); st.append(mk('span', 'ia-pill' + (r.status === '완료' ? ' s-done' : r.status === '진행 중' ? ' s-doing' : ''), r.status));
+    const task = mk('td'); task.append(mk('div', null, r.task)); if (r.detail) task.append(mk('div', 'ia-muted ia-small', r.detail)); if (r.memo) task.append(mk('div', 'ia-memo', `메모: ${r.memo}`));
+    if (r.edited) { const tg = mk('div', 'ia-tags'); tg.append(mk('span', 'ia-tag edited', '대시보드 수정')); task.append(tg); }
+    if (r.done_date) st.append(mk('div', 'ia-muted ia-small', `${md(r.done_date)} 완료`));
+    const who = String(r.assignee || '').trim();
+    tr.append(td(md(r.due)), td(r.status === '완료' ? '' : dd(r.days), cls), td(r.event), task, td(r.owner), td(who || '미정', who ? '' : 'ia-muted'), st, td(r.manual ? `${r.rule} · 매뉴얼 ${r.manual}` : r.rule, 'ia-muted'));
+    const ec = mk('td'); if (window.iaCan && window.iaCan.write) ec.append(edBtn(r.no)); tr.append(ec);
+    return tr;
+  }));
+  if (!list.length) { const tr = mk('tr'); const c = td('조건에 맞는 할 일이 없습니다.', 'ia-muted'); c.colSpan = 9; tr.append(c); tb.append(tr); }
+});
+
+const goal = (name) => rows('goals').find((r) => r.goal === name);
+dash.draw('g-aspac', (el) => { const g = goal('타이중 ASPAC 한국JC 등록'); txt(el, g ? g.target : '—'); });
+dash.draw('g-golf', (el) => { const g = goal('세네타 골프대회 골프팀'); txt(el, g ? g.target : '—'); });
+dash.draw('g-nongolf', (el) => { const g = goal('세네타 골프대회 비골퍼'); txt(el, g ? g.target : '—'); });
+dash.draw('fees', (el) => {
+  if (failBox(el, 'wc_fees')) return;
+  const list = rows('wc_fees'); const t = window.iaU.today0();
+  const cur = list.findIndex((f) => !f.until || pd(f.until) >= t);
+  el.replaceChildren(...list.map((f, i) => {
+    const r = mk('div', 'ia-fee' + (i === cur ? ' cur' : '')); r.dataset.key = f.tier;
+    const l = mk('div'); l.append(mk('div', null, f.tier), mk('div', 'ia-muted ia-small', f.until ? `${md(f.until)}까지` : '그 뒤'));
+    r.append(l, mk('b', null, `USD ${f.usd}`)); return r;
+  }));
+});
+
+dash.draw('key-spend', (el) => { el.style.background = (dash.colors || [])[0] || 'var(--color-fg)'; });
+dash.draw('year-chart', (el) => {
+  const d = dash.data('c_years');
+  if (d.status !== 'ok') { el.replaceChildren(); if (d.status === 'error') el.append(mk('p', 'ia-empty', '예산을 불러오지 못했습니다')); return; }
+  const data = d.data; const W = el.clientWidth || 360; const H = 250; const m = { t: 24, r: 8, b: 28, l: 8 };
+  el.replaceChildren();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', '2024년부터 2026년까지 연도별 국제실 예산과 지출 막대 그래프');
+  const x0 = d3.scaleBand().domain(data.map((r) => r.year)).range([m.l, W - m.r]).padding(0.3);
+  const x1 = d3.scaleBand().domain(['budget', 'spend']).range([0, x0.bandwidth()]).padding(0.08);
+  const y = d3.scaleLinear().domain([0, d3.max(data, (r) => Math.max(r.budget, r.spend)) * 1.12]).range([H - m.b, m.t]);
+  const tip = d3.select(el).append('div').attr('class', 'ia-tip').style('opacity', 0);
+  const c0 = (dash.colors || [])[0] || 'currentColor';
+  const g = svg.selectAll('g.yr').data(data).join('g').attr('transform', (r) => `translate(${x0(r.year)},0)`);
+  const bars = g.selectAll('rect').data((r) => [{ k: 'budget', v: r.budget, r }, { k: 'spend', v: r.spend, r }]).join('rect')
+    .attr('x', (b) => x1(b.k)).attr('width', x1.bandwidth()).attr('y', (b) => y(b.v)).attr('height', (b) => y(0) - y(b.v)).attr('rx', 3)
+    .style('fill', (b) => b.k === 'budget' ? 'var(--cds-chart-muted)' : c0);
+  g.selectAll('text.v').data((r) => [{ k: 'budget', v: r.budget }, { k: 'spend', v: r.spend }]).join('text').attr('class', 'v')
+    .attr('x', (b) => x1(b.k) + x1.bandwidth() / 2).attr('y', (b) => y(b.v) - 6).attr('text-anchor', 'middle')
+    .style('font-size', '12px').style('fill', 'var(--cds-text-secondary)').text((b) => `${(b.v / 1e8).toFixed(2)}억`);
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x0).tickSize(0).tickFormat((v) => `${v}년`))
+    .call((a) => a.select('.domain').style('stroke', 'var(--cds-chart-axis)'))
+    .call((a) => a.selectAll('text').style('fill', 'var(--cds-text-secondary)').style('font-size', '13px').attr('dy', '1.2em'));
+  bars.on('pointermove', (ev, b) => {
+    const [px, py] = d3.pointer(ev, el);
+    tip.style('opacity', 1).text(`${b.r.year}년 ${b.k === 'budget' ? '예산' : '지출'} ${won(b.v)}원 · 집행률 ${b.r.rate_pct}%`)
+      .style('left', `${Math.min(px + 12, W - 230)}px`).style('top', `${py - 36}px`);
+  }).on('pointerleave', () => tip.style('opacity', 0));
+});
+dash.draw('items-body', (tb) => {
+  if (failTb(tb, 'c_items', 4)) return;
+  tb.replaceChildren(...rows('c_items').map((r) => { const tr = mk('tr'); tr.dataset.key = r.item; tr.append(td(r.item), td(won(r.budget), 'n'), td(won(r.spend), 'n'), td(r.rate_pct == null ? '' : r.rate_pct, 'n')); return tr; }));
+});
+dash.draw('spend-body', (tb) => {
+  if (failTb(tb, 'spending2026', 4)) return;
+  tb.replaceChildren(...rows('spending2026').map((r) => { const tr = mk('tr'); tr.dataset.key = String(r.no); tr.append(td(r.no, 'n ia-muted'), td(r.item), td(r.desc), td(won(r.amount), 'n')); return tr; }));
+});
+dash.draw('glos-body', (tb) => {
+  if (failTb(tb, 'glossary', 4)) return;
+  const q = String(dash.params().gq || '').trim().toLowerCase();
+  const list = rows('glossary').filter((r) => !q || [r.abbr, r.english, r.korean, r.category].some((v) => String(v || '').toLowerCase().includes(q)));
+  tb.replaceChildren(...list.map((r) => { const tr = mk('tr'); tr.dataset.key = String(r.no); tr.append(td(r.abbr), td(r.english), td(r.korean), td(r.category, 'ia-muted')); return tr; }));
+  if (!list.length) { const tr = mk('tr'); const c = td('찾는 용어가 없습니다.', 'ia-muted'); c.colSpan = 4; tr.append(c); tb.append(tr); }
+});
+
+const PROGS = ['golf', 'aspac', 'wc', 'yeosu'];
+const progOf = (k) => rows('c_prog').find((r) => r.key === k);
+const progRaw = (k) => rows('programs').find((r) => r.key === k);
+const range = (s, e) => !s ? '일자 미정' : e && e !== s ? `${md(s)}~${md(e)}` : md(s);
+const splitList = (s) => String(s || '').split(';;').map((x) => x.trim()).filter(Boolean);
+const PCOLOR = { golf: '세네타', aspac: '대회', wc: '대회', yeosu: 'ASPAC 준비' };
+
+dash.draw('core-cards', (el) => {
+  if (failBox(el, 'c_prog')) return;
+  el.replaceChildren(...rows('c_prog').map((r) => {
+    const b = mk('button', 'ia-corecard'); b.type = 'button'; b.dataset.tab = r.key; b.dataset.key = r.key;
+    b.style.borderTopColor = colorOf(PCOLOR[r.key] || r.owner);
+    b.append(mk('div', 'cc-t', r.short));
+    b.append(mk('div', 'cc-d', r.days == null ? '2028' : r.days >= 0 ? `D-${r.days}` : '지남'));
+    b.append(mk('div', 'cc-m', `${range(r.start, r.end)}${r.tentative && r.start ? ' (잠정)' : ''} · ${r.place}`));
+    const s = mk('div', 'cc-s'); s.append(document.createTextNode(`할 일 ${r.done}/${r.items}`));
+    if (r.late) { s.append(document.createTextNode(' · ')); s.append(mk('b', 'bad', `지남 ${r.late}`)); }
+    if (r.soon) { s.append(document.createTextNode(' · ')); s.append(mk('b', 'warn', `2주 ${r.soon}`)); }
+    b.append(s);
+    const bar = mk('div', 'ia-bar'); bar.style.height = '8px'; const i = mk('i'); i.style.width = `${r.items ? r.done / r.items * 100 : 0}%`; i.style.background = 'var(--color-ok)'; bar.append(i); b.append(bar);
+    b.append(mk('div', 'cc-go', '자세히 보기 →'));
+    return b;
+  }));
+});
+
+PROGS.forEach((k) => {
+  dash.draw(`hero-${k}`, (el) => {
+    if (failBox(el, 'c_prog')) return;
+    const r = progOf(k); if (!r) { el.replaceChildren(); return; }
+    el.style.borderLeftColor = colorOf(PCOLOR[k] || r.owner);
+    const top = mk('div', 'hx'); const left = mk('div');
+    left.append(mk('div', 'h-title', r.title));
+    left.append(mk('div', 'h-when', `${range(r.start, r.end)}${r.tentative && r.start ? ' (잠정)' : ''} · ${r.place}`));
+    left.append(mk('div', 'h-where', r.venue));
+    const tg = mk('div', 'ia-tags'); const o = mk('span', 'ia-tag own', `주관 ${r.owner}`); o.style.background = colorOf(r.owner); o.style.color = inkOn(colorOf(r.owner)); tg.append(o); left.append(tg);
+    const right = mk('div', 'h-dday', r.days == null ? '2028' : r.days >= 0 ? `D-${r.days}` : '지남');
+    right.append(mk('small', null, r.days == null ? '일자 확인 전' : '시작일까지'));
+    top.append(left, right);
+    const goal = mk('div', 'h-goal'); goal.append(mk('div', 'ia-muted ia-small', '목표'), mk('b', null, r.goal), mk('div', 'ia-muted ia-small', r.goal_note));
+    const st = mk('div', 'h-stats');
+    const stat = (v, l, cls) => { const d = mk('div', 'h-stat' + (cls ? ' ' + cls : '')); d.append(mk('div', 'v', v), mk('div', 'l', l)); return d; };
+    st.append(stat(`${r.done}/${r.items}`, '할 일 완료'), stat(r.soon, '2주 안 마감', r.soon ? 'warn' : ''), stat(`${r.rate_pct ?? 0}%`, '진행률'));
+    el.replaceChildren(top, goal, st);
+  });
+  dash.draw(`tcount-${k}`, (el) => { txt(el, ok('c_progtasks') ? `${rows('c_progtasks').filter((r) => r.prog === k).length}건 · 기한 순` : '—'); });
+  dash.draw(`tl-${k}`, (el) => {
+    if (failBox(el, 'c_progtasks')) return;
+    const list = rows('c_progtasks').filter((r) => r.prog === k).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
+    const out = []; let lastMo = null;
+    list.forEach((r) => {
+      const d = pd(r.due); const mo = d ? `${d.getFullYear()}년 ${d.getMonth() + 1}월` : '기한 미정';
+      if (mo !== lastMo) { out.push(mk('div', 'mo', mo)); lastMo = mo; }
+      const cls = r.status === '완료' ? 'done' : r.alert === '기한 지남' ? 'late' : r.alert === '2주 이내' ? 'soon' : '';
+      const row = mk('div', 'ia-tlrow' + (cls ? ' ' + cls : '')); row.dataset.key = r.key;
+      const tx = mk('div', 'tx'); tx.append(mk('div', 'tt', r.task));
+      const meta = mk('div', 'ia-tags'); meta.append(mk('span', 'ia-tag', r.event)); const o = mk('span', 'ia-tag own', r.owner); o.style.background = colorOf(r.owner); o.style.color = inkOn(colorOf(r.owner)); meta.append(o); tx.append(meta);
+      const st = mk('div', 'st'); st.append(mk('span', 'ia-pill' + (r.status === '완료' ? ' s-done' : r.status === '진행 중' ? ' s-doing' : ''), r.status));
+      if (window.iaCan && window.iaCan.write) { const eb = edBtn(r.no); eb.style.marginLeft = '6px'; st.append(eb); }
+      row.append(mk('div', 'dt', d ? md(r.due) : '미정'), mk('div', 'dl', r.status === '완료' ? '완료' : d ? dd(r.days) : r.rule), tx, st);
+      out.push(row);
+    });
+    el.replaceChildren(...out);
+    if (!list.length) el.append(mk('p', 'ia-empty', '아직 체크리스트에 할 일이 없습니다.'));
+  });
+  dash.draw(`facts-${k}`, (el) => {
+    if (failBox(el, 'programs')) return;
+    const g = progRaw(k); el.replaceChildren(...splitList(g && g.facts).map((f) => { const [a, ...b] = f.split('|'); const r = mk('div', 'ia-fact'); r.append(mk('div', 'k', a), mk('div', null, b.join('|'))); return r; }));
+  });
+  dash.draw(`points-${k}`, (el) => { if (failBox(el, 'programs')) return; const g = progRaw(k); el.replaceChildren(...splitList(g && g.points).map((x) => mk('li', null, x))); });
+  dash.draw(`outputs-${k}`, (el) => { if (failBox(el, 'programs')) return; const g = progRaw(k); el.replaceChildren(...splitList(g && g.outputs).map((x) => mk('li', null, x))); });
+  dash.draw(`manual-${k}`, (el) => { const g = progRaw(k); txt(el, g ? `바탕: 2027 국제실 업무매뉴얼 ${g.manual}` : '—'); });
+});
+dash.draw('fees-wc', (el) => {
+  if (failBox(el, 'wc_fees')) return;
+  const list = rows('wc_fees'); const t = window.iaU.today0();
+  const cur = list.findIndex((f) => !f.until || pd(f.until) >= t);
+  el.replaceChildren(...list.map((f, i) => {
+    const r = mk('div', 'ia-fee' + (i === cur ? ' cur' : '')); r.dataset.key = f.tier;
+    const l = mk('div'); l.append(mk('div', null, f.tier), mk('div', 'ia-muted ia-small', f.until ? `${md(f.until)}까지` : '그 뒤'));
+    r.append(l, mk('b', null, `USD ${f.usd}`)); return r;
+  }));
+});
+
+const curTab = () => { const t = dash.params().tab || 'all'; return ['all', ...PROGS].includes(t) ? t : 'all'; };
+const syncTabs = () => {
+  const t = curTab();
+  document.querySelectorAll('.ia-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  document.querySelectorAll('.ia-pane').forEach((p) => { p.hidden = p.dataset.pane !== t; });
+};
+const goTab = (t) => { dash.setParams({ tab: t === 'all' ? null : t }); syncTabs(); window.scrollTo({ top: 0 }); };
+document.querySelectorAll('.ia-tab').forEach((b) => b.addEventListener('click', () => goTab(b.dataset.tab)));
+document.querySelectorAll('#core').forEach((s) => s.addEventListener('click', (ev) => { const c = ev.target.closest('[data-tab]'); if (c) goTab(c.dataset.tab); }));
+syncTabs();
+
+// ---- 입력 (관리자) ----
+window.iaCan = window.iaCan || { write: false };
+const edBtn = (no) => { const b = mk('button', 'ia-btn sm ghost'); b.type = 'button'; b.dataset.edit = String(no); b.textContent = '수정'; return b; };
+const fmtAt = (s) => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? String(s) : `${d.getMonth() + 1}. ${d.getDate()}. ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+dash.draw('edit-title', (el) => {
+  const no = window.iaEditNo; const r = rows('c_tasks').find((x) => x.no === no);
+  txt(el, r ? `${r.event} · ${r.task} (기한 ${md(r.due)}, 주관 ${r.owner})` : '—');
+});
+dash.draw('pending-n', (el) => { txt(el, ok('c_pending') ? `지금 ${rows('c_pending').length}건.` : '—'); });
+dash.draw('pending-body', (tb) => {
+  if (failTb(tb, 'c_pending', 5)) return;
+  const list = rows('c_pending');
+  tb.replaceChildren(...list.map((r) => { const tr = mk('tr'); tr.dataset.key = r.key; tr.append(td(r.kind), td(r.target), td(r.change), td(r.by || ''), td(fmtAt(r.at), 'ia-muted')); return tr; }));
+  if (!list.length) { const tr = mk('tr'); const c = td('원본과 다른 대시보드 입력이 없습니다.', 'ia-muted'); c.colSpan = 5; tr.append(c); tb.append(tr); }
+});
+dash.draw('att-event-select', (sel) => {
+  const cur = sel.value;
+  sel.replaceChildren(new Option('행사 선택', ''), ...rows('c_events').slice().sort((a, b) => a.start.localeCompare(b.start)).map((e) => new Option(`${md(e.start)} ${e.name}`, e.id)));
+  sel.value = cur || '';
+});
+const SYM = { '◎': 0, '●': 1, '○': 2, '△': 3, '×': 4 };
+dash.draw('att-board', (el) => {
+  if (failBox(el, 'c_att')) return;
+  const all = rows('c_att'); const evs = rows('c_events').slice().sort((a, b) => a.start.localeCompare(b.start));
+  const used = evs.filter((e) => all.some((a) => a.event_id === e.id));
+  if (!used.length) { el.replaceChildren(mk('p', 'ia-empty', '아직 참석 정보가 없습니다. 원본 참석 매트릭스가 비어 있고, 대시보드에서 입력한 참석도 없습니다.')); return; }
+  el.replaceChildren(...used.map((e) => {
+    const list = all.filter((a) => a.event_id === e.id).sort((a, b) => (SYM[a.status] ?? 9) - (SYM[b.status] ?? 9) || a.name.localeCompare(b.name));
+    const n = (s) => list.filter((a) => s.includes(a.status)).length;
+    const box = mk('div', 'ia-attev'); box.dataset.key = e.id;
+    const h = mk('div', 'h'); h.append(mk('span', null, `${md(e.start)} ${e.name}`), mk('span', 'c', `확정 ${n('◎●')} · 희망 ${n('○')} · 미정 ${n('△')} · 불가 ${n('×')}`));
+    const names = mk('div', 'names');
+    list.forEach((a) => {
+      const p = mk('span', 'ia-person'); p.append(document.createTextNode(`${a.status} ${a.name}${a.role ? ' (' + a.role + ')' : ''}`));
+      if (a.from === '대시보드') p.classList.add('edited');
+      if (window.iaCan.write && a.id) { const x = mk('button', null, '×'); x.type = 'button'; x.dataset.attdel = a.id; x.setAttribute('aria-label', `${a.name} 입력 지우기`); p.append(x); }
+      names.append(p);
+    });
+    box.append(h, names); return box;
+  }));
+});
+
+// ---- 입력 연결 (관리자) ----
+const IA_PATH = 'data/edits/tasks'; const IA_ATT = 'data/edits/attendance';
+const showMsg = (sel, on) => document.querySelectorAll(sel).forEach((p) => { p.hidden = !on; });
+const remember = (v) => { try { localStorage.setItem('ia-by', v); } catch (e) {} };
+const recall = () => { try { return localStorage.getItem('ia-by') || ''; } catch (e) { return ''; } };
+(async () => {
+  let can = false;
+  try { const [u, db] = await Promise.all([claude.use('user'), claude.use('db')]); const c = u ? await u.can('data.write') : null; can = !!db && c !== false; } catch (e) { can = false; }
+  window.iaCan.write = can;
+  document.querySelectorAll('.ia-admin-only').forEach((e) => { e.hidden = !can; });
+  document.querySelectorAll('.at-by,.ed-by').forEach((s) => { s.value = recall(); });
+  ['all-body', 'now-soon', 'now-next', 'att-board'].concat(PROGS.map((k) => `tl-${k}`)).forEach((n) => dash.draw(n));
+})();
+const openEditor = (no) => {
+  const r = rows('c_tasks').find((x) => x.no === no); if (!r) return;
+  window.iaEditNo = no;
+  const set = (sel, v) => document.querySelectorAll(sel).forEach((e) => { e.value = v || ''; });
+  set('.ed-status', r.status || '예정'); set('.ed-done', r.done_date); set('.ed-assignee', r.assignee); set('.ed-attendees', r.attendees); set('.ed-memo', r.memo); set('.ed-by', recall());
+  showMsg('.ed-ok', false); showMsg('.ed-fail', false); showMsg('.ed-need', false);
+  document.querySelectorAll('.ia-editor').forEach((e) => { e.hidden = false; });
+  dash.draw('edit-title');
+};
+const closeEditor = () => document.querySelectorAll('.ia-editor').forEach((e) => { e.hidden = true; });
+document.querySelectorAll('.ia').forEach((root) => root.addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-edit]'); if (b && window.iaCan.write) { ev.preventDefault(); openEditor(Number(b.dataset.edit)); return; }
+  const d = ev.target.closest('[data-attdel]');
+  if (d && window.iaCan.write) { ev.preventDefault(); (async () => { try { const db = await claude.use('db'); await db.doc(`${IA_ATT}/${d.dataset.attdel}`).delete(); } catch (e) { showMsg('.at-fail', true); } })(); }
+}));
+document.querySelectorAll('.ia-editor').forEach((e) => e.addEventListener('click', (ev) => { if (ev.target === e) closeEditor(); }));
+document.querySelectorAll('.ed-close').forEach((b) => b.addEventListener('click', closeEditor));
+const val = (sel) => { const e = document.querySelector(sel); return e ? String(e.value || '').trim() : ''; };
+document.querySelectorAll('.ed-save').forEach((b) => b.addEventListener('click', async () => {
+  const no = window.iaEditNo; const by = val('.ed-by'); showMsg('.ed-ok', false); showMsg('.ed-fail', false);
+  if (!by) { showMsg('.ed-need', true); return; } showMsg('.ed-need', false); remember(by);
+  const done = val('.ed-done');
+  const row = { no, status: val('.ed-status'), done: /^\d{4}-\d{2}-\d{2}$/.test(done) ? done : '', assignee: val('.ed-assignee'), attendees: val('.ed-attendees'), memo: val('.ed-memo'), by, at: new Date().toISOString() };
+  b.disabled = true;
+  try { const db = await claude.use('db'); await db.doc(`${IA_PATH}/t${no}`).set(row); showMsg('.ed-ok', true); } catch (e) { showMsg('.ed-fail', true); }
+  b.disabled = false;
+}));
+document.querySelectorAll('.ed-reset').forEach((b) => b.addEventListener('click', async () => {
+  const no = window.iaEditNo; showMsg('.ed-ok', false); showMsg('.ed-fail', false);
+  b.disabled = true;
+  try { const db = await claude.use('db'); await db.doc(`${IA_PATH}/t${no}`).delete(); closeEditor(); } catch (e) { showMsg('.ed-fail', true); }
+  b.disabled = false;
+}));
+document.querySelectorAll('.at-save').forEach((b) => b.addEventListener('click', async () => {
+  const name = val('.at-name'); const event_id = val('.at-event'); const by = val('.at-by');
+  showMsg('.at-ok', false); showMsg('.at-fail', false);
+  if (!name || !event_id || !by) { showMsg('.at-need', true); return; } showMsg('.at-need', false); remember(by);
+  const status = val('.at-status'); const row = { name, event_id, status, role: status === '◎' ? val('.at-role') : '', by, at: new Date().toISOString() };
+  b.disabled = true;
+  try { const db = await claude.use('db'); await db.collection(IA_ATT).add(row); showMsg('.at-ok', true); document.querySelectorAll('.at-name').forEach((e) => { e.value = ''; }); } catch (e) { showMsg('.at-fail', true); }
+  b.disabled = false;
+}));
+
+const syncChips = () => { const o = owner(); document.querySelectorAll('.ia-owner-chips .ia-chip').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.owner || '') === o))); };
+document.querySelectorAll('.ia-owner-chips .ia-chip').forEach((b) => b.addEventListener('click', () => { dash.setParams({ owner: b.dataset.owner || null }); syncChips(); }));
+syncChips();
+document.querySelectorAll('.ia-status').forEach((s) => { s.value = dash.params().status || ''; s.addEventListener('change', () => dash.setParams({ status: s.value || null })); });
+document.querySelectorAll('.ia-search').forEach((i) => { i.value = dash.params().q || ''; i.addEventListener('input', () => dash.setParams({ q: i.value || null })); });
+document.querySelectorAll('.ia-gsearch').forEach((i) => { i.value = dash.params().gq || ''; i.addEventListener('input', () => dash.setParams({ gq: i.value || null })); });
+dash.onData(() => { brand(); syncChips(); syncTabs(); if (location.hash && !window.__iaJumped) { const t = document.getElementById(location.hash.slice(1)); if (t) { window.__iaJumped = true; t.scrollIntoView(); } } });
+}
+</script>
+
+<script>dash._start();</script>
+</div>
+</body>
+</html>
