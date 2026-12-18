@@ -246,7 +246,33 @@ h1,.fig .n,.pc h3 strong,.miles b,.ticks,.facts time,.pc li time,.cl b{font-vari
 <tr><th>2024</th><td data-k="World Congress"><b>Taoyuan, Taiwan</b></td><td data-k="ASPAC"><b>Siem Reap, Cambodia</b></td><td data-k="Senate Golf"><b>Macao</b></td><td class="e">–</td></tr>
 <tr><th>2023</th><td class="e">–</td><td data-k="ASPAC"><b>Jakarta, Indonesia</b></td><td data-k="Senate Golf"><b>Taiwan</b></td><td data-k="APDC Training"><b>Mongolia</b></td></tr>
 </tbody></table>
-<p style="margin:56px 0 0"><a class="btn" href="en.html">Back to profile</a></p>
+</div></section>
+
+<style>
+.gal{display:grid;gap:clamp(18px,2.4vw,32px)}
+.grow{display:flex;gap:clamp(12px,1.6vw,20px);align-items:flex-start}
+.gal figure{margin:0;flex:var(--r) 1 0;min-width:0}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover;background:var(--stone)}
+.gal figcaption{display:grid;gap:2px;padding-top:12px;margin-top:0;border-top:0;font-size:13.5px;color:var(--mute);line-height:1.55}
+.gal figcaption time{font:300 13px 'Noto Serif KR',serif;color:var(--mute)}
+.gal figcaption b{font:400 16px/1.45 'Noto Serif KR',serif;color:var(--ink)}
+@media(max-width:700px){.grow{flex-wrap:wrap}.gal figure{flex:1 1 100%}.gal figure.pt{flex:1 1 40%}}
+</style>
+<section class="band light" id="moments"><div class="wrap">
+<div class="head"><div><p class="lat">Moments</p><h2>On the ground</h2></div><p class="lede"><span>At congresses, on missions, at the airport.</span><span>JCI work, as the photos remember it.</span></p></div>
+<div class="gal">
+<div class="grow">
+<figure style="--r:1215/911"><img src="img/jci-golf-kl.webp" width="1215" height="911" loading="lazy" alt="Five APDC Development Officers holding name cards in front of the 30th JCI ASPAC Senate Golf backdrop"><figcaption><time>2026 · Kuala Lumpur</time><b>30th JCI ASPAC Senate Golf Invitational</b><span>With fellow APDC Development Officers</span></figcaption></figure>
+<figure class="pt" style="--r:683/911"><img src="img/jci-timor.webp" width="683" height="911" loading="lazy" alt="JCI members holding an APDC Team Timor-Leste banner"><figcaption><time>2023–2024 · Timor-Leste</time><b>APDC Team Timor-Leste</b><span>Academy for Women Entrepreneurs (AWE)</span></figcaption></figure>
+<figure class="pt" style="--r:683/911"><img src="img/jci-airport.webp" width="683" height="911" loading="lazy" alt="Dr. Kim welcoming 2024 JCI President Kaveen Kumar Kumaravel at the airport for the 2025 JCI Korea National Convention"><figcaption><time>2025 · Korea</time><b>Welcoming the 2024 JCI World President</b><span>Kaveen Kumar Kumaravel, visiting for the JCI Korea National Convention</span></figcaption></figure>
+</div>
+<div class="grow">
+<figure style="--r:1215/911"><img src="img/jci-area-trainer.webp" width="1215" height="911" loading="lazy" alt="Dr. Kim holding a JCI flag at the Area Trainer Certificate Program, 2024 JCI World Congress"><figcaption><time>2024 · Taoyuan, Taiwan</time><b>JCI Area Trainer certified</b><span>Certificate program at the 2024 JCI World Congress</span></figcaption></figure>
+<figure style="--r:1215/911"><img src="img/jci-apdc-thai.webp" width="1215" height="911" loading="lazy" alt="Asia-Pacific Development Council members holding an APDC 25-26 Thailand Mission banner"><figcaption><time>2025–2026</time><b>APDC Thailand Mission team</b><span>With fellow Development Officers</span></figcaption></figure>
+<figure style="--r:1215/911"><img src="img/jci-dinner.webp" width="1215" height="911" loading="lazy" alt="Dr. Kim with 2026 JCI President Alejandra Castillo at the 2026 JCI World Congress luncheon"><figcaption><time>2026 · Clark, Philippines</time><b>JCI World Congress</b><span>With 2026 JCI President Alejandra Castillo</span></figcaption></figure>
+</div>
+</div>
+<p style="margin:56px 0 0"><a class="btn ink" href="en.html">Back to profile</a></p>
 </div></section>
 <script>
 {const S=[...document.querySelectorAll('body>section,body>footer')],H=()=>document.querySelector('.top').offsetHeight;document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{if(a.hasAttribute('aria-current')){e.preventDefault();return}e.preventDefault();const y=scrollY+H();let i=0;S.forEach((s,k)=>{if(s.offsetTop<=y)i=k});const s=S[i],f=Math.max(0,Math.min(1,(y-s.offsetTop)/s.offsetHeight));location.href=a.getAttribute('href')+'#pos='+i+':'+f.toFixed(4)}));const m=location.hash.match(/^#pos=(\d+):([\d.]+)$/);if(m){const go=()=>{const s=S[+m[1]];if(s)scrollTo(0,Math.max(0,s.offsetTop+(+m[2])*s.offsetHeight-H()))};history.replaceState(null,'',location.pathname+location.search);go();if(document.fonts)document.fonts.ready.then(go);addEventListener('load',go,{once:true})}}

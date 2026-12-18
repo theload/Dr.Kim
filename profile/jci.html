@@ -246,7 +246,33 @@ h1,.fig .n,.pc h3 strong,.miles b,.ticks,.facts time,.pc li time,.cl b{font-vari
 <tr><th>2024</th><td data-k="세계대회"><b>타오위안, 대만</b></td><td data-k="아태대회"><b>시엠레아프, 캄보디아</b></td><td data-k="세네타 골프"><b>마카오</b></td><td class="e">–</td></tr>
 <tr><th>2023</th><td class="e">–</td><td data-k="아태대회"><b>자카르타, 인도네시아</b></td><td data-k="세네타 골프"><b>대만</b></td><td data-k="APDC 트레이닝"><b>몽골</b></td></tr>
 </tbody></table>
-<p style="margin:56px 0 0"><a class="btn" href="index.html">소개 페이지로 돌아가기</a></p>
+</div></section>
+
+<style>
+.gal{display:grid;gap:clamp(18px,2.4vw,32px)}
+.grow{display:flex;gap:clamp(12px,1.6vw,20px);align-items:flex-start}
+.gal figure{margin:0;flex:var(--r) 1 0;min-width:0}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover;background:var(--stone)}
+.gal figcaption{display:grid;gap:2px;padding-top:12px;margin-top:0;border-top:0;font-size:13.5px;color:var(--mute);line-height:1.55}
+.gal figcaption time{font:300 13px 'Noto Serif KR',serif;color:var(--mute)}
+.gal figcaption b{font:400 16px/1.45 'Noto Serif KR',serif;color:var(--ink)}
+@media(max-width:700px){.grow{flex-wrap:wrap}.gal figure{flex:1 1 100%}.gal figure.pt{flex:1 1 40%}}
+</style>
+<section class="band light" id="moments"><div class="wrap">
+<div class="head"><div><p class="lat">Moments</p><h2>현장의 기록</h2></div><p class="lede"><span>대회장에서, 교육 현장에서, 공항에서.</span><span>사진으로 남은 JCI 활동입니다.</span></p></div>
+<div class="gal">
+<div class="grow">
+<figure style="--r:1215/911"><img src="img/jci-golf-kl.webp" width="1215" height="911" loading="lazy" alt="제30회 JCI ASPAC 세네타 골프 무대 앞에서 이름표를 든 APDC 개발위원 다섯 명"><figcaption><time>2026 · 쿠알라룸푸르</time><b>제30회 JCI ASPAC 세네타 골프</b><span>APDC 개발위원들과 함께</span></figcaption></figure>
+<figure class="pt" style="--r:683/911"><img src="img/jci-timor.webp" width="683" height="911" loading="lazy" alt="APDC Team Timor-Leste 현수막을 든 JCI 회원들"><figcaption><time>2023~2024 · 동티모르</time><b>APDC 동티모르 팀</b><span>여성 기업가 아카데미(AWE) 현장</span></figcaption></figure>
+<figure class="pt" style="--r:683/911"><img src="img/jci-airport.webp" width="683" height="911" loading="lazy" alt="2025 한국JC 전국회원대회 때 공항에서 2024 JCI 세계회장 카빈 쿠마르 쿠마라벨을 맞이한 김유빈 박사"><figcaption><time>2025 · 한국</time><b>2024 JCI 세계회장 영접</b><span>카빈 쿠마르 쿠마라벨 세계회장, 한국JC 전국회원대회 방한</span></figcaption></figure>
+</div>
+<div class="grow">
+<figure style="--r:1215/911"><img src="img/jci-area-trainer.webp" width="1215" height="911" loading="lazy" alt="2024 JCI 세계대회 Area Trainer 과정 무대에서 JCI 깃발을 든 김유빈 박사"><figcaption><time>2024 · 타오위안, 대만</time><b>JCI Area Trainer 수료</b><span>2024 JCI 세계대회 공인 트레이너 과정</span></figcaption></figure>
+<figure style="--r:1215/911"><img src="img/jci-apdc-thai.webp" width="1215" height="911" loading="lazy" alt="APDC 25-26 Thailand Mission 현수막을 든 아시아태평양개발위원들"><figcaption><time>2025~2026</time><b>APDC 태국 미션 팀</b><span>아시아태평양개발위원 동료들과</span></figcaption></figure>
+<figure style="--r:1215/911"><img src="img/jci-dinner.webp" width="1215" height="911" loading="lazy" alt="2026 JCI 세계대회 오찬장에서 2026 JCI 세계회장 알레한드라 카스티요와 함께한 김유빈 박사"><figcaption><time>2026 · 클락, 필리핀</time><b>JCI 세계대회</b><span>2026 JCI 세계회장 알레한드라 카스티요와 함께</span></figcaption></figure>
+</div>
+</div>
+<p style="margin:56px 0 0"><a class="btn ink" href="index.html">소개 페이지로 돌아가기</a></p>
 </div></section>
 <script>
 {const S=[...document.querySelectorAll('body>section,body>footer')],H=()=>document.querySelector('.top').offsetHeight;document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{if(a.hasAttribute('aria-current')){e.preventDefault();return}e.preventDefault();const y=scrollY+H();let i=0;S.forEach((s,k)=>{if(s.offsetTop<=y)i=k});const s=S[i],f=Math.max(0,Math.min(1,(y-s.offsetTop)/s.offsetHeight));location.href=a.getAttribute('href')+'#pos='+i+':'+f.toFixed(4)}));const m=location.hash.match(/^#pos=(\d+):([\d.]+)$/);if(m){const go=()=>{const s=S[+m[1]];if(s)scrollTo(0,Math.max(0,s.offsetTop+(+m[2])*s.offsetHeight-H()))};history.replaceState(null,'',location.pathname+location.search);go();if(document.fonts)document.fonts.ready.then(go);addEventListener('load',go,{once:true})}}
