@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소재 품질·과제 관리 시스템</title>
+<meta name="description" content="신소재 기업 대표가 보는 품질과 과제 관리 화면입니다. 로트별 시험 결과를 규격선과 함께 관리도로 보고, 규격을 벗어난 로트의 원료와 공정 이력을 따라가며, 고객사 샘플 평가 단계, 정부과제 집행률, 설비 가동률을 살펴봅니다. 강철 회색 바탕에 구리색 강조를 쓴 각진 산업용 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#E8EBEE,#0F1113);--card:light-dark(#fff,#181B1F);--ink:light-dark(#15181B,#E9ECEE);--mute:light-dark(#505A64,#98A3AD);--line:light-dark(#C6CDD3,#2D3339);--gr:#22262B;--cu:light-dark(#BF400B,#FF8A4C);--cbg:light-dark(#FCE8DC,#3A1E10);--st:light-dark(#35506B,#8FB0CF);--sbg:light-dark(#E3EAF1,#1B2733)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.bl{filter:blur(5px);user-select:none;-webkit-user-select:none;display:inline-block}
+.wrap{max-width:1260px;margin:0 auto;padding:0 max(3vw,16px)}
+.sub{color:var(--mute);font-size:14.5px;margin:0}
+.box{background:var(--card);border:1px solid var(--line);padding:20px 22px}
+.tag{display:inline-block;font-size:13.5px;font-weight:700;padding:3px 9px;background:var(--sbg);color:var(--st);white-space:nowrap}.tag.c{background:var(--cbg);color:var(--cu)}.tag.k{background:var(--ink);color:var(--bg)}
+.btn{font:inherit;font-size:14.5px;font-weight:700;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}.btn.o{background:transparent;color:var(--ink)}
+.btn:focus-visible,a:focus-visible,tr:focus-visible,.seg button:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15.5px}th{font-weight:700;font-size:14px;text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}td{padding:15px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}.r{text-align:right}
+tr.go{cursor:pointer}tr.go:hover,tr.on{background:var(--sbg)}
+#toast{position:fixed;left:20px;bottom:20px;background:var(--gr);color:#fff;border-left:6px solid #FF8A4C;padding:12px 18px;display:none;z-index:9;max-width:calc(100% - 40px);font-weight:500}#toast.on{display:block}
+</style>
+</head>
+<body>
+<style>
+.band{background:var(--gr);color:#E9ECEE}
+.top{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between;gap:0 24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;min-height:62px}.brand svg{width:32px;height:32px}
+.band nav{display:flex;flex-wrap:wrap}.band nav a{color:#B9C2CC;text-decoration:none;min-height:62px;padding:0 20px;display:flex;align-items:center;font-weight:700;font-size:16px;border-left:1px solid #343a41}.band nav a:last-child{border-right:1px solid #343a41}.band nav a.on{background:var(--bg);color:var(--ink)}
+.me{display:flex;align-items:center;font-size:14px;color:#B9C2CC}
+.hd{padding:32px 0 22px}.hd h1{font-size:clamp(24px,3vw,34px);line-height:1.4;max-width:940px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.kp .box{padding:16px 18px}.kp b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.35}.kp span{font-size:14.5px;color:var(--mute);font-weight:500}
+@media(max-width:800px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.me{display:none}}
+</style>
+<header class="band"><div class="wrap top">
+  <div class="brand"><svg class="bl" viewBox="0 0 32 32" role="img" aria-label="회사 로고 (가림)"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="#FF8A4C"/><path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="#22262B"/></svg><span><span class="bl">가나다소재</span> 품질·과제 관리</span></div>
+  <nav aria-label="화면 전환"><a href="#quality">품질</a><a href="#customers">고객 평가</a><a href="#grants">과제</a><a href="#plant">설비</a></nav>
+  <div class="me">대표 <span class="bl">홍길동</span></div>
+</div></header>
+
+<style>
+.qg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:44px}
+.seg{display:flex;flex-wrap:wrap}.seg button{font:inherit;font-size:14.5px;font-weight:700;min-height:44px;padding:0 16px;border:1px solid var(--ink);margin-right:-1px;background:transparent;color:var(--ink);cursor:pointer}.seg button.on{background:var(--ink);color:var(--bg)}
+#chart{display:block;width:100%;height:300px;margin-top:10px}
+.gn{list-style:none;margin:14px 0 0;padding:0}.gn li{border-left:4px solid var(--st);padding:2px 0 14px 14px;position:relative}.gn li:last-child{padding-bottom:0}.gn li.c{border-left-color:var(--cu)}.gn small{display:block;font-size:13.5px;font-weight:700;color:var(--mute)}
+.rs{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;font-size:15.5px;margin-top:4px}
+@media(max-width:1000px){.qg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-quality"><div class="wrap">
+  <div class="hd"><h1>7월 합격률 94.2%, 규격을 벗어난 3로트 중<br>2로트가 같은 원료에서 나왔습니다</h1></div>
+  <div class="kp"><div class="box"><span>7월 생산</span><b>52로트</b><span>TC-7 방열 필러</span></div><div class="box"><span>합격</span><b>49로트</b><span>94.2% · 6월 97.9%</span></div><div class="box"><span>출하 보류</span><b id="kHold"></b><span id="kHoldS"></span></div><div class="box"><span>고객 평가 진행</span><b>5곳</b><span>양산 승인 1 · 신뢰성 평가 1</span></div></div>
+  <div class="qg">
+    <div class="box"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center"><h2 style="font-size:20px">최근 24로트 시험 결과</h2><div class="seg" id="seg" role="group" aria-label="시험 항목"></div></div>
+      <svg id="chart" role="img" aria-label="로트별 시험 결과와 규격선"></svg><p class="sub">점을 누르면 그 로트의 원료와 공정 이력이 열립니다 · 주황 점은 규격을 벗어난 로트, 테두리만 있는 점은 출하 보류입니다</p></div>
+    <aside class="box" id="lot"></aside>
+  </div>
+</div></section>
+
+<style>
+.stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;min-width:320px}.stp i{display:block;height:12px;background:var(--line)}.stp i.y{background:var(--st)}.stp i.n{background:var(--cu)}.stl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;font-size:13px;color:var(--mute);text-align:center;font-weight:500;margin-top:4px}
+</style>
+<section id="v-customers" hidden><div class="wrap">
+  <div class="hd"><h1>양산 승인 1곳, 신뢰성 평가 1곳.<br>다섯 곳이 모두 승인되면 월 50톤입니다</h1></div>
+  <div class="box" style="margin-bottom:44px"><div class="scroll"><table><thead><tr><th>고객사</th><th>제품</th><th>평가 단계</th><th>다음 일정</th><th class="r">예상 물량</th><th></th></tr></thead><tbody id="cu"></tbody></table></div></div>
+</div></section>
+
+<style>
+.gr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) auto;gap:8px 20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}.gr:last-child{border-bottom:0}.gr .t{height:22px;background:var(--sbg);position:relative}.gr .t i{position:absolute;left:0;top:0;bottom:0;background:var(--st)}.gr .t i.c{background:var(--cu)}.gr .t b{position:absolute;right:8px;top:0;line-height:22px;font-size:14px}
+@media(max-width:700px){.gr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-grants" hidden><div class="wrap">
+  <div class="hd"><h1>지역혁신 과제 정산 마감까지 13일,<br>증빙이 빠진 지출이 1건 남았습니다</h1></div>
+  <div class="box" style="margin-bottom:14px"><h2 style="font-size:20px">과제별 연구비 집행률</h2><div id="gr"></div></div>
+  <div class="box" style="margin-bottom:44px"><h2 style="font-size:20px">보고서에 들어갈 시험 결과</h2><p class="sub">시료 번호로 묶인 확정 결과만 표로 뽑습니다</p><div class="scroll" style="margin-top:10px"><table><thead><tr><th>과제</th><th>시험 항목</th><th class="r">목표</th><th class="r">달성</th><th>시료 수</th><th>근거</th></tr></thead><tbody id="rp"></tbody></table></div><p style="margin:16px 0 0"><button class="btn" id="mk">보고서용 표 만들기</button></p></div>
+</div></section>
+
+<section id="v-plant" hidden><div class="wrap">
+  <div class="hd"><h1>소성로 1호기 가동률 94%,<br>8월 14일 정비 전에 생산 일정을 당겨야 합니다</h1></div>
+  <div class="box" style="margin-bottom:44px"><h2 style="font-size:20px">7월 설비 가동률</h2><div id="eq"></div></div>
+</div></section>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),B=t=>`<span class="bl">${t}</span>`;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600);}
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const N=24,raw=i=>i<8?'AL-2505-C':i<16?'AL-2506-A':i<21?'AL-2506-B':'AL-2507-A';
+const P=[
+ {k:'tc',nm:'열전도도',u:'W/m·K',lo:28,hi:33,tg:30,dp:1,v:(()=>{const r=rnd(7),a=Array.from({length:N},()=>29.4+r()*1.5);[27.1,27.4,28.3,28.6,28.4].forEach((x,j)=>a[16+j]=x);return a})()},
+ {k:'d50',nm:'입도 D50',u:'µm',lo:4.5,hi:5.5,tg:5,dp:2,v:(()=>{const r=rnd(21),a=Array.from({length:N},()=>4.82+r()*.36);a[8]=5.72;return a})()},
+ {k:'pu',nm:'순도',u:'%',lo:99.8,hi:null,tg:99.9,dp:2,v:(()=>{const r=rnd(33);return Array.from({length:N},()=>99.86+r()*.07)})()}
+];
+const LOT=Array.from({length:N},(_,i)=>({id:'TC7-07-'+String(29+i).padStart(2,'0'),raw:raw(i),day:'7/'+(14+Math.floor(i/2.4)),hold:0}));
+const bad=(p,i)=>p.v[i]<p.lo||(p.hi!=null&&p.v[i]>p.hi),anyBad=i=>P.some(p=>bad(p,i));
+const CU=[['한울전자','TC-7 방열 필러',2,'신뢰성 평가 결과 회신 · 8/20',12],['다온모빌리티','TC-7 방열 필러',1,'1차 평가 회의 · 7/28',20],['가람반도체','HP-3 고순도 알루미나',3,'초도 발주 협의 · 8/13',6],['새봄케미칼','TC-5 방열 필러',0,'샘플 2kg 발송 · 7/25',8],['이든소재','HP-3 고순도 알루미나',1,'추가 샘플 요청 대응 · 8/4',4]],STP=['샘플 발송','1차 평가','신뢰성 평가','양산 승인'];
+const GR=[['소재부품기술개발사업 3차년도','연차 실적보고 8/26 · 33일 남음',72,'증빙 미비 4건',''],['지역혁신 연구개발','정산 마감 8/6 · 13일 남음',88,'증빙 미비 1건','c'],['자체 개발','',46,'','']];
+const RP=[['소재부품기술개발','열전도도 (W/m·K)','30 이상','30.2',18,'확정 시험 18건'],['소재부품기술개발','입도 D50 (µm)','5.0 ± 0.5','5.01',18,'확정 시험 18건'],['지역혁신 연구개발','순도 (%)','99.8 이상','99.89',12,'확정 시험 12건'],['지역혁신 연구개발','흡습률 (%)','0.10 이하','0.07',12,'확정 시험 12건']];
+const EQ=[['소성로 1호기',94,'다음 정비 8/14 · 3일 정지','c'],['소성로 2호기',81,'',''],['제트밀',67,'노즐 교체 7/31',''],['분무건조기',58,'','']];
+let pi=0,sel=16;
+const svg=$('chart');
+function chart(){
+ const p=P[pi],W=svg.clientWidth||700,H=300,L=78,R=14,T=16,Bm=34,vs=[...p.v,p.lo,p.tg,p.hi??p.tg],mn=Math.min(...vs),mx=Math.max(...vs),pad=(mx-mn)*.12,y0=mn-pad,y1=mx+pad;
+ const X=i=>L+(W-L-R)*i/(N-1),Y=v=>T+(H-T-Bm)*(1-(v-y0)/(y1-y0));
+ const ln=(v,t,c,d)=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-width="${d?1.5:1}" ${d?'stroke-dasharray="6 5"':''}/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="13.5" font-weight="700" fill="${c}">${t} ${v.toFixed(p.dp>1?p.dp:1)}</text>`;
+ let h=`<rect x="${L}" y="${Y(p.hi??y1)}" width="${W-L-R}" height="${Y(p.lo)-Y(p.hi??y1)}" fill="var(--sbg)"/>`+ln(p.lo,'하한','var(--cu)',1)+(p.hi!=null?ln(p.hi,'상한','var(--cu)',1):'')+ln(p.tg,'목표','var(--mute)',0);
+ h+=`<polyline fill="none" stroke="var(--st)" stroke-width="2" points="${p.v.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;
+ h+=p.v.map((v,i)=>{const b=bad(p,i),hd=LOT[i].hold&&!b;return `<g data-l="${i}" style="cursor:pointer" tabindex="0" role="button" aria-label="${LOT[i].id} ${v.toFixed(p.dp)} ${p.u}${b?' 규격 벗어남':''}"><circle cx="${X(i)}" cy="${Y(v)}" r="16" fill="transparent"/>${i===sel?`<circle cx="${X(i)}" cy="${Y(v)}" r="11" fill="none" stroke="var(--ink)" stroke-width="2"/>`:''}<circle cx="${X(i)}" cy="${Y(v)}" r="${b?7:5}" fill="${b?'var(--cu)':hd?'var(--card)':'var(--st)'}" stroke="${hd?'var(--cu)':'none'}" stroke-width="3"/></g>`}).join('');
+ h+=[0,6,12,18,23].map(i=>`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="13.5" fill="var(--mute)">${LOT[i].id.slice(4)}</text>`).join('');
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+}
+function quality(){
+ $('seg').innerHTML=P.map((p,i)=>`<button type="button" data-p="${i}" class="${i===pi?'on':''}" aria-pressed="${i===pi}">${p.nm}</button>`).join('');
+ const hold=LOT.filter(l=>l.hold).length;$('kHold').textContent=(3+hold)+'로트';$('kHoldS').textContent=hold?`규격 이탈 3 · 같은 원료 ${hold}`:'규격 이탈 3';
+ chart();
+ const l=LOT[sel],same=LOT.map((x,i)=>i).filter(i=>LOT[i].raw===l.raw&&i!==sel&&!anyBad(i)),b=anyBad(sel);
+ $('lot').innerHTML=`<span class="tag ${b?'c':l.hold?'c':''}">${b?'규격 벗어남':l.hold?'출하 보류':'합격'}</span><h2 style="font-size:24px;margin-top:8px">${l.id}</h2><p class="sub">${l.day} 생산 · TC-7 방열 필러</p>
+ <ul class="gn"><li class="${b?'c':''}"><small>원료</small><b>알루미나 ${l.raw}</b> · 공급사 ${B('가나다화학')}</li><li><small>소성</small>1호기 · 1,450℃ · 4시간</li><li><small>분쇄</small>제트밀 · 분급 5 µm</li><li class="${b?'c':''}"><small>시험 결과</small><div class="rs">${P.map(p=>`<span>${p.nm}</span><b style="color:${bad(p,sel)?'var(--cu)':'inherit'}">${p.v[sel].toFixed(p.dp)} ${p.u}</b><span class="sub">${p.hi!=null?p.lo+' ~ '+p.hi:p.lo+' 이상'}</span>`).join('')}</div></li></ul>
+ ${bad(P[0],sel)&&same.length?`<p style="margin:16px 0 0;font-size:15.5px"><b>같은 원료 ${l.raw}로 만든 합격 로트가 ${same.length}개 더 있습니다.</b> 열전도도가 하한에 가깝습니다 (${same.map(i=>P[0].v[i].toFixed(1)).join(', ')}).</p><p style="margin:12px 0 0"><button class="btn" data-hold="${l.raw}">${LOT[same[0]].hold?'출하 보류 풀기':'이 ' + same.length + '로트 출하 보류'}</button></p>`:''}`;
+}
+function rest(){
+ $('cu').innerHTML=CU.map(c=>`<tr><td><b>${B(c[0])}</b></td><td>${c[1]}</td><td><div class="stp">${STP.map((s,i)=>`<i class="${i<c[2]?'y':i===c[2]?'n':''}"></i>`).join('')}</div><div class="stl">${STP.map(s=>`<span>${s}</span>`).join('')}</div></td><td>${c[3]}</td><td class="r"><b>${c[4]}톤/월</b></td><td><button class="btn o" data-coa="1">시험성적서</button></td></tr>`).join('');
+ $('gr').innerHTML=GR.map(g=>`<div class="gr"><span><b>${g[0]}</b>${g[1]?`<br><span class="sub">${g[1]}</span>`:''}</span><span class="t"><i class="${g[4]}" style="width:${g[2]}%"></i><b>${g[2]}%</b></span><span>${g[3]?`<span class="tag ${g[4]||''}">${g[3]}</span>`:''}</span></div>`).join('');
+ $('rp').innerHTML=RP.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r">${r[2]}</td><td class="r"><b>${r[3]}</b></td><td>${r[4]}개</td><td class="sub">${r[5]}</td></tr>`).join('');
+ $('eq').innerHTML=EQ.map(q=>`<div class="gr"><span><b>${q[0]}</b></span><span class="t"><i class="${q[3]}" style="width:${q[1]}%"></i><b>${q[1]}%</b></span><span>${q[2]?`<span class="tag ${q[3]}">${q[2]}</span>`:''}</span></div>`).join('');
+}
+const V=['quality','customers','grants','plant'];
+function go(v){if(!V.includes(v))v='quality';for(const k of V)$('v-'+k).hidden=k!==v;document.querySelectorAll('.band nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));if(v==='quality')chart();}
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+const ro=new ResizeObserver(()=>{if(!$('v-quality').hidden)chart();});ro.observe(svg);
+document.addEventListener('click',e=>{const T=q=>e.target.closest(q);let el;
+ if(el=T('[data-l]')){sel=+el.dataset.l;quality();}
+ else if(el=T('[data-p]')){pi=+el.dataset.p;const f=P[pi].v.findIndex((v,i)=>bad(P[pi],i));if(f>=0)sel=f;quality();}
+ else if(el=T('[data-hold]')){const r=el.dataset.hold,L=LOT.filter((l,i)=>l.raw===r&&!anyBad(i)),on=!L[0].hold;L.forEach(l=>l.hold=on?1:0);quality();toast(on?`${r} 원료로 만든 ${L.length}로트를 출하 보류했습니다`:'출하 보류를 풀었습니다');}
+ else if(T('[data-coa]'))toast('확정된 시험 결과로 시험성적서 초안을 만들었습니다');
+ else if(T('#mk'))toast('확정 결과 60건으로 보고서용 표를 만들었습니다');
+});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('[data-l]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=+g.dataset.l;quality();}});
+quality();rest();go(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유통 매출·재고 통합 현황</title>
+<meta name="description" content="생활·주방용품 유통회사 대표가 보는 매출·재고 통합 현황판입니다. 이번 달 매출과 목표 대비 진도, 채널별 공헌이익, 품절 임박과 장기 재고 품목, 거래처별 미수금과 앞으로 4주 자금 흐름을 한 화면에서 봅니다. 짙은 회색 상단 막대와 호박색 강조를 쓴 업무용 화면입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--ink:#1B1E21;--sub:#5A6169;--line:#E2E4E0;--bg:#F3F4F1;--card:#fff;--amber:#E8A200;--amberD:#9A6B00;--amberL:#FFF4D6;--teal:#0F7B6C;--tealL:#E3F3F0;--red:#C2362B;--redL:#FCEBE9;--bar:#1F2327}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--ink);font-size:15px;line-height:1.55;word-break:keep-all;font-variant-numeric:tabular-nums}
+.bl{filter:blur(5px);user-select:none;-webkit-user-select:none;display:inline-block}
+button{font:inherit;color:inherit}
+.top{background:var(--bar);color:#fff}
+.topin{max-width:1320px;margin:0 auto;padding:0 28px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.logo{width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,#E8A200,#F6C64C);filter:blur(4px)}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tab{background:none;border:0;color:#B9BEC4;padding:0 16px;min-height:60px;cursor:pointer;font-size:15px;font-weight:600;border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--amber)}
+.tab:focus-visible,.chip:focus-visible,.row:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.who{margin-left:auto;font-size:13.5px;color:#B9BEC4}
+.wrap{max-width:1320px;margin:0 auto;padding:24px 28px 56px}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;margin-bottom:18px}
+.hd h1{margin:0;font-size:24px;letter-spacing:-0.02em}
+.hd p{margin:2px 0 0;color:var(--sub);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.k .l{font-size:13.5px;color:var(--sub);font-weight:600}
+.k .v{font-size:28px;font-weight:800;letter-spacing:-0.02em;margin-top:2px}
+.k .s{font-size:13px;color:var(--sub);margin-top:2px}
+.meter{height:6px;background:#ECEDE9;border-radius:3px;margin-top:10px;position:relative;overflow:visible}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--amber);border-radius:3px}
+.meter b{position:absolute;top:-4px;width:2px;height:14px;background:var(--ink)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.card h2{margin:0;font-size:16px;letter-spacing:-0.01em}
+.card .cap{font-size:13px;color:var(--sub);margin:2px 0 0}
+.chd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:6px 16px;margin-bottom:12px}
+.lg{display:flex;gap:14px;font-size:12.5px;color:var(--sub);align-items:center}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px}
+.alert{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
+.alert:first-of-type{border-top:0;padding-top:2px}
+.alert .n{flex:none;min-width:44px;font-size:20px;font-weight:800;color:var(--red);text-align:right}
+.alert.am .n{color:var(--amberD)}
+.alert .t{font-weight:700}
+.alert .d{font-size:13.5px;color:var(--sub)}
+.alert:hover .t{text-decoration:underline}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
+th{font-size:12.5px;color:var(--sub);font-weight:600;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);background:#FAFAF8;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #EEEFEB;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.tw table{min-width:760px}
+.split .tw table{min-width:620px}
+.split th,.split td{padding-left:10px;padding-right:10px}
+.row{cursor:pointer}
+.row:hover td{background:#FBFAF5}
+.row[aria-selected="true"] td{background:var(--amberL)}
+.code{font-size:12.5px;color:var(--sub);letter-spacing:.02em}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.p-red{background:var(--redL);color:var(--red)}
+.p-amb{background:var(--amberL);color:var(--amberD)}
+.p-ok{background:var(--tealL);color:var(--teal)}
+.p-gray{background:#ECEDEA;color:#4C535A}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid #CFD2CC;background:#fff;border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer;font-size:14px;font-weight:600;color:#3B4147}
+.chip[aria-pressed="true"]{background:var(--bar);border-color:var(--bar);color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,1fr);gap:12px;align-items:start}
+.panel{position:sticky;top:12px}
+.panel dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.panel dt{color:var(--sub)}
+.panel dd{margin:0;font-weight:600;text-align:right}
+.sugg{margin-top:14px;background:var(--amberL);border-radius:6px;padding:12px 14px;font-size:14px}
+.sugg b{display:block;font-size:20px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.cb{display:grid;grid-template-columns:110px 1fr 74px;align-items:center;gap:10px;font-size:14px}
+.cb .tr{height:12px;background:#ECEDE9;border-radius:2px;overflow:hidden}
+.cb .tr i{display:block;height:100%;background:#3A4047}
+.neg{color:var(--red);font-weight:700}
+.pos{color:var(--teal);font-weight:700}
+.note{font-size:13px;color:var(--sub);margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.split{grid-template-columns:1fr}.panel{position:static}}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}.topin,.wrap{padding-left:16px;padding-right:16px}.who{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="topin">
+<div class="brand"><span class="logo" aria-hidden="true"></span><span class="bl">가온리빙(주)</span></div>
+<nav class="tabs" role="tablist" aria-label="화면">
+<button class="tab" role="tab" data-tab="today">오늘 현황</button>
+<button class="tab" role="tab" data-tab="stock">재고</button>
+<button class="tab" role="tab" data-tab="partner">거래처·자금</button>
+<button class="tab" role="tab" data-tab="channel">채널 손익</button>
+</nav>
+<div class="who">2026.06.24 (수) 09:00 기준 · 대표 <span class="bl">김가온</span></div>
+</div>
+</header>
+<main class="wrap" id="main"></main>
+<script>
+const $=id=>document.getElementById(id);
+const won=v=>{v=Math.round(v);const a=Math.abs(v),s=v<0?'−':'';if(a>=1e8){const e=Math.floor(a/1e8),m=Math.round((a%1e8)/1e4);return s+e+'억'+(m?' '+m.toLocaleString()+'만':'')}if(a>=1e4)return s+Math.round(a/1e4).toLocaleString()+'만';return s+a.toLocaleString()};
+const pct=(v,d=1)=>(v*100).toFixed(d)+'%';
+const N=n=>n.toLocaleString();
+
+/* 채널 */
+const CH=[
+ {id:'mart',name:'대형마트',sales:7.08e8,gp:.21,fee:.03,feeName:'판매장려금',ship:.025,promo:.04},
+ {id:'online',name:'온라인 플랫폼',sales:5.03e8,gp:.26,fee:.12,feeName:'판매수수료',ship:.085,promo:.014,trend:[.078,.060,.041]},
+ {id:'cvs',name:'편의점',sales:2.61e8,gp:.24,fee:.04,feeName:'입점수수료',ship:.03,promo:.03},
+ {id:'agency',name:'대리점·도매',sales:2.42e8,gp:.18,fee:0,feeName:'',ship:.02,promo:.01},
+ {id:'own',name:'자사몰',sales:1.48e8,gp:.38,fee:.03,feeName:'결제수수료',ship:.09,promo:.06}
+];
+CH.forEach(c=>{c.cm=c.gp-c.fee-c.ship-c.promo});
+const SALES=CH.reduce((a,c)=>a+c.sales,0), GP=CH.reduce((a,c)=>a+c.sales*c.gp,0);
+const TARGET=24e8, DAY=24, DAYS=30;
+
+/* 일별 매출 (6/1 월요일) */
+const daily=(()=>{const w=[1.08,1.02,1.0,0.98,1.12,0.62,0.48];let r=[],ly=[];for(let d=0;d<DAY;d++){const f=w[d%7]*(1+0.06*Math.sin(d*1.7)+0.03*Math.cos(d*0.9));r.push(f);ly.push(w[d%7]*(0.93+0.05*Math.sin(d*1.3+1)))}
+ const s=r.reduce((a,b)=>a+b,0);r=r.map(x=>x/s*SALES);const sl=ly.reduce((a,b)=>a+b,0);ly=ly.map(x=>x/sl*SALES*0.91);return{r,ly}})();
+
+/* 재고 */
+const SKU=[
+ {c:'KT-1042',n:'스테인리스 밀폐용기 3종',cat:'주방',q:820,d:164,in:'6/29 · 3,000개',cost:6200,sup:'동성산업',lt:7},
+ {c:'HM-2210',n:'실리콘 주방장갑',cat:'주방',q:410,d:95,in:'',cost:3100,sup:'세진실리콘',lt:10},
+ {c:'KT-1180',n:'논슬립 도마 L',cat:'주방',q:1150,d:210,in:'7/3 · 2,000개',cost:4800,sup:'미래주방',lt:9},
+ {c:'LV-3305',n:'극세사 행주 10P',cat:'생활',q:2300,d:380,in:'',cost:2900,sup:'청아섬유',lt:12},
+ {c:'LV-3410',n:'압축 수납팩 5P',cat:'수납',q:640,d:112,in:'6/27 · 1,500개',cost:5400,sup:'세진플라스틱',lt:8},
+ {c:'KT-1022',n:'유리 밀폐용기 세트',cat:'주방',q:700,d:118,in:'6/30 · 1,200개',cost:11800,sup:'동성산업',lt:7},
+ {c:'KT-1300',n:'원목 수저 세트',cat:'주방',q:3400,d:120,in:'',cost:7400,sup:'미래주방',lt:14},
+ {c:'LV-3020',n:'욕실 코너 선반 2단',cat:'욕실',q:1800,d:60,in:'',cost:9800,sup:'세진플라스틱',lt:10},
+ {c:'HM-2050',n:'방수 앞치마',cat:'생활',q:2100,d:70,in:'',cost:4200,sup:'청아섬유',lt:12},
+ {c:'KT-1510',n:'에어프라이어 종이호일',cat:'주방',q:9600,d:150,in:'',cost:2100,sup:'청아제지',lt:6},
+ {c:'LV-3550',n:'캠핑 수납박스 대형',cat:'수납',q:4800,d:40,in:'',cost:14500,sup:'세진플라스틱',lt:15},
+ {c:'HM-2900',n:'테이블 러너 (시즌)',cat:'생활',q:2200,d:0,in:'',cost:8900,sup:'청아섬유',lt:20,last:'2026.01.08'},
+ {c:'LV-3990',n:'쿨매트 싱글 (작년 모델)',cat:'생활',q:1350,d:0,in:'',cost:31000,sup:'한결리빙',lt:25,last:'2025.09.17'}
+];
+SKU.forEach(s=>{s.days=s.d?s.q/s.d:Infinity;s.val=s.q*s.cost;s.st=!s.d?'long':s.days<7?'short':s.days>60?'over':'ok'});
+const ST={short:['품절 임박','p-red'],ok:['적정','p-ok'],over:['과잉','p-amb'],long:['장기 재고','p-gray']};
+const STOCKVAL=312e7; /* 전체 재고 금액(전 품목) */
+const LONGVAL=124e6;
+
+/* 거래처 */
+const AR=[
+ {n:'한빛마트',ch:'대형마트',amt:9.8e8,term:'월말 마감 60일',over:0,old:38},
+ {n:'누리몰',ch:'온라인 플랫폼',amt:6.1e8,term:'월 2회 정산',over:0,old:21},
+ {n:'다온편의점 본부',ch:'편의점',amt:3.6e8,term:'월말 마감 45일',over:0,old:33},
+ {n:'새봄도매',ch:'대리점·도매',amt:2.9e8,term:'월말 마감 30일',over:9.8e7,old:84},
+ {n:'하나대리점',ch:'대리점·도매',amt:1.9e8,term:'월말 마감 30일',over:6.8e7,old:71},
+ {n:'자사몰 PG 정산',ch:'자사몰',amt:1.1e8,term:'D+3 정산',over:0,old:3},
+ {n:'미르상사',ch:'대리점·도매',amt:1.0e8,term:'월말 마감 30일',over:5.2e7,old:66}
+];
+const ARSUM=AR.reduce((a,r)=>a+r.amt,0), OVER=AR.reduce((a,r)=>a+r.over,0);
+const WEEKS=[{w:'6/24 ~ 6/30',inn:3.4e8,out:4.2e8},{w:'7/1 ~ 7/7',inn:5.6e8,out:6.9e8},{w:'7/8 ~ 7/14',inn:4.8e8,out:3.1e8},{w:'7/15 ~ 7/21',inn:6.2e8,out:5.4e8}];
+const CASH=12.6e8;
+const PAY=[{d:'6/25 (목)',n:'동성산업',a:1.42e8},{d:'6/26 (금)',n:'세진플라스틱',a:0.96e8},{d:'6/30 (화)',n:'청아섬유',a:1.12e8},{d:'6/30 (화)',n:'물류센터 6월 운영비',a:0.70e8,plain:1}];
+
+let tab='today',stFilter='all',selSku='KT-1042';
+const bl=s=>`<span class="bl">${s}</span>`;
+
+function today(){
+ const prog=SALES/TARGET, el=DAY/DAYS;
+ const sh=SKU.filter(s=>s.st==='short'), noIn=sh.filter(s=>!s.in);
+ 
+ const on=CH.find(c=>c.id==='online');
+ const W=660,H=200,P=54,bw=(W-P)/DAY;
+ const mx=Math.max(...daily.r,...daily.ly)*1.1;
+ const y=v=>H-18-(v/mx)*(H-30);
+ const bars=daily.r.map((v,i)=>`<rect x="${P+i*bw+2}" y="${y(v)}" width="${bw-4}" height="${H-18-y(v)}" rx="1.5" fill="${i===DAY-1?'#E8A200':'#3A4047'}"><title>6/${i+1} ${won(v)}</title></rect>`).join('');
+ const line=daily.ly.map((v,i)=>`${i?'L':'M'}${P+i*bw+bw/2},${y(v)}`).join('');
+ const ticks=[1,8,15,22].map(d=>`<text x="${P+(d-1)*bw+bw/2}" y="${H-3}" font-size="11" fill="#5A6169" text-anchor="middle">6/${d}</text>`).join('');
+ const grid=[0.5,1].map(f=>`<line x1="${P}" x2="${W}" y1="${y(mx/1.1*f)}" y2="${y(mx/1.1*f)}" stroke="#ECEDE9"/><text x="0" y="${y(mx/1.1*f)+4}" font-size="10.5" fill="#8A9096">${won(mx/1.1*f)}</text>`).join('');
+ const chMax=Math.max(...CH.map(c=>c.sales));
+ return `
+<div class="hd"><div><h1>6월 현황</h1><p>6월 1일 ~ 24일 누적 · 기간 진도 ${pct(el,0)}</p></div></div>
+<section class="kpis" aria-label="핵심 지표">
+<div class="k"><div class="l">6월 매출</div><div class="v">${won(SALES)}</div><div class="s">목표 ${won(TARGET)} 중 ${pct(prog)} · 진도보다 ${((el-prog)*100).toFixed(1)}%p 늦음</div><div class="meter" aria-hidden="true"><i style="width:${prog*100}%"></i><b style="left:${el*100}%"></b></div></div>
+<div class="k"><div class="l">매출총이익</div><div class="v">${won(GP)}</div><div class="s">이익률 ${pct(GP/SALES)} · 5월 24.9%</div></div>
+<div class="k"><div class="l">재고 금액</div><div class="v">${won(STOCKVAL)}</div><div class="s">회전 38일 · 목표 30일</div></div>
+<div class="k"><div class="l">통장 잔고</div><div class="v">${won(CASH)}</div><div class="s">이번 주 지급 예정 ${won(WEEKS[0].out)}</div></div>
+</section>
+<div class="grid2">
+<section class="card"><div class="chd"><div><h2>일별 매출</h2><p class="cap">막대는 올해, 선은 작년 같은 기간</p></div><div class="lg"><span><i class="sw" style="background:#3A4047"></i>2026년 6월</span><span><i class="sw" style="background:none;border-top:2px solid #E8A200;height:0;border-radius:0"></i>2025년 6월</span></div></div>
+<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="6월 일별 매출 막대 그래프">${grid}${bars}<path d="${line}" fill="none" stroke="#E8A200" stroke-width="2"/>${ticks}</svg>
+<p class="note">작년 같은 기간보다 ${pct(SALES/daily.ly.reduce((a,b)=>a+b,0)-1)} 많지만, 주말 매출 비중이 줄었습니다.</p></section>
+<section class="card"><h2>확인할 것</h2><p class="cap" style="margin-bottom:10px">누르면 해당 화면으로 갑니다</p>
+<button class="alert" data-go="stock" data-st="short"><span class="n">${sh.length}</span><span><span class="t d0">품절 임박 품목</span><span class="d" style="display:block">7일 안에 소진 · 이 중 ${noIn.length}개는 입고 예정 없음</span></span></button>
+<button class="alert am" data-go="stock" data-st="long"><span class="n">14</span><span><span class="t">장기 재고</span><span class="d" style="display:block">90일 이상 판매 없음 · 재고 금액 ${won(LONGVAL)}</span></span></button>
+<button class="alert" data-go="partner"><span class="n">3</span><span><span class="t">결제기일 지난 매출처</span><span class="d" style="display:block">${won(OVER)} · 가장 오래된 건 84일</span></span></button>
+<button class="alert am" data-go="channel"><span class="n">${pct(on.cm)}</span><span><span class="t">온라인 플랫폼 공헌이익률</span><span class="d" style="display:block">4월 ${pct(on.trend[0])} → 6월 ${pct(on.trend[2])} · 수수료와 배송비 인상</span></span></button>
+</section>
+</div>
+<section class="card" style="margin-top:12px"><div class="chd"><div><h2>채널별 매출</h2><p class="cap">6월 누적</p></div></div>
+<div class="bars">${CH.map(c=>`<div class="cb"><span>${c.name}</span><span class="tr"><i style="width:${c.sales/chMax*100}%"></i></span><span style="text-align:right;font-weight:700">${won(c.sales)}</span></div>`).join('')}</div></section>`;
+}
+
+function stock(){
+ const list=SKU.filter(s=>stFilter==='all'||s.st===stFilter);
+ if(!list.find(s=>s.c===selSku))selSku=list[0]?.c;
+ const s=SKU.find(x=>x.c===selSku);
+ const cnt=k=>SKU.filter(x=>k==='all'||x.st===k).length;
+ const chips=[['all','전체'],['short','품절 임박'],['over','과잉'],['long','장기 재고'],['ok','적정']].map(([k,l])=>`<button class="chip" data-st="${k}" aria-pressed="${stFilter===k}">${l}</button>`).join('');
+ const rows=list.map(x=>`<tr class="row" tabindex="0" data-sku="${x.c}" aria-selected="${x.c===selSku}"><td><div style="font-weight:600">${x.n}</div><div class="code">${x.c} · ${x.cat}</div></td><td class="r">${N(x.q)}</td><td class="r">${x.d?N(x.d):'0'}</td><td class="r">${x.d?(x.days<10?x.days.toFixed(1):Math.round(x.days))+'일':'판매 없음'}</td><td>${x.in||'<span style="color:#8A9096">없음</span>'}</td><td class="r">${won(x.val)}</td><td><span class="pill ${ST[x.st][1]}">${ST[x.st][0]}</span></td></tr>`).join('');
+ let panel='';
+ if(s){
+  const safety=7, need=Math.max(0,Math.ceil((s.d*(s.lt+safety+14)-s.q-(s.in?parseInt(s.in.split('·')[1].replace(/[^0-9]/g,'')):0))/100)*100);
+  const sp=Array.from({length:30},(_,i)=>s.d?s.d*(0.75+0.35*Math.abs(Math.sin(i*0.7+s.q%7))+(i>22?0.15:0)):0);
+  const m=Math.max(...sp,1);
+  const path=sp.map((v,i)=>`${i?'L':'M'}${i*10},${50-v/m*44}`).join('');
+  panel=`<section class="card panel" aria-live="polite"><div class="code">${s.c} · ${s.cat}</div><h2 style="font-size:19px;margin-top:2px">${s.n}</h2>
+  <span class="pill ${ST[s.st][1]}" style="margin-top:8px">${ST[s.st][0]}</span>
+  <p class="cap" style="margin-top:14px">최근 30일 판매</p>
+  <svg viewBox="0 0 290 54" width="100%" height="60" role="img" aria-label="최근 30일 판매 추이"><path d="${path}" fill="none" stroke="${s.d?'#3A4047':'#B9BEC4'}" stroke-width="2"/></svg>
+  <dl><dt>현재 재고</dt><dd>${N(s.q)}개</dd><dt>하루 평균 판매</dt><dd>${N(s.d)}개</dd><dt>매입처</dt><dd>${bl(s.sup)}</dd><dt>입고 소요</dt><dd>${s.lt}일</dd><dt>입고 예정</dt><dd>${s.in||'없음'}</dd><dt>재고 금액</dt><dd>${won(s.val)}</dd>${s.last?`<dt>마지막 판매</dt><dd>${s.last}</dd>`:''}</dl>
+  ${s.st==='short'?`<div class="sugg">발주 제안<b>${N(need)}개</b>입고 소요 ${s.lt}일 + 안전재고 7일 + 2주 판매분 기준${s.in?'':' · 지금 발주하지 않으면 '+Math.max(1,Math.floor(s.days))+'일 뒤 품절'}</div>`:
+   s.st==='long'?`<div class="sugg" style="background:#ECEDEA">처리 방안 검토<b>${won(s.val)}</b>시즌 종료 품목입니다. 할인 판매나 반품 협의를 검토하세요.</div>`:
+   s.st==='over'?`<div class="sugg">추가 발주 보류<b>${Math.round(s.days)}일분</b>지금 판매 속도로 소진까지 걸리는 기간입니다.</div>`:''}
+  </section>`;
+ }
+ return `<div class="hd"><div><h1>재고</h1><p>전체 412개 품목 중 주력 품목과 확인할 품목 · 하루 평균 판매는 최근 14일 · 품절 임박은 7일 안에 소진</p></div></div>
+ <div class="chips" role="group" aria-label="상태로 거르기">${chips}</div>
+ <div class="split"><div class="tw"><table><thead><tr><th>품목</th><th class="r">재고</th><th class="r">하루 판매</th><th class="r">남은 기간</th><th>입고 예정</th><th class="r">재고 금액</th><th>상태</th></tr></thead><tbody>${rows}</tbody></table></div>${panel}</div>`;
+}
+
+function partner(){
+ let bal=CASH;
+ const wk=WEEKS.map(w=>{bal+=w.inn-w.out;return{...w,bal}});
+ const mx=Math.max(...WEEKS.map(w=>Math.max(w.inn,w.out)));
+ return `<div class="hd"><div><h1>거래처·자금</h1><p>받을 돈 ${won(ARSUM)} · 이 중 결제기일 지남 ${won(OVER)}</p></div></div>
+ <div class="tw"><table><thead><tr><th>매출처</th><th>채널</th><th>결제 조건</th><th class="r">미수금</th><th class="r">기일 지난 금액</th><th class="r">가장 오래된 건</th></tr></thead><tbody>
+ ${AR.map(r=>`<tr><td style="font-weight:600">${r.n.startsWith('자사몰')?r.n:bl(r.n)}</td><td>${r.ch}</td><td>${r.term}</td><td class="r">${won(r.amt)}</td><td class="r">${r.over?`<span class="neg">${won(r.over)}</span>`:'<span style="color:#8A9096">0</span>'}</td><td class="r">${r.over?`<span class="pill p-red">${r.old}일</span>`:r.old+'일'}</td></tr>`).join('')}
+ <tr><td style="font-weight:800">합계</td><td></td><td></td><td class="r" style="font-weight:800">${won(ARSUM)}</td><td class="r neg">${won(OVER)}</td><td></td></tr>
+ </tbody></table></div>
+ <div class="grid2" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+ <section class="card"><div class="chd"><div><h2>앞으로 4주 자금</h2><p class="cap">입금은 거래처 결제 조건, 지급은 매입 확정 기준</p></div><div class="lg"><span><i class="sw" style="background:#0F7B6C"></i>들어올 돈</span><span><i class="sw" style="background:#3A4047"></i>나갈 돈</span></div></div>
+ <table><thead><tr><th>기간</th><th>들어올 돈 / 나갈 돈</th><th class="r">주말 잔고</th></tr></thead><tbody>
+ ${wk.map(w=>`<tr><td style="white-space:nowrap">${w.w}</td><td><div style="display:flex;flex-direction:column;gap:3px"><div style="display:flex;align-items:center;gap:8px"><i style="display:block;height:8px;width:${w.inn/mx*100}%;max-width:70%;background:#0F7B6C;border-radius:2px"></i><span style="font-size:13px">${won(w.inn)}</span></div><div style="display:flex;align-items:center;gap:8px"><i style="display:block;height:8px;width:${w.out/mx*100}%;max-width:70%;background:#3A4047;border-radius:2px"></i><span style="font-size:13px">${won(w.out)}</span></div></div></td><td class="r" style="font-weight:700">${won(w.bal)}</td></tr>`).join('')}
+ </tbody></table>
+ <p class="note">7월 첫 주에 지급이 몰려 잔고가 가장 낮아집니다. 새봄도매 기일 지난 금액이 들어오면 ${won(wk[1].bal+9.8e7)}까지 회복됩니다.</p></section>
+ <section class="card"><h2>이번 주 지급 예정</h2><p class="cap" style="margin-bottom:6px">매입 확정된 건</p>
+ <table><tbody>${PAY.map(p=>`<tr><td style="white-space:nowrap;color:var(--sub)">${p.d}</td><td style="font-weight:600">${p.plain?p.n:bl(p.n)}</td><td class="r">${won(p.a)}</td></tr>`).join('')}
+ <tr><td></td><td style="font-weight:800">합계</td><td class="r" style="font-weight:800">${won(PAY.reduce((a,p)=>a+p.a,0))}</td></tr></tbody></table></section>
+ </div>`;
+}
+
+function channel(){
+ const rows=CH.map(c=>{const g=c.sales*c.gp,f=c.sales*c.fee,s=c.sales*c.ship,p=c.sales*c.promo,cm=g-f-s-p;return`<tr><td style="font-weight:600">${c.name}</td><td class="r">${won(c.sales)}</td><td class="r">${won(g)}<div class="code">${pct(c.gp)}</div></td><td class="r">${f?won(f):'0'}<div class="code">${c.feeName||'없음'}</div></td><td class="r">${won(s)}</td><td class="r">${won(p)}</td><td class="r" style="font-weight:800">${won(cm)}</td><td class="r"><span class="${c.cm<0.06?'neg':c.cm>=0.14?'pos':''}">${pct(c.cm)}</span></td></tr>`}).join('');
+ const T=k=>CH.reduce((a,c)=>a+c.sales*c[k],0);
+ const cmT=GP-T('fee')-T('ship')-T('promo');
+ const on=CH.find(c=>c.id==='online');
+ return `<div class="hd"><div><h1>채널 손익</h1><p>6월 누적 · 공헌이익 = 매출총이익 − 수수료 − 물류·배송비 − 판촉비</p></div></div>
+ <div class="tw"><table><thead><tr><th>채널</th><th class="r">매출</th><th class="r">매출총이익</th><th class="r">수수료</th><th class="r">물류·배송비</th><th class="r">판촉비</th><th class="r">공헌이익</th><th class="r">공헌이익률</th></tr></thead><tbody>${rows}
+ <tr><td style="font-weight:800">합계</td><td class="r" style="font-weight:800">${won(SALES)}</td><td class="r" style="font-weight:800">${won(GP)}</td><td class="r">${won(T('fee'))}</td><td class="r">${won(T('ship'))}</td><td class="r">${won(T('promo'))}</td><td class="r" style="font-weight:800">${won(cmT)}</td><td class="r" style="font-weight:800">${pct(cmT/SALES)}</td></tr></tbody></table></div>
+ <div class="grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+ <section class="card"><h2>온라인 플랫폼 공헌이익률 추이</h2><p class="cap">매출은 늘었지만 남는 돈은 줄고 있습니다</p>
+ <div class="bars" style="margin-top:14px">${['4월','5월','6월'].map((m,i)=>`<div class="cb"><span>${m}</span><span class="tr"><i style="width:${on.trend[i]/0.1*100}%;background:${i===2?'#C2362B':'#3A4047'}"></i></span><span style="text-align:right;font-weight:700">${pct(on.trend[i])}</span></div>`).join('')}</div>
+ <p class="note">6월부터 판매수수료가 10.8%에서 12%로, 배송비 단가가 건당 2,900원에서 3,300원으로 올랐습니다.</p></section>
+ <section class="card"><h2>판단에 쓸 숫자</h2>
+ <dl style="margin:12px 0 0;display:grid;grid-template-columns:1fr auto;gap:8px 14px;font-size:14.5px">
+ <dt style="color:var(--sub)">온라인 플랫폼 판매가 3% 인상 시</dt><dd style="margin:0;font-weight:700">공헌이익률 ${pct(on.cm+0.03*(1-on.fee))} 예상</dd>
+ <dt style="color:var(--sub)">온라인 물량 20%를 자사몰로 옮기면</dt><dd style="margin:0;font-weight:700">월 공헌이익 +${won(on.sales*0.2*(CH.find(c=>c.id==='own').cm-on.cm))}</dd>
+ <dt style="color:var(--sub)">대리점·도매 기일 지난 미수금</dt><dd style="margin:0;font-weight:700" class="neg">${won(OVER)}</dd>
+ </dl>
+ <p class="note">채널을 늘리기 전에, 남는 돈이 적은 채널부터 조건을 다시 봅니다.</p></section>
+ </div>`;
+}
+
+const VIEWS={today,stock,partner,channel};
+function render(){
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+ $('main').innerHTML=VIEWS[tab]();
+}
+function go(t){tab=VIEWS[t]?t:'today';if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab]');if(t){go(t.dataset.tab);return}
+ const a=e.target.closest('[data-go]');if(a){if(a.dataset.st)stFilter=a.dataset.st;go(a.dataset.go);return}
+ const c=e.target.closest('.chip');if(c){stFilter=c.dataset.st;render();return}
+ const r=e.target.closest('[data-sku]');if(r){selSku=r.dataset.sku;render()}
+});
+document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('[data-sku]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selSku=r.dataset.sku;render();setTimeout(()=>document.querySelector(`[data-sku="${selSku}"]`)?.focus())}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==tab&&VIEWS[h]){tab=h;render()}});
+tab=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'today';render();
+</script>
+</body>
+</html>

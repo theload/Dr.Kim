@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>임대 자산 운영 현황</title>
+<meta name="description" content="건물 세 동을 임대하는 회사 대표가 보는 임대 자산 운영 현황판입니다. 이번 달 임대료 수납과 연체, 층별 호실 배치도로 본 공실과 계약 만기, 재계약 때 시세와의 차이, 건물별 관리비 부과와 실제 비용 차이, 대출 이자 대비 순영업소득을 한 화면에서 봅니다. 짙은 남색 사이드바와 코발트 강조를 쓴 화면입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/spoqa-han-sans@3.3.0/css/SpoqaHanSansNeo.css">
+<style>
+:root{color-scheme:light;--ink:#15202E;--sub:#5B6676;--line:#DFE4EA;--bg:#EEF1F4;--card:#fff;--side:#18263F;--co:#2453A6;--coL:#E6EDF9;--red:#C03A2B;--redL:#FBE9E6;--vio:#6B4FBB;--vioL:#EFEAFB;--ok:#1F7A55}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'Spoqa Han Sans Neo','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--ink);font-size:15px;line-height:1.55;word-break:keep-all;font-variant-numeric:tabular-nums}
+.bl{filter:blur(5px);user-select:none;-webkit-user-select:none;display:inline-block}
+button{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;padding:0 6px}
+.lg{width:28px;height:28px;border-radius:4px;background:repeating-linear-gradient(0deg,#5B83D6 0 4px,#2453A6 4px 8px);filter:blur(3px)}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{background:none;border:0;color:#AFBBD0;text-align:left;padding:0 12px;min-height:44px;border-radius:6px;cursor:pointer;font-weight:500;font-size:15px}
+.nav button[aria-selected="true"]{background:#2A3B5C;color:#fff;font-weight:700;box-shadow:inset 3px 0 0 #6E9BF0}
+.nav button:focus-visible,.u:focus-visible,.chip:focus-visible,.alert:focus-visible{outline:2px solid #6E9BF0;outline-offset:2px}
+.side .meta{margin-top:auto;font-size:12.5px;color:#8D9AB2;padding:0 6px;line-height:1.7}
+.main{padding:26px 30px 56px;max-width:1240px;width:100%}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 20px;margin-bottom:18px}
+.hd h1{margin:0;font-size:24px;letter-spacing:-0.02em}
+.hd p{margin:2px 0 0;color:var(--sub);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.k .l{font-size:13.5px;color:var(--sub);font-weight:500}
+.k .v{font-size:27px;font-weight:700;letter-spacing:-0.02em;margin-top:2px}
+.k .s{font-size:13px;color:var(--sub)}
+.bar{height:6px;background:#E6EAEF;border-radius:3px;margin-top:10px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.card h2{margin:0;font-size:16px}
+.cap{font-size:13px;color:var(--sub);margin:2px 0 12px}
+.g2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.alert{display:flex;gap:14px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;cursor:pointer;align-items:flex-start}
+.alert:first-of-type{border-top:0;padding-top:0}
+.alert .n{flex:none;width:78px;font-size:21px;font-weight:700;color:var(--red);text-align:right;line-height:1.2}
+.alert.v .n{color:var(--vio)}.alert.c .n{color:var(--co)}
+.alert .t{font-weight:700;display:block}
+.alert .d{font-size:13.5px;color:var(--sub)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
+th{font-size:12.5px;color:var(--sub);font-weight:500;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);background:#F7F9FB;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #EDF0F3;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+.r{text-align:right;white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.tw table{min-width:720px}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:4px;white-space:nowrap}
+.p-red{background:var(--redL);color:var(--red)}.p-vio{background:var(--vioL);color:var(--vio)}.p-gray{background:#EAEDF1;color:#4A5565}.p-ok{background:#E4F3EC;color:var(--ok)}.p-co{background:var(--coL);color:var(--co)}
+.neg{color:var(--red);font-weight:700}.pos{color:var(--ok);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid #C9D1DB;background:#fff;border-radius:4px;padding:0 14px;min-height:36px;cursor:pointer;font-weight:500;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--side);border-color:var(--side);color:#fff}
+.split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:12px;align-items:start}
+.bldgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bd{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px}
+.bd h3{margin:0;font-size:15px}
+.bd .ad{font-size:12.5px;color:var(--sub);margin-bottom:10px}
+.fl{display:grid;grid-template-columns:30px 1fr;gap:6px;align-items:stretch;margin-top:4px}
+.fl .f{font-size:12px;color:var(--sub);display:flex;align-items:center;justify-content:flex-end}
+.us{display:grid;gap:4px}
+.u{border:1px solid #CBD5E1;background:#F4F7FB;border-radius:3px;min-height:30px;cursor:pointer;font-size:11.5px;color:#334155;padding:0 4px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.u.st-over{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.u.st-vac{background:repeating-linear-gradient(135deg,#fff 0 4px,#E3E7EC 4px 8px);border-style:dashed;color:#64748B}
+.u.st-exp{background:var(--vio);border-color:var(--vio);color:#fff;font-weight:700}
+.u.dim{opacity:.25}
+.u[aria-pressed="true"]{outline:3px solid var(--co);outline-offset:1px}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--sub);margin-top:12px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{display:inline-block;width:14px;height:12px;border-radius:2px;border:1px solid #CBD5E1}
+.panel{position:sticky;top:14px}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:14px}
+.panel dt{color:var(--sub)}.panel dd{margin:0;text-align:right;font-weight:700}
+.box{margin-top:14px;background:var(--coL);border-radius:4px;padding:12px 14px;font-size:14px}
+.box b{display:block;font-size:19px}
+.note{font-size:13px;color:var(--sub);margin-top:10px}
+.mb{display:inline-block;height:8px;border-radius:2px;vertical-align:middle}
+[hidden]{display:none!important}
+@media(max-width:1100px){.bldgs{grid-template-columns:1fr}.split{grid-template-columns:1fr}.panel{position:static}}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 16px}.nav{flex-direction:row;flex-wrap:wrap}.side .meta{margin:0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}.main{padding:20px 16px 48px}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="brand"><span class="lg" aria-hidden="true"></span><span class="bl">가람에셋(주)</span></div>
+<nav class="nav" role="tablist" aria-label="화면">
+<button role="tab" data-tab="pay">수납 현황</button>
+<button role="tab" data-tab="map">호실 배치</button>
+<button role="tab" data-tab="lease">계약·관리비</button>
+</nav>
+<div class="meta">2026.01.15 (목) 기준<br>대표 <span class="bl">정가람</span></div>
+</aside>
+<main class="main" id="main"></main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const won=v=>{v=Math.round(v);const a=Math.abs(v),s=v<0?'−':'';if(a>=1e8){const e=Math.floor(a/1e8),m=Math.round((a%1e8)/1e4);return s+e+'억'+(m?' '+m.toLocaleString()+'만':'')}if(a>=1e4)return s+Math.round(a/1e4).toLocaleString()+'만';return s+a.toLocaleString()};
+const pct=(v,d=1)=>(v*100).toFixed(d)+'%';
+const bl=s=>`<span class="bl">${s}</span>`;
+const M=1e4;
+const NAMES=['한결세무회계','누리디자인','새솔치과','다온컨설팅','가온랩스','미르무역','하늘소프트','청솔법률사무소','바른정형외과','온새미교육','해밀건축','라온엔지니어링','보람물산','푸른약국','소담카페','다솜베이커리','빛누리안경','한빛공인중개','슬기수학','나래필라테스','이음커뮤니케이션','윤슬코스메틱','가람식품','도담에듀','새봄인테리어','하람IT','단비한의원','모아물류','별빛스튜디오','라움부동산','다올헬스','초록마트','여울미디어','온누리여행','해든테크','차오름투자','늘봄의원','고운피부','다래꽃집','마루가구','아름드리학원','그린오피스','나무소아과','두레협동조합','한마음회계','새길로지스'];
+const BLD=[
+ {id:'B1',n:'가람빌딩',ad:'서울 강남구 · 오피스 · 지상 10층',floors:10,per:2,use:'오피스'},
+ {id:'B2',n:'누리타워',ad:'서울 성동구 · 오피스 · 지상 8층',floors:8,per:2,use:'오피스'},
+ {id:'B3',n:'다솜프라자',ad:'경기 성남시 분당구 · 근린상가 · 5층',floors:5,per:3,use:'상가'}
+];
+const VAC={'B1-7-2':{since:'2025.09',ask:3},'B2-3-1':{since:'2025.11',ask:1},'B2-3-2':{since:'2025.11',ask:1},'B3-4-3':{since:'2025.06',ask:0},'B3-5-1':{since:'2025.12',ask:2}};
+const OVER={'B1-4-1':2,'B2-6-1':1,'B3-1-2':1,'B3-2-3':3};
+const EXP={'B1-2-2':['2026.02.28',.07],'B1-9-1':['2026.03.31',.09],'B2-5-2':['2026.04.10',.04],'B3-1-1':['2026.03.15',.08],'B3-3-2':['2026.02.20',.03]};
+const LATE25=['B2-2-1','B2-7-2','B3-3-1'];
+const U=[];let ni=0;
+BLD.forEach(b=>{for(let f=1;f<=b.floors;f++)for(let k=1;k<=b.per;k++){
+ let rent,area;
+ if(b.id==='B1'){rent=f===1?(k===1?1650:1480):(k===1?1380+(f-2)*25:1120+(f-2)*20);area=k===1?62:50}
+ else if(b.id==='B2'){rent=k===1?860+(f-1)*15:740+(f-1)*12;area=k===1?48:41}
+ else{rent=f===1?[920,780,650][k-1]:f===2?[480,430,410][k-1]:[360,340,320][k-1];area=f===1?[28,24,20][k-1]:[36,32,30][k-1]}
+ const id=`${b.id}-${f}-${k}`,code=`<span class="bl">${b.n}</span> ${f}0${k}호`;
+ const vac=VAC[id];
+ const u={id,b:b.id,bn:b.n,f,k,code,rent:rent*M,area,deposit:rent*M*10,st:vac?'vac':OVER[id]?'over':EXP[id]?'exp':'ok'};
+ if(!vac){u.t=NAMES[ni++%NAMES.length];u.due=LATE25.includes(id)?25:10;u.end=EXP[id]?EXP[id][0]:['2026.11.30','2027.05.31','2026.08.31','2027.02.28','2026.12.31'][(f+k)%5];u.months=OVER[id]||0;u.gap=EXP[id]?EXP[id][1]:0}
+ else{u.since=vac.since;u.ask=vac.ask}
+ U.push(u);
+}});
+const occ=U.filter(u=>u.st!=='vac'),vac=U.filter(u=>u.st==='vac'),over=U.filter(u=>u.st==='over'),exp=U.filter(u=>u.st==='exp');
+const BILL=occ.reduce((a,u)=>a+u.rent,0);
+const NOTDUE=occ.filter(u=>u.due===25).reduce((a,u)=>a+u.rent,0);
+const UNPAID=over.reduce((a,u)=>a+u.rent,0);
+const PAID=BILL-NOTDUE-UNPAID;
+const ARREARS=over.reduce((a,u)=>a+u.rent*u.months,0);
+const AREA=U.reduce((a,u)=>a+u.area,0),VAREA=vac.reduce((a,u)=>a+u.area,0);
+const LOST=vac.reduce((a,u)=>a+u.rent,0);
+const DEPOSIT=occ.reduce((a,u)=>a+u.deposit,0);
+const MF=[
+ {b:'가람빌딩',items:[['전기',1980,1940],['수도',320,300],['난방·가스',980,940],['청소·경비',1180,1180],['승강기·시설',400,360]]},
+ {b:'누리타워',items:[['전기',1120,1180],['수도',210,220],['난방·가스',640,1020],['청소·경비',760,760],['승강기·시설',250,230]]},
+ {b:'다솜프라자',items:[['전기',620,600],['수도',180,170],['난방·가스',310,300],['청소·경비',420,420],['승강기·시설',110,100]]}
+].map(x=>({...x,bill:x.items.reduce((a,i)=>a+i[1],0)*M,cost:x.items.reduce((a,i)=>a+i[2],0)*M}));
+const OPEX=0.17, INTEREST=1.62e8;
+const NOI=BILL*(1-OPEX)+MF.reduce((a,m)=>a+m.bill-m.cost,0);
+
+let tab='pay',flt='all',sel='B1-4-1';
+const ST={ok:['정상','p-ok'],over:['연체','p-red'],vac:['공실','p-gray'],exp:['만기 90일 이내','p-vio']};
+
+function pay(){
+ const big=over.slice().sort((a,b)=>b.months-a.months)[0];
+ const lowGap=exp.filter(u=>u.gap>=0.07).length;
+ const nuri=MF.find(m=>m.b==='누리타워');
+ return `<div class="hd"><div><h1>1월 수납 현황</h1><p>임대료 납부일은 매월 10일 (3개 호실은 25일) · 오늘 15일 기준</p></div></div>
+<section class="kpis">
+<div class="k"><div class="l">1월 임대료 청구</div><div class="v">${won(BILL)}</div><div class="s">입주 ${occ.length}개 호실</div>
+<div class="bar" aria-hidden="true"><i style="width:${PAID/BILL*100}%;background:var(--co)"></i><i style="width:${NOTDUE/BILL*100}%;background:#A9BEE6"></i><i style="width:${UNPAID/BILL*100}%;background:var(--red)"></i></div>
+<div class="s" style="margin-top:6px">수납 ${pct(PAID/BILL)} · 납부일 전 ${won(NOTDUE)} · 미납 ${won(UNPAID)}</div></div>
+<div class="k"><div class="l">연체 누적</div><div class="v" style="color:var(--red)">${won(ARREARS)}</div><div class="s">${over.length}개 호실 · 가장 긴 연체 ${big.months}개월</div></div>
+<div class="k"><div class="l">공실률 (면적 기준)</div><div class="v">${pct(VAREA/AREA)}</div><div class="s">${vac.length}개 호실 · 매달 놓치는 임대료 ${won(LOST)}</div></div>
+<div class="k"><div class="l">대출 이자 대비 순영업소득</div><div class="v">${(NOI/INTEREST).toFixed(2)}배</div><div class="s">월 순영업소득 ${won(NOI)} · 이자 ${won(INTEREST)}</div></div>
+</section>
+<div class="g2">
+<section class="card"><h2>확인할 것</h2><p class="cap">누르면 해당 호실이나 표로 갑니다</p>
+<button class="alert" data-go="map" data-f="over" data-sel="${big.id}"><span class="n">${big.months}개월</span><span><span class="t">${big.code} 연체</span><span class="d">${won(big.rent*big.months)} 미납 · 보증금 차감과 계약 조항을 함께 검토해야 합니다</span></span></button>
+<button class="alert v" data-go="lease"><span class="n">${exp.length}</span><span><span class="t">90일 안에 계약 만료</span><span class="d">이 중 ${lowGap}개 호실은 지금 임대료가 시세보다 7% 이상 낮음</span></span></button>
+<button class="alert" data-go="map" data-f="vac" data-sel="B3-4-3"><span class="n">${vac.length}</span><span><span class="t">공실</span><span class="d">분당 상가 403호는 7개월째 비어 있고 문의가 없음</span></span></button>
+<button class="alert c" data-go="lease"><span class="n">${won(nuri.cost-nuri.bill)}</span><span><span class="t">${bl('누리타워')} 관리비 부족</span><span class="d">12월 난방·가스 비용이 부과액보다 ${won((1020-640)*M)} 많음</span></span></button>
+</section>
+<section class="card"><h2>미납 호실</h2><p class="cap">이번 달 납부일이 지났는데 들어오지 않은 임대료</p>
+<table><tbody>${over.map(u=>`<tr><td style="font-weight:700;white-space:nowrap">${u.code}</td><td>${bl(u.t)}</td><td class="r">${u.months}개월</td><td class="r neg">${won(u.rent*u.months)}</td></tr>`).join('')}</tbody></table>
+<p class="note">보증금은 총 ${won(DEPOSIT)}이며, 연체 호실의 보증금으로 미납액은 모두 충당됩니다. 3개월째인 호실은 법률 검토가 필요합니다.</p></section>
+</div>`;
+}
+
+function unitCell(u){
+ const dim=flt!=='all'&&u.st!==flt;
+ return `<button class="u st-${u.st}${dim?' dim':''}" data-u="${u.id}" aria-pressed="${u.id===sel}" aria-label="${u.f}0${u.k}호 ${ST[u.st][0]}">${u.f}0${u.k}</button>`;
+}
+function map(){
+ const u=U.find(x=>x.id===sel)||U[0];
+ const cnt=k=>U.filter(x=>k==='all'||x.st===k).length;
+ const chips=[['all','전체'],['over','연체'],['vac','공실'],['exp','만기 90일 이내']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${flt===k}">${l} ${cnt(k)}</button>`).join('');
+ const bldgs=BLD.map(b=>{let rows='';for(let f=b.floors;f>=1;f--){rows+=`<div class="fl"><span class="f">${f}층</span><div class="us" style="grid-template-columns:repeat(${b.per},1fr)">${U.filter(x=>x.b===b.id&&x.f===f).map(unitCell).join('')}</div></div>`}
+  const bu=U.filter(x=>x.b===b.id),bv=bu.filter(x=>x.st==='vac').length;
+  return `<div class="bd"><h3>${bl(b.n)}</h3><div class="ad">${b.ad} · 공실 ${bv}/${bu.length}</div>${rows}</div>`}).join('');
+ let body='';
+ if(u.st==='vac'){body=`<dl><dt>면적</dt><dd>${u.area}평</dd><dt>희망 임대료</dt><dd>월 ${won(u.rent)}</dd><dt>비어 있는 기간</dt><dd>${u.since}부터</dd><dt>최근 30일 문의</dt><dd>${u.ask}건</dd></dl><div class="box">매달 놓치는 임대료<b>${won(u.rent)}</b>${u.ask?'중개 문의가 들어오고 있습니다.':'문의가 없어 임대 조건이나 용도 변경을 검토할 만합니다.'}</div>`}
+ else{body=`<dl><dt>임차인</dt><dd>${bl(u.t)}</dd><dt>면적</dt><dd>${u.area}평</dd><dt>월 임대료</dt><dd>${won(u.rent)}</dd><dt>보증금</dt><dd>${won(u.deposit)}</dd><dt>납부일</dt><dd>매월 ${u.due}일</dd><dt>계약 만료</dt><dd>${u.end}</dd></dl>`+
+  (u.st==='over'?`<div class="box" style="background:var(--redL)">미납 ${u.months}개월<b style="color:var(--red)">${won(u.rent*u.months)}</b>${u.months>=3?'보증금 차감과 계약 해지 조항 검토가 필요합니다.':'독촉 안내 후 다음 납부일까지 지켜봅니다.'}</div>`:
+   u.st==='exp'?`<div class="box" style="background:var(--vioL)">재계약 협의<b style="color:var(--vio)">시세보다 ${pct(u.gap,0)} 낮음</b>시세에 맞추면 월 ${won(u.rent*u.gap)} 늘어납니다.</div>`:'')}
+ return `<div class="hd"><div><h1>호실 배치</h1><p>건물 3동 · ${U.length}개 호실 · 칸을 누르면 오른쪽에 상세가 나옵니다</p></div></div>
+<div class="chips" role="group" aria-label="상태로 거르기">${chips}</div>
+<div class="split"><div><div class="bldgs">${bldgs}</div>
+<div class="leg"><span><i style="background:#F4F7FB"></i>정상</span><span><i style="background:var(--red);border-color:var(--red)"></i>연체</span><span><i style="background:repeating-linear-gradient(135deg,#fff 0 3px,#E3E7EC 3px 6px)"></i>공실</span><span><i style="background:var(--vio);border-color:var(--vio)"></i>만기 90일 이내</span></div></div>
+<section class="card panel" aria-live="polite"><div style="font-size:12.5px;color:var(--sub)">${bl(u.bn)} · ${u.f}층</div><h2 style="font-size:20px;margin-top:2px">${u.f}0${u.k}호</h2><span class="pill ${ST[u.st][1]}" style="margin-top:8px">${ST[u.st][0]}</span>${body}</section></div>`;
+}
+
+function lease(){
+ const rows=exp.slice().sort((a,b)=>a.end.localeCompare(b.end)).map(u=>`<tr><td style="font-weight:700;white-space:nowrap">${u.code}</td><td>${bl(u.t)}</td><td>${u.end}</td><td class="r">${won(u.rent)}</td><td class="r">${won(u.rent*(1+u.gap))}</td><td class="r"><span class="${u.gap>=0.07?'neg':''}">${pct(u.gap,0)}</span></td><td class="r" style="font-weight:700">+${won(u.rent*u.gap)}</td></tr>`).join('');
+ const up=exp.reduce((a,u)=>a+u.rent*u.gap,0);
+ return `<div class="hd"><div><h1>계약·관리비</h1><p>재계약 일정과 관리비 정산</p></div></div>
+<section class="card"><h2>90일 안에 만료되는 계약</h2><p class="cap">시세는 같은 건물과 인근 최근 3개월 계약 기준</p>
+<div class="tw" style="border:0"><table><thead><tr><th>호실</th><th>임차인</th><th>만료일</th><th class="r">지금 임대료</th><th class="r">시세</th><th class="r">차이</th><th class="r">맞추면 월</th></tr></thead><tbody>${rows}
+<tr><td colspan="6" style="font-weight:700">모두 시세에 맞추면</td><td class="r" style="font-weight:700;color:var(--co)">+${won(up)}</td></tr></tbody></table></div></section>
+<div class="g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<section class="card"><h2>건물별 관리비 정산</h2><p class="cap">1월에 부과한 관리비와 12월 실제 비용</p>
+<table><thead><tr><th>건물</th><th class="r">부과</th><th class="r">실제 비용</th><th class="r">차이</th></tr></thead><tbody>
+${MF.map(m=>`<tr><td style="font-weight:700">${bl(m.b)}</td><td class="r">${won(m.bill)}</td><td class="r">${won(m.cost)}</td><td class="r"><span class="${m.bill-m.cost<0?'neg':'pos'}">${m.bill-m.cost<0?'':'+'}${won(m.bill-m.cost)}</span></td></tr>`).join('')}
+</tbody></table></section>
+<section class="card"><h2>${bl('누리타워')} 항목별</h2><p class="cap">부족분이 어디서 생겼는지</p>
+<table><thead><tr><th>항목</th><th class="r">부과</th><th class="r">실제</th><th class="r">차이</th></tr></thead><tbody>
+${MF[1].items.map(([n,a,c])=>`<tr><td>${n}</td><td class="r">${won(a*M)}</td><td class="r">${won(c*M)}</td><td class="r"><span class="${a-c<0?'neg':''}">${a-c>0?'+':''}${won((a-c)*M)}</span></td></tr>`).join('')}
+</tbody></table>
+<p class="note">난방·가스 요금이 올라 부과 기준을 다시 정하지 않으면 겨울 석 달 동안 약 ${won((MF[1].cost-MF[1].bill)*3)}를 회사가 부담하게 됩니다.</p></section>
+</div>`;
+}
+
+const V={pay,map,lease};
+function render(){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));$('main').innerHTML=V[tab]()}
+function go(t){tab=V[t]?t:'pay';history.replaceState(null,'','#'+tab);render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab]');if(t)return go(t.dataset.tab);
+ const a=e.target.closest('[data-go]');if(a){if(a.dataset.f)flt=a.dataset.f;if(a.dataset.sel)sel=a.dataset.sel;return go(a.dataset.go)}
+ const c=e.target.closest('.chip');if(c){flt=c.dataset.f;const first=U.find(x=>flt==='all'||x.st===flt);const cur=U.find(x=>x.id===sel);if(first&&cur&&flt!=='all'&&cur.st!==flt)sel=first.id;return render()}
+ const u=e.target.closest('[data-u]');if(u){sel=u.dataset.u;render();document.querySelector(`[data-u="${sel}"]`)?.focus()}
+});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==tab){tab=h;render()}});
+tab=V[location.hash.slice(1)]?location.hash.slice(1):'pay';render();
+</script>
+</body>
+</html>

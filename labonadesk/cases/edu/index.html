@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아카데미 운영 시스템</title>
+<meta name="description" content="교육 기관 원장이 보는 운영 화면입니다. 이번 달 등록 현황, 상담에서 등록까지의 단계, 오늘 연락할 가정, 수업 진도와 성장 리포트, 수강료 수납을 살펴봅니다. 칠판 녹색 띠와 노란 강조색을 쓴 따뜻한 느낌의 대시보드입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F7F3,#0F1613);--card:light-dark(#fff,#17211C);--ink:light-dark(#15231D,#E8F0EB);--mute:light-dark(#566860,#9CB0A6);--line:light-dark(#DAE4DD,#27352E);--g:#1B4D3E;--g2:light-dark(#E3F0E9,#1C3329);--gt:light-dark(#1B4D3E,#7FD3B2);--y:#D4A72C;--w:light-dark(#B0470E,#FFA066);--wb:light-dark(#FFF0E4,#3A2415)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3,.num{font-family:"Noto Serif KR","Nanum Myeongjo",serif;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.bl{filter:blur(5px);user-select:none;-webkit-user-select:none;display:inline-block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px}
+.sub{color:var(--mute);font-size:14.5px;margin:0}
+.chip{display:inline-block;font-size:13.5px;font-weight:500;padding:3px 9px;border-radius:4px;background:var(--g2);color:var(--gt);white-space:nowrap}
+h2 .chip{font-family:"Noto Sans KR",sans-serif;vertical-align:3px}.chip.w{background:var(--wb);color:var(--w)}.chip.y{background:var(--g);color:#fff}
+.btn{font:inherit;font-size:14.5px;min-height:44px;padding:0 16px;font-weight:500;border-radius:6px;border:1px solid var(--g);background:var(--g);color:#fff;cursor:pointer}
+.btn.o{background:var(--card);color:var(--gt);border-color:var(--line)}
+.btn:focus-visible,a:focus-visible,.kc:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:500;color:var(--mute);font-size:14px;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:15px 10px;border-bottom:1px solid var(--line);white-space:nowrap}tr:last-child td{border-bottom:0}
+.bar{display:inline-block;width:110px;height:8px;border-radius:4px;background:var(--g2);vertical-align:middle;margin-right:8px;overflow:hidden}.bar i{display:block;height:8px;background:var(--gt);border-radius:4px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#15231D;color:#fff;padding:12px 18px;border-radius:6px;display:none;z-index:9;max-width:calc(100% - 32px)}#toast.on{display:block}
+</style>
+</head>
+<body>
+<style>
+.band{background:var(--g);color:#fff}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding-top:16px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:12px;font-size:17px}.brand svg{width:34px;height:34px}
+.me{font-size:14.5px;color:#E3F0E9}
+nav{display:flex;flex-wrap:wrap;gap:4px 6px;padding-top:8px}
+nav a{color:#CFE3DA;text-decoration:none;min-height:46px;padding:0 16px;display:flex;align-items:center;border-radius:6px 6px 0 0;font-size:16px;font-weight:500}
+nav a.on{background:var(--bg);color:var(--ink)}
+</style>
+<header class="band">
+  <div class="wrap top">
+    <div class="brand"><svg class="bl" viewBox="0 0 34 34" aria-label="기관 로고 (가림)" role="img"><circle cx="17" cy="17" r="16" fill="#D4A72C"/><path d="M9 22V12l8 6 8-6v10" fill="none" stroke="#1B4D3E" stroke-width="3"/></svg><span><span class="bl">가나다 아카데미</span> 운영 시스템</span></div>
+    <div class="me">9월 18일 금요일 · 원장 <span class="bl">홍길동</span></div>
+  </div>
+  <div class="wrap"><nav aria-label="화면 전환"><a href="#today">오늘</a><a href="#pipe">등록 관리</a><a href="#class">수업·리포트</a><a href="#pay">수납</a></nav></div>
+</header>
+
+<style>
+.hero{background:var(--g);color:#fff;padding:34px 0 38px}
+.hg{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center}
+.hl{flex:1 1 300px}.hl .num{font-size:clamp(44px,6vw,64px);line-height:1;font-weight:700}.hl .num small{font-size:22px;font-weight:400;margin-left:6px;color:#E3F0E9}
+.goal{height:8px;background:rgba(255,255,255,.18);border-radius:2px;margin-top:18px;max-width:360px}.goal i{display:block;height:8px;width:80%;background:var(--y);border-radius:2px}
+.fn{flex:2 1 460px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fn div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:16px 16px}.fn b{display:block;font-family:"Noto Serif KR",serif;font-size:30px;line-height:1.2}.fn span{font-size:15px;color:#E3F0E9}.fn em{display:block;font-style:normal;font-size:13.5px;color:var(--y);margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.li{list-style:none;margin:10px 0 0;padding:0}.li li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding:13px 0;border-top:1px solid var(--line)}.li li:first-child{border-top:0}.li small{display:block;color:var(--mute);font-size:14.5px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 40px}.kp .card{padding:18px 20px}.kp b{display:block;font-family:"Noto Serif KR",serif;font-size:28px;font-weight:700}.kp span{font-size:14.5px;color:var(--mute)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}.kp,.fn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="v-today">
+  <div class="hero"><div class="wrap hg">
+    <div class="hl"><p style="margin:0 0 8px;color:#E3F0E9;font-size:17px">9월 신규 등록</p><div class="num">12<small>명 / 목표 15명</small></div><div class="goal"><i></i></div><p style="margin:10px 0 0;font-size:15px;color:#E3F0E9">결제 대기 2명이 등록하면 14명입니다</p></div>
+    <div class="fn" aria-label="이번 달 상담에서 등록까지"><div><b>31</b><span>상담</span><em>이번 달 누적</em></div><div><b>19</b><span>제안 발송</span><em>상담의 61%</em></div><div><b>14</b><span>결제 진행</span><em>제안의 74%</em></div><div><b>12</b><span>수강 시작</span><em>상담의 39%</em></div></div>
+  </div></div>
+  <div class="wrap">
+    <div class="two">
+      <div class="card"><h2 style="font-size:20px">오늘 연락할 가정 <span class="chip y" id="callN"></span></h2><p class="sub">상담 뒤 경과일과 약속 일정으로 골랐습니다</p><ul class="li" id="call"></ul></div>
+      <div class="card"><h2 style="font-size:20px">확인 대기 <span class="chip" id="chkN"></span></h2><p class="sub">녹음을 AI가 정리했습니다. 담당자가 확인하면 기록에 반영됩니다</p><ul class="li" id="chk"></ul></div>
+    </div>
+    <div class="kp">
+      <div class="card"><span>상담 → 등록 전환율</span><b>39%</b><span>지난달 33%</span></div>
+      <div class="card"><span>재등록률</span><b>82%</b><span>지난 분기 종료 11명 중 9명</span></div>
+      <div class="card"><span>미납 수강료</span><b id="kUnpaid"></b><span id="kUnpaidN"></span></div>
+      <div class="card"><span>이번 주 수업</span><b>18회</b><span>진행 14 · 남은 수업 4</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start;margin:26px 0 40px}
+.kb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kcol{background:var(--g2);border-radius:8px;padding:12px}.kcol h3{font-size:15px;padding:4px 6px 10px;display:flex;justify-content:space-between}
+.kc{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-top:8px;cursor:pointer}
+.kc.on{border-color:var(--gt);box-shadow:0 0 0 2px var(--gt)}.kc b{display:block}.kc small{display:block;color:var(--mute);font-size:14px}
+.det{position:sticky;top:12px}.det dl{margin:14px 0 0}.det dt{font-size:14px;color:var(--mute);margin-top:12px}.det dd{margin:2px 0 0}
+@media(max-width:1000px){.pg{grid-template-columns:minmax(0,1fr)}.det{position:static}}@media(max-width:700px){.kb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="v-pipe" hidden><div class="wrap">
+  <h1 style="font-size:30px;margin-top:28px">등록 관리</h1><p class="sub">학생을 누르면 상담 내용과 다음 할 일이 보입니다</p>
+  <div class="pg"><div class="kb" id="kb"></div><aside class="card det" id="det"></aside></div>
+</div></section>
+
+<section id="v-class" hidden><div class="wrap">
+  <h1 style="font-size:30px;margin-top:28px">수업·리포트</h1><p class="sub">수업 녹음으로 수업 로그와 학부모 성장 리포트 초안을 만듭니다</p>
+  <div class="card" style="margin:22px 0 40px"><div class="scroll"><table><thead><tr><th>팀</th><th>프로그램</th><th>진도</th><th>출석률</th><th>다음 수업</th><th>성장 리포트</th><th></th></tr></thead><tbody id="teams"></tbody></table></div></div>
+</div></section>
+
+<style>
+.rv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:200px;margin-top:16px}
+.rv div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:14px;color:var(--mute)}.rv i{display:block;width:70%;max-width:56px;background:var(--g2);border-radius:2px 2px 0 0}.rv div:last-child i{background:var(--gt)}.rv em{font-style:normal;color:var(--ink);font-size:14px;font-weight:500;margin-bottom:4px}
+.mix{display:flex;height:14px;border-radius:2px;overflow:hidden;margin-top:14px;gap:2px}.mix i{display:block}
+</style>
+<section id="v-pay" hidden><div class="wrap">
+  <h1 style="font-size:30px;margin-top:28px">수납</h1><p class="sub">9월 수강료 5,060만 원 · 지난달보다 13% 늘었습니다</p>
+  <div class="two" style="margin-bottom:18px">
+    <div class="card"><h2 style="font-size:20px">월별 수강료</h2><div class="rv" id="rv"></div></div>
+    <div class="card"><h2 style="font-size:20px">9월 프로그램별 구성</h2><div class="mix" id="mix"></div><ul class="li" id="mixL"></ul></div>
+  </div>
+  <div class="card" style="margin-bottom:40px"><h2 style="font-size:20px">미납 <span class="chip w" id="unN"></span></h2><div class="scroll"><table><thead><tr><th>학생</th><th>프로그램</th><th>금액</th><th>안내한 날</th><th>경과</th><th></th></tr></thead><tbody id="un"></tbody></table></div></div>
+</div></section>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),B=t=>`<span class="bl">${t}</span>`;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400);}
+const ST=['상담 완료','제안 발송','결제 대기','수강 중'];
+const S=[
+ {id:1,n:'김서윤',g:'G10',st:0,pg:'리서치 논문',next:'9/18',d:5,sum:'생명과학 진로를 희망합니다. 교내 활동은 많지만 깊이 있는 결과물이 없다는 점을 걱정하셨습니다.',worry:'학기 중 시간 부담, 주 1회로 가능한지',act:'주 1회 일정표와 지난 기수 결과물 전달'},
+ {id:2,n:'정유나',g:'G9',st:0,pg:'내러티브',next:'9/19',d:1,sum:'관심 분야가 아직 넓습니다. 9학년 가을에 방향을 잡고 싶어 하십니다.',worry:'너무 이른 시작은 아닌지',act:'상담 요약 확인 후 프로그램 소개서 전달'},
+ {id:3,n:'한지후',g:'G10',st:0,pg:'프로젝트',next:'9/22',d:1,sum:'로봇 동아리 활동을 프로젝트로 확장하고 싶어 합니다.',worry:'학교 일정과 겹치는 기간',act:'가을 학기 일정안 전달'},
+ {id:5,n:'윤채원',g:'G11',st:1,pg:'리서치 논문',next:'9/20',d:2,sum:'경제학 전공 희망. 여름 전에 논문 초안을 끝내고 싶어 하십니다.',worry:'11학년 일정 안에 완성할 수 있는지',act:'16주 일정표 전달'},
+ {id:6,n:'오민준',g:'G10',st:1,pg:'내러티브',next:'9/21',d:4,sum:'활동 기록은 충분하지만 하나의 이야기로 묶이지 않는다는 고민입니다.',worry:'다른 컨설팅과의 차이',act:'샘플 리포트 전달'},
+ {id:7,n:'신예린',g:'G9',st:1,pg:'프로젝트',next:'9/23',d:2,sum:'지역 하천 수질 조사를 해 보고 싶어 합니다.',worry:'멘토 매칭 방식',act:'멘토 프로필 전달'},
+ {id:4,n:'이도현',g:'G9',st:2,pg:'리서치 논문',next:'9/18',d:3,sum:'환경공학 주제로 논문 프로그램 등록을 결정하셨습니다.',worry:'분납 가능 여부',act:'결제 안내 다시 전달, 분납 일정 확인'},
+ {id:8,n:'배준서',g:'G10',st:2,pg:'프로젝트',next:'9/19',d:1,sum:'등록을 결정하셨고 10월 첫 주 시작을 원하십니다.',worry:'없음',act:'전자서명 요청'},
+ {id:9,n:'박지안',g:'G11',st:3,pg:'리서치 논문',next:'9/18',d:0,sum:'6회차까지 진행했습니다. 문헌 검토를 마치고 본문 초안 단계입니다.',worry:'투고 일정',act:'6회차 성장 리포트 전달 후 통화'},
+ {id:10,n:'최하람',g:'G10',st:3,pg:'내러티브',next:'9/18',d:0,sum:'8회 중 7회를 진행했습니다. 다음 프로그램 연결을 고민 중입니다.',worry:'다음 단계 추천',act:'재등록 의사 확인'},
+ {id:11,n:'강시우',g:'G9',st:3,pg:'프로젝트',next:'10/6',d:0,sum:'3회차까지 진행했고 주제 범위를 좁혔습니다.',worry:'없음',act:'다음 수업 리마인드'},
+ {id:12,n:'임수아',g:'G10',st:3,pg:'리서치 논문',next:'9/27',d:0,sum:'9회차까지 진행했고 초안이 70% 완성됐습니다.',worry:'없음',act:'초안 피드백 일정 안내'}
+];
+let CALL=[[1,'상담 후 5일째, 제안서 미전달'],[4,'결제 안내 3일째 미회신'],[9,'성장 리포트 전달 후 통화 약속'],[10,'재등록 의사 확인 (8회 중 7회 진행)']];
+let CHK=[['상담 요약','정유나 학부모 상담','9/17 · 42분'],['상담 요약','한지후 학부모 상담','9/17 · 35분'],['성장 리포트 초안','R-03팀 7회차','9/17 수업'],['성장 리포트 초안','P-02팀 3회차','9/16 수업'],['수업 로그','R-01팀 9회차','9/17 수업']];
+const TEAMS=[['R-01','리서치 논문',9,12,96,'9/19 (토) 10:00','확인 대기'],['R-02','리서치 논문',7,12,100,'9/20 (일) 14:00','발송 완료'],['R-03','리서치 논문',7,12,92,'9/21 (월) 17:00','초안'],['N-05','내러티브',4,8,100,'9/19 (토) 13:00','발송 완료'],['N-06','내러티브',2,8,88,'9/22 (화) 18:00','발송 완료'],['P-02','프로젝트',3,10,95,'9/23 (수) 17:00','초안'],['P-03','프로젝트',1,10,100,'10/6 (화) 17:00','첫 수업 후 작성']];
+let UN=[[4,'리서치 논문',275,'9/15',3],[6,'내러티브',220,'9/08',10],[11,'프로젝트',165,'9/11',7]];
+const REV=[['4월',3200],['5월',3650],['6월',4100],['7월',3900],['8월',4480],['9월',5060]],MIX=[['리서치 논문',2750,'var(--gt)'],['내러티브',1430,'#D4A72C'],['프로젝트',880,'var(--mute)']];
+let sel=1;
+const by=id=>S.find(s=>s.id===id),who=s=>`${B(s.n)} <span class="sub" style="display:inline">${s.g}</span>`,won=v=>v.toLocaleString('ko-KR')+'만';
+function today(){
+ $('callN').textContent=CALL.length+'곳';$('chkN').textContent=CHK.length+'건';
+ $('call').innerHTML=CALL.map((c,i)=>{const s=by(c[0]);return `<li><span>${who(s)} · ${s.pg}<small>${c[1]}</small></span><span><button class="btn o" data-open="${s.id}">내용 보기</button> <button class="btn" data-call="${i}">연락 완료</button></span></li>`}).join('')||'<li><span class="sub">오늘 연락할 가정을 모두 챙겼습니다.</span></li>';
+ $('chk').innerHTML=CHK.map((c,i)=>`<li><span><span class="chip">${c[0]}</span> ${c[1].replace(/^([가-힣]{3}) 학부모/,(m,n)=>B(n)+' 학부모')}<small>${c[2]}</small></span><button class="btn" data-chk="${i}">확인</button></li>`).join('')||'<li><span class="sub">확인할 것이 없습니다.</span></li>';
+ const t=UN.reduce((a,u)=>a+u[2],0);$('kUnpaid').textContent=won(t);$('kUnpaidN').textContent=UN.length+'가정 · 가장 오래된 건 '+Math.max(0,...UN.map(u=>u[4]))+'일';
+}
+function pipe(){
+ $('kb').innerHTML=ST.map((t,i)=>{const L=S.filter(s=>s.st===i);return `<div class="kcol"><h3><span>${t}</span><span>${L.length}</span></h3>${L.map(s=>`<button class="kc ${s.id===sel?'on':''}" data-s="${s.id}"><b>${who(s)}</b><small>${s.pg}</small><small>다음 연락 ${s.next}</small>${s.d>=3&&s.st<3?`<small style="color:var(--w)">${s.d}일 경과</small>`:''}</button>`).join('')}</div>`}).join('');
+ const s=by(sel);
+ $('det').innerHTML=`<span class="chip">${ST[s.st]}</span><h2 style="font-size:24px;margin-top:10px">${B(s.n)}</h2><p class="sub">${s.g} · ${s.pg}</p>
+ <dl><dt>상담 요약 · AI 정리, 담당자 확인</dt><dd>${s.sum}</dd><dt>학부모가 걱정하는 점</dt><dd>${s.worry}</dd><dt>다음 할 일</dt><dd><b>${s.act}</b> · ${s.next}</dd></dl>
+ <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:18px">${s.st<3?`<button class="btn" data-next="${s.id}">다음 단계로 · ${ST[s.st+1]}</button>`:''}<button class="btn o" data-msg="1">안내 문구 만들기</button></div>`;
+}
+function cls(){
+ $('teams').innerHTML=TEAMS.map((t,i)=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td><span class="bar"><i style="width:${t[2]/t[3]*100}%"></i></span>${t[2]} / ${t[3]}회</td><td>${t[4]}%</td><td>${t[5]}</td><td><span class="chip ${t[6]==='발송 완료'?'':t[6]==='첫 수업 후 작성'?'':'w'}">${t[6]}</span></td><td>${t[6]==='초안'||t[6]==='확인 대기'?`<button class="btn o" data-rep="${i}">${t[6]==='초안'?'초안 확인':'확인하고 발송'}</button>`:''}</td></tr>`).join('');
+}
+function pay(){
+ const mx=Math.max(...REV.map(r=>r[1]));
+ $('rv').innerHTML=REV.map(r=>`<div><em>${r[1].toLocaleString('ko-KR')}</em><i style="height:${r[1]/mx*78}%"></i><span>${r[0]}</span></div>`).join('');
+ const tt=MIX.reduce((a,m)=>a+m[1],0);
+ $('mix').innerHTML=MIX.map(m=>`<i style="width:${m[1]/tt*100}%;background:${m[2]}"></i>`).join('');
+ $('mixL').innerHTML=MIX.map(m=>`<li><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${m[2]};margin-right:8px"></i>${m[0]}</span><span>${won(m[1])} · ${Math.round(m[1]/tt*100)}%</span></li>`).join('');
+ $('unN').textContent=UN.length+'가정 · '+won(UN.reduce((a,u)=>a+u[2],0));
+ $('un').innerHTML=UN.map((u,i)=>{const s=by(u[0]);return `<tr><td>${who(s)}</td><td>${u[1]}</td><td><b>${won(u[2])}</b></td><td>${u[3]}</td><td><span class="chip ${u[4]>=7?'w':''}">${u[4]}일</span></td><td><button class="btn o" data-un="${i}">입금 확인</button></td></tr>`}).join('')||'<tr><td colspan="6" class="sub">미납이 없습니다.</td></tr>';
+}
+const draw=()=>{today();pipe();cls();pay();};
+const V=['today','pipe','class','pay'];
+function go(v){if(!V.includes(v))v='today';for(const k of V)$('v-'+k).hidden=k!==v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));}
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+document.addEventListener('click',e=>{const T=q=>e.target.closest(q);let el;
+ if(el=T('[data-call]')){CALL.splice(+el.dataset.call,1);draw();toast('연락 기록을 남겼습니다');}
+ else if(el=T('[data-open]')){sel=+el.dataset.open;pipe();location.hash='pipe';}
+ else if(el=T('[data-chk]')){const c=CHK.splice(+el.dataset.chk,1)[0];draw();toast(c[0]+' 확인을 마쳤습니다. 기록에 반영했습니다');}
+ else if(el=T('[data-s]')){sel=+el.dataset.s;pipe();}
+ else if(el=T('[data-next]')){const s=by(+el.dataset.next);s.st++;s.d=0;draw();toast(ST[s.st]+' 단계로 옮겼습니다');}
+ else if(T('[data-msg]')){toast('학부모 안내 문구 초안을 만들었습니다. 확인 대기에서 볼 수 있습니다');}
+ else if(el=T('[data-rep]')){const t=TEAMS[+el.dataset.rep];t[6]=t[6]==='초안'?'확인 대기':'발송 완료';cls();toast(t[0]+'팀 성장 리포트: '+t[6]);}
+ else if(el=T('[data-un]')){UN.splice(+el.dataset.un,1);draw();toast('입금을 확인했습니다');}
+});
+draw();go(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

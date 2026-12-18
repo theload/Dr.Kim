@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>피부과 지점 경영 현황</title>
+<meta name="description" content="여러 지점을 둔 피부과의 대표원장이 보는 경영 현황판입니다. 지점별 매출과 목표 진도, 비급여 비중, 노쇼율, 원장별 실적, 시술별로 남는 돈과 재료비, 아직 시술하지 않은 패키지 선수금과 실제로 쓸 수 있는 돈을 한 화면에서 봅니다. 흰 바탕에 짙은 자주색을 쓴 차분한 화면입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sun-typeface/suit@2.0.5/fonts/static/woff2/SUIT.css">
+<style>
+:root{color-scheme:light;--ink:#231A20;--sub:#6E6268;--line:#ECE6E9;--bg:#FBF9FA;--card:#fff;--plum:#7A2E52;--plumD:#5C1F3C;--plumL:#F5E9EF;--rose:#C9799B;--warn:#B5452F;--warnL:#FBECE8;--ok:#2E7D5B;--okL:#E7F4EE}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'SUIT','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--ink);font-size:15px;line-height:1.6;word-break:keep-all;font-variant-numeric:tabular-nums}
+.bl{filter:blur(5px);user-select:none;-webkit-user-select:none;display:inline-block}
+button{font:inherit;color:inherit}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.hin{max-width:1280px;margin:0 auto;padding:14px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:var(--plumD)}
+.mark{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E7B6CB,#7A2E52);filter:blur(4px)}
+.seg{display:flex;background:#F3EEF1;border-radius:999px;padding:4px;gap:2px;margin:0 auto}
+.seg button{border:0;background:none;border-radius:999px;padding:0 18px;min-height:40px;cursor:pointer;font-weight:700;color:var(--sub);font-size:14.5px}
+.seg button[aria-selected="true"]{background:#fff;color:var(--plum);box-shadow:0 1px 4px rgba(60,20,40,.12)}
+.seg button:focus-visible,.row:focus-visible,.alert:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.who{font-size:13.5px;color:var(--sub)}
+.wrap{max-width:1280px;margin:0 auto;padding:26px 28px 56px}
+.hd{margin-bottom:18px}
+.hd h1{margin:0;font-size:25px;font-weight:800;letter-spacing:-0.02em}
+.hd p{margin:2px 0 0;color:var(--sub);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.k{background:var(--card);border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(60,20,40,.05),0 0 0 1px var(--line)}
+.k .l{font-size:13.5px;color:var(--sub);font-weight:600}
+.k .v{font-size:28px;font-weight:800;letter-spacing:-0.02em;margin-top:2px}
+.k .s{font-size:13px;color:var(--sub)}
+.k.hi{background:var(--plum);color:#fff;box-shadow:none}
+.k.hi .l,.k.hi .s{color:#EBD3DF}
+.g2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.g2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(60,20,40,.05),0 0 0 1px var(--line)}
+.card h2{margin:0;font-size:16.5px;font-weight:800}
+.cap{font-size:13px;color:var(--sub);margin:2px 0 12px}
+.br{display:grid;grid-template-columns:84px 1fr 120px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.br:first-of-type{border-top:0}
+.br .nm{font-weight:800}
+.trk{position:relative;height:12px;background:#F1EBEE;border-radius:6px}
+.trk i{position:absolute;left:0;top:0;bottom:0;background:var(--plum);border-radius:6px}
+.trk b{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.br .vv{text-align:right;font-weight:800}
+.br .vv small{display:block;font-weight:500;color:var(--sub);font-size:12.5px}
+.alert{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;cursor:pointer}
+.alert:first-of-type{border-top:0;padding-top:0}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--warn);margin-top:7px}
+.dot.m{background:var(--rose)}
+.alert .t{font-weight:800;display:block}
+.alert .d{font-size:13.5px;color:var(--sub)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
+th{font-size:12.5px;color:var(--sub);font-weight:700;text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid #F3EFF1;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+.r{text-align:right;white-space:nowrap}
+.tw{overflow-x:auto}
+.tw table{min-width:720px}
+.pill{display:inline-block;font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.pw{background:var(--warnL);color:var(--warn)}.po{background:var(--okL);color:var(--ok)}.pp{background:var(--plumL);color:var(--plum)}
+.warn{color:var(--warn);font-weight:800}.good{color:var(--ok);font-weight:800}
+.mini{display:inline-block;height:8px;background:var(--rose);border-radius:4px;vertical-align:middle}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0 10px}
+.stack span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.eq{display:grid;grid-template-columns:1fr auto;gap:8px 16px;font-size:15px}
+.eq dt{color:var(--sub)}.eq dd{margin:0;text-align:right;font-weight:800}
+.eq .tot{border-top:1px solid var(--line);padding-top:8px}
+.note{font-size:13px;color:var(--sub);margin-top:12px}
+.hm{display:grid;grid-template-columns:70px repeat(6,minmax(0,1fr));gap:4px;font-size:12.5px}
+.hm div{border-radius:6px;padding:8px 0;text-align:center;font-weight:700}
+.hm .h{background:none;color:var(--sub);font-weight:600;padding:2px 0}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g2e{grid-template-columns:1fr}.seg{margin:0}}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}.hin,.wrap{padding-left:16px;padding-right:16px}.br{grid-template-columns:64px 1fr 96px}}
+</style>
+</head>
+<body>
+<header><div class="hin">
+<div class="brand"><span class="mark" aria-hidden="true"></span><span class="bl">가온빛 피부과</span></div>
+<nav class="seg" role="tablist" aria-label="화면">
+<button role="tab" data-tab="month">이번 달</button>
+<button role="tab" data-tab="branch">지점·원장</button>
+<button role="tab" data-tab="treat">시술·선수금</button>
+</nav>
+<div class="who">2026.10.14 (수) 기준 · 대표원장 <span class="bl">한가온</span></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<script>
+const $=id=>document.getElementById(id);
+const won=v=>{v=Math.round(v);const a=Math.abs(v),s=v<0?'−':'';if(a>=1e8){const e=Math.floor(a/1e8),m=Math.round((a%1e8)/1e4);return s+e+'억'+(m?' '+m.toLocaleString()+'만':'')}if(a>=1e4)return s+Math.round(a/1e4).toLocaleString()+'만';return s+a.toLocaleString()};
+const pct=(v,d=1)=>(v*100).toFixed(d)+'%';
+const N=n=>n.toLocaleString();
+const bl=s=>`<span class="bl">${s}</span>`;
+const DAY=14,DAYS=31,EL=DAY/DAYS;
+
+const BR=[
+ {id:'gn',n:'강남점',docs:4,sales:4.12e8,target:8.5e8,nonpay:.96,pts:2140,newp:420,noshow:.068,prevNoshow:.064,mat:.14,labor:.31,rent:4200e4,open:'2019'},
+ {id:'bd',n:'분당점',docs:3,sales:2.66e8,target:6.0e8,nonpay:.94,pts:1780,newp:290,noshow:.119,prevNoshow:.074,mat:.15,labor:.34,rent:2600e4,open:'2021'},
+ {id:'sd',n:'송도점',docs:2,sales:1.38e8,target:3.6e8,nonpay:.92,pts:960,newp:210,noshow:.081,prevNoshow:.079,mat:.17,labor:.38,rent:2100e4,open:'2025'}
+];
+const SALES=BR.reduce((a,b)=>a+b.sales,0),TARGET=BR.reduce((a,b)=>a+b.target,0),PTS=BR.reduce((a,b)=>a+b.pts,0);
+const DOC=[
+ {n:'한가온',br:'강남점',sales:1.36e8,pts:610,tag:'대표원장'},{n:'윤서진',br:'강남점',sales:1.02e8,pts:560},{n:'박도현',br:'강남점',sales:0.94e8,pts:520},{n:'이수아',br:'강남점',sales:0.80e8,pts:450},
+ {n:'정하람',br:'분당점',sales:1.04e8,pts:690},{n:'최유나',br:'분당점',sales:0.86e8,pts:580},{n:'강민재',br:'분당점',sales:0.76e8,pts:510},
+ {n:'오세린',br:'송도점',sales:0.78e8,pts:520},{n:'임준호',br:'송도점',sales:0.60e8,pts:440}
+];
+const TR=[
+ {n:'리프팅 (고주파)',cnt:612,sales:2.38e8,mat:.18},
+ {n:'레이저 토닝·색소',cnt:1940,sales:1.62e8,mat:.06},
+ {n:'주름 주사',cnt:1120,sales:0.98e8,mat:.24},
+ {n:'볼륨 주사',cnt:410,sales:0.86e8,mat:.29},
+ {n:'리프팅 (실)',cnt:96,sales:0.72e8,mat:.31,up:.08},
+ {n:'여드름·흉터 치료',cnt:880,sales:0.64e8,mat:.09},
+ {n:'피부 관리',cnt:1310,sales:0.52e8,mat:.12},
+ {n:'급여 진료',cnt:2050,sales:0.44e8,mat:.04}
+];
+const PRE={bal:6.84e8,sold:1.92e8,used:1.61e8,old:0.72e8};
+const CASH=9.4e8;
+const SLOT=[['강남점',[.94,.91,.96,.92,.98,.99]],['분당점',[.82,.79,.85,.80,.88,.71]],['송도점',[.66,.62,.70,.68,.74,.81]]];
+
+let tab='month';
+const proj=b=>b.sales/EL;
+function month(){
+ const tp=SALES/TARGET;
+ const bd=BR.find(b=>b.id==='bd'),sd=BR.find(b=>b.id==='sd');
+ const thr=TR.find(t=>t.up);
+ return `<div class="hd"><h1>10월 현황</h1><p>10월 1일 ~ 14일 누적 · 기간 진도 ${pct(EL,0)}</p></div>
+<section class="kpis" aria-label="핵심 지표">
+<div class="k hi"><div class="l">10월 매출 (3개 지점)</div><div class="v">${won(SALES)}</div><div class="s">목표 ${won(TARGET)} 중 ${pct(tp)} · 이대로면 월 ${won(SALES/EL)}</div></div>
+<div class="k"><div class="l">내원 환자</div><div class="v">${N(PTS)}명</div><div class="s">신환 ${N(BR.reduce((a,b)=>a+b.newp,0))}명 · 객단가 ${won(SALES/PTS)}</div></div>
+<div class="k"><div class="l">비급여 비중</div><div class="v">${pct(BR.reduce((a,b)=>a+b.sales*b.nonpay,0)/SALES)}</div><div class="s">9월 95.2%</div></div>
+<div class="k"><div class="l">실제로 쓸 수 있는 돈</div><div class="v">${won(CASH-PRE.bal)}</div><div class="s">통장 ${won(CASH)} − 시술 전 선수금 ${won(PRE.bal)}</div></div>
+</section>
+<div class="g2">
+<section class="card"><h2>지점별 목표 진도</h2><p class="cap">막대는 목표 대비 매출, 세로선은 오늘까지의 기간 진도</p>
+${BR.map(b=>{const p=b.sales/b.target;return `<div class="br"><span class="nm">${b.n}</span><span class="trk"><i style="width:${p*100}%;${p<EL-0.03?'background:#B5452F':''}"></i><b style="left:${EL*100}%"></b></span><span class="vv">${won(b.sales)}<small>목표의 ${pct(p,0)}</small></span></div>`}).join('')}
+</section>
+<section class="card"><h2>확인할 것</h2><p class="cap">누르면 관련 화면으로 갑니다</p>
+<button class="alert" data-go="branch"><span class="dot"></span><span><span class="t">분당점 노쇼율 ${pct(bd.noshow)}</span><span class="d">9월 ${pct(bd.prevNoshow)} · 토요일 오전 예약에 몰려 있음</span></span></button>
+<button class="alert" data-go="branch"><span class="dot"></span><span><span class="t">송도점 목표 진도 ${pct(sd.sales/sd.target,0)}</span><span class="d">기간 진도 ${pct(EL,0)} · 평일 오후 예약이 비어 있음</span></span></button>
+<button class="alert" data-go="treat"><span class="dot m"></span><span><span class="t">1년 넘게 쓰지 않은 시술권 ${won(PRE.old)}</span><span class="d">고객 안내와 처리 기준을 정해야 합니다</span></span></button>
+<button class="alert" data-go="treat"><span class="dot m"></span><span><span class="t">${thr.n} 재료 단가 11월부터 ${pct(thr.up,0)} 인상</span><span class="d">지금 시술량이면 월 재료비 약 ${won(thr.sales/EL*thr.mat*thr.up)} 증가</span></span></button>
+</section></div>
+<section class="card" style="margin-top:14px"><h2>다음 2주 예약 채움률</h2><p class="cap">진료 가능 시간 중 예약이 잡힌 비율</p>
+<div class="hm" role="table" aria-label="지점별 요일별 예약 채움률"><div class="h"></div>${['월','화','수','목','금','토'].map(d=>`<div class="h">${d}</div>`).join('')}
+${SLOT.map(([n,v])=>`<div class="h" style="text-align:left;font-weight:800;color:var(--ink)">${n}</div>`+v.map(x=>`<div style="background:rgba(122,46,82,${(x-0.5)*1.6});color:${x>0.8?'#fff':'#231A20'}">${pct(x,0)}</div>`).join('')).join('')}
+</div><p class="note">분당점 토요일 71%는 노쇼를 반영해 일부러 비워 둔 값입니다. 송도점은 평일 비율을 높이는 것이 먼저입니다.</p></section>`;
+}
+
+function branch(){
+ const rows=BR.map(b=>{const m=b.sales/EL;const prof=m*(1-b.mat-b.labor)-b.rent-m*0.12;return`<tr><td style="font-weight:800">${b.n}<div style="font-size:12.5px;color:var(--sub);font-weight:500">${b.open}년 개원 · 원장 ${b.docs}명</div></td><td class="r">${won(b.sales)}</td><td class="r">${won(b.sales/b.docs)}</td><td class="r">${pct(b.nonpay,0)}</td><td class="r">${N(b.pts)}명<div style="font-size:12.5px;color:var(--sub)">신환 ${N(b.newp)}</div></td><td class="r">${won(b.sales/b.pts)}</td><td class="r"><span class="${b.noshow>0.1?'warn':''}">${pct(b.noshow)}</span></td><td class="r">${pct(b.mat,0)}</td><td class="r">${pct(b.labor,0)}</td><td class="r"><span class="${prof/m<0.15?'warn':'good'}">${pct(prof/m,0)}</span></td></tr>`}).join('');
+ const mx=Math.max(...DOC.map(d=>d.sales));
+ return `<div class="hd"><h1>지점·원장</h1><p>10월 누적 · 지점 이익률은 이번 달 예상 매출에서 재료비, 인건비, 임대료, 기타 운영비를 뺀 값</p></div>
+<section class="card"><div class="tw"><table><thead><tr><th>지점</th><th class="r">매출</th><th class="r">원장 1인당</th><th class="r">비급여</th><th class="r">환자</th><th class="r">객단가</th><th class="r">노쇼율</th><th class="r">재료비율</th><th class="r">인건비율</th><th class="r">예상 이익률</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+<div class="g2e">
+<section class="card"><h2>원장별 진료 실적</h2><p class="cap">10월 누적 매출 · 환자 수</p>
+<table><tbody>${DOC.map(d=>`<tr><td style="white-space:nowrap">${bl(d.n)} <span style="font-size:12.5px;color:var(--sub)">${d.br}${d.tag?' · '+d.tag:''}</span></td><td style="width:40%"><span class="mini" style="width:${d.sales/mx*100}%"></span></td><td class="r" style="font-weight:800">${won(d.sales)}</td><td class="r" style="color:var(--sub)">${N(d.pts)}명</td></tr>`).join('')}</tbody></table></section>
+<section class="card"><h2>노쇼율 추이</h2><p class="cap">지점별 9월 → 10월</p>
+<table><thead><tr><th>지점</th><th class="r">9월</th><th class="r">10월</th><th class="r">놓친 매출 (예상)</th></tr></thead><tbody>
+${BR.map(b=>`<tr><td style="font-weight:800">${b.n}</td><td class="r">${pct(b.prevNoshow)}</td><td class="r"><span class="${b.noshow>b.prevNoshow+0.02?'warn':''}">${pct(b.noshow)}</span></td><td class="r">${won(b.sales/b.pts*b.pts*b.noshow)}</td></tr>`).join('')}
+</tbody></table>
+<p class="note">분당점은 토요일 오전 첫 방문 예약에서 노쇼가 가장 많습니다. 예약금이나 전날 확인 연락을 검토할 만합니다.</p></section>
+</div>`;
+}
+
+function treat(){
+ const mx=Math.max(...TR.map(t=>t.sales*(1-t.mat)));
+ const rows=[...TR].sort((a,b)=>b.sales*(1-b.mat)-a.sales*(1-a.mat)).map(t=>{const net=t.sales*(1-t.mat);return`<tr><td style="font-weight:700">${t.n}${t.up?` <span class="pill pw">재료 단가 +${pct(t.up,0)}</span>`:''}</td><td class="r">${N(t.cnt)}건</td><td class="r">${won(t.sales)}</td><td class="r">${won(t.sales/t.cnt)}</td><td class="r">${pct(t.mat,0)}</td><td style="width:22%"><span class="mini" style="width:${net/mx*100}%;background:var(--plum)"></span></td><td class="r" style="font-weight:800">${won(net)}</td></tr>`}).join('');
+ const usedP=PRE.used/(PRE.used+PRE.bal);
+ return `<div class="hd"><h1>시술·선수금</h1><p>3개 지점 합계 · 10월 누적</p></div>
+<section class="card"><h2>시술별 매출과 재료비</h2><p class="cap">재료비를 뺀 금액이 큰 순서</p>
+<div class="tw"><table><thead><tr><th>시술</th><th class="r">건수</th><th class="r">매출</th><th class="r">건당</th><th class="r">재료비율</th><th></th><th class="r">재료비 뺀 금액</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+<div class="g2e">
+<section class="card"><h2>패키지 선수금</h2><p class="cap">돈은 받았지만 아직 시술하지 않은 시술권</p>
+<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em">${won(PRE.bal)}</div>
+<div class="stack" aria-hidden="true"><span style="width:${(PRE.bal-PRE.old)/PRE.bal*100}%;background:var(--plum)">1년 이내</span><span style="width:${PRE.old/PRE.bal*100}%;background:var(--rose)">1년 초과</span></div>
+<dl class="eq"><dt>이번 달 새로 판매</dt><dd>${won(PRE.sold)}</dd><dt>이번 달 시술로 소진</dt><dd>${won(PRE.used)}</dd><dt>1년 넘게 쓰지 않은 금액</dt><dd class="warn">${won(PRE.old)}</dd></dl>
+<p class="note">판매가 소진보다 많아 선수금이 계속 쌓이고 있습니다. 통장 잔고를 매출로 보면 안 되는 이유입니다.</p></section>
+<section class="card"><h2>실제로 쓸 수 있는 돈</h2><p class="cap">오늘 기준</p>
+<dl class="eq"><dt>통장 잔고 (3개 지점)</dt><dd>${won(CASH)}</dd><dt>시술 전 선수금</dt><dd>− ${won(PRE.bal)}</dd><dt class="tot" style="font-weight:800;color:var(--ink)">쓸 수 있는 돈</dt><dd class="tot" style="font-size:20px">${won(CASH-PRE.bal)}</dd></dl>
+<p class="note">다음 달 장비 리스료와 인건비 ${won(1.68e8)}를 빼면 여유는 ${won(CASH-PRE.bal-1.68e8)}입니다. 송도점 장비 추가 구매는 이 숫자를 보고 정하는 것이 좋습니다.</p></section>
+</div>`;
+}
+
+const V={month,branch,treat};
+let cur='month';
+function render(){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===cur));$('main').innerHTML=V[cur]()}
+function go(t){cur=V[t]?t:'month';history.replaceState(null,'','#'+cur);render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t)return go(t.dataset.tab);const a=e.target.closest('[data-go]');if(a)go(a.dataset.go)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==cur){cur=h;render()}});
+cur=V[location.hash.slice(1)]?location.hash.slice(1):'month';render();
+</script>
+</body>
+</html>

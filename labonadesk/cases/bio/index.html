@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>바이오 연구 운영 시스템</title>
+<meta name="description" content="바이오 기업 대표가 보는 연구 운영 화면입니다. 파이프라인별 단계와 다음 일정, 실험 데이터의 품질 판정과 원본 보관, 연구비 잔액과 운영 가능 기간, 시약 재고와 장비 예약을 살펴봅니다. 흰 바탕에 보라와 민트색을 쓴 둥근 모서리의 실험실 대시보드입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0F0E17);--soft:light-dark(#F6F5FB,#17152A);--card:light-dark(#fff,#17152A);--ink:light-dark(#1B1530,#ECEAF6);--mute:light-dark(#625C7A,#A7A1C2);--line:light-dark(#E4E1F0,#2B2748);--vio:light-dark(#3D3791,#A9A3F5);--vbg:light-dark(#ECEBF6,#241D4A);--mint:light-dark(#0B6F62,#52D8BE);--mbg:light-dark(#DDF5EF,#0F332D);--warn:light-dark(#B8430A,#FF9C66);--wbg:light-dark(#FFEDE2,#3B2214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+.bl{filter:blur(5px);user-select:none;-webkit-user-select:none;display:inline-block}
+.wrap{max-width:1220px;margin:0 auto;padding:0 max(4vw,16px)}
+.sub{color:var(--mute);font-size:14.5px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 26px}
+.pill{display:inline-block;font-size:13.5px;font-weight:500;padding:3px 9px;border-radius:5px;background:var(--vbg);color:var(--vio);white-space:nowrap}.pill.m{background:var(--mbg);color:var(--mint)}.pill.w{background:var(--wbg);color:var(--warn)}
+.btn{font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--vio);background:var(--vio);color:light-dark(#fff,#150F33);cursor:pointer}.btn.o{background:transparent;color:var(--vio);border-color:var(--line)}
+.btn:focus-visible,a:focus-visible,tr:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15.5px}th{font-weight:500;color:var(--mute);font-size:14px;text-align:left;padding:8px 10px;white-space:nowrap}td{padding:15px 10px;border-top:1px solid var(--line);white-space:nowrap}
+tr.go{cursor:pointer}tr.go:hover td,tr.on td{background:var(--soft)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:8px;display:none;z-index:9;max-width:calc(100% - 32px)}#toast.on{display:block}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}.brand svg{width:32px;height:32px}
+.top nav{display:flex;flex-wrap:wrap;gap:6px;background:var(--soft);border-radius:10px;padding:5px}.top nav a{color:var(--mute);text-decoration:none;min-height:40px;padding:0 18px;display:flex;align-items:center;border-radius:7px;font-weight:500}.top nav a.on{background:var(--vio);color:light-dark(#fff,#150F33)}
+.hd{padding:40px 0 26px}.hd h1{font-size:clamp(24px,3vw,36px);line-height:1.35;max-width:880px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.kp .card{padding:18px 22px}.kp b{display:block;font-size:32px;font-weight:600;letter-spacing:-.03em}.kp span{font-size:14.5px;color:var(--mute)}
+@media(max-width:800px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="wrap top">
+  <div class="brand"><svg class="bl" viewBox="0 0 32 32" role="img" aria-label="회사 로고 (가림)"><circle cx="11" cy="11" r="9" fill="#3D3791"/><circle cx="21" cy="21" r="9" fill="#52D8BE" opacity=".85"/></svg><span class="bl">가나다바이오</span></div>
+  <nav aria-label="화면 전환"><a href="#pipeline">파이프라인</a><a href="#data">실험 데이터</a><a href="#fund">연구비</a><a href="#stock">시약·장비</a></nav>
+  <div class="sub">3월 20일 · 대표 <span class="bl">홍길동</span></div>
+</header>
+
+<style>
+.ln{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 18px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.ln.h{border-top:0;padding:0 0 8px;font-size:14px;color:var(--mute)}.stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.stg span{text-align:center}
+.trk{position:relative;height:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.trk s{background:var(--soft);border-radius:3px}.trk i{position:absolute;left:0;top:10px;bottom:10px;border-radius:3px;background:var(--vio)}
+.ln .nx{grid-column:2;font-size:15px}.ln b.c{font-size:18px}
+.ms{list-style:none;margin:8px 0 0;padding:0}.ms li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.ms li:first-child{border-top:0}.ms time{font-weight:600}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;margin-bottom:48px}@media(max-width:900px){.g2{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.ln{grid-template-columns:minmax(0,1fr)}.ln .nx{grid-column:1}.ln.h>span:first-child{display:none}}
+</style>
+<section id="v-pipeline"><div class="wrap">
+  <div class="hd"><h1>LB-101 독성시험 계약까지 6주,<br>그 전에 끝내야 할 실험 <span id="hRe"></span>건이 재검토 중입니다</h1></div>
+  <div class="kp"><div class="card"><span>운영 가능 기간</span><b>14개월</b><span>잔액 27.3억 · 월 1.95억 지출</span></div><div class="card"><span>3월 실험</span><b>64건</b><span>연구원 6명</span></div><div class="card"><span>재검토 필요</span><b id="kRe"></b><span>품질 기준을 벗어난 실험</span></div><div class="card"><span>원본 보관</span><b>64 / 64</b><span>올린 파일 그대로, 수정 불가</span></div></div>
+  <div class="g2">
+    <div class="card"><h2 style="font-size:20px">파이프라인</h2><div style="margin-top:14px" id="lanes"></div></div>
+    <div class="card"><h2 style="font-size:20px">다가오는 일정</h2><ul class="ms" id="ms"></ul></div>
+  </div>
+</div></section>
+
+<style>
+.dg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:48px}
+.plate{display:grid;grid-template-columns:22px repeat(12,minmax(0,1fr));gap:4px;align-items:center;font-size:13px;color:var(--mute);text-align:center;margin-top:12px}.plate i{display:block;aspect-ratio:1;border-radius:50%;border:1px solid var(--line)}
+.qc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.qc div{background:var(--soft);border-radius:8px;padding:12px 14px}.qc b{display:block;font-size:22px;font-weight:600}.qc span{font-size:13.5px;color:var(--mute)}
+.raw{margin-top:14px;border:1px dashed var(--line);border-radius:8px;padding:12px 14px;font-size:15px}.raw code{font-family:ui-monospace,monospace;font-size:14px}
+@media(max-width:1000px){.dg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-data" hidden><div class="wrap">
+  <div class="hd" style="padding-bottom:18px"><h1>실험 데이터</h1><p class="sub" style="margin-top:6px">장비 결과 파일을 올리면 표준 양식으로 정리하고 품질 기준과 맞춰 봅니다. 확정은 연구 책임자가 합니다</p></div>
+  <div class="dg"><div class="card" style="padding:12px 16px"><div class="scroll"><table><thead><tr><th>실험</th><th>과제</th><th>종류</th><th>연구원</th><th>판정</th></tr></thead><tbody id="et"></tbody></table></div></div>
+  <aside class="card" id="ed"></aside></div>
+</div></section>
+
+<style>
+.rw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end;height:210px;margin-top:16px}.rw div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:14px;color:var(--mute)}.rw i{display:block;width:70%;max-width:64px;border-radius:3px 3px 0 0;background:var(--vio)}.rw div.lo i{background:var(--warn)}.rw em{font-style:normal;font-weight:600;color:var(--ink);margin-bottom:4px;font-size:14px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}.br:first-of-type{border-top:0}.br .t{grid-column:1/3;height:8px;border-radius:2px;background:var(--soft);overflow:hidden}.br .t i{display:block;height:8px;border-radius:2px;background:var(--mint)}.br .t i.w{background:var(--warn)}
+</style>
+<section id="v-fund" hidden><div class="wrap">
+  <div class="hd"><h1>지금 속도라면 2026년 5월까지<br>운영할 수 있습니다</h1></div>
+  <div class="g2" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
+    <div class="card"><h2 style="font-size:20px">분기 말 예상 잔액</h2><p class="sub">월 1.95억 지출이 이어질 때 · 단위 억 원</p><div class="rw" id="rw"></div></div>
+    <div class="card"><h2 style="font-size:20px">과제별 집행률</h2><div id="gr" style="margin-top:8px"></div><h2 style="font-size:20px;margin-top:22px">3월 지출 1.95억</h2><div id="sp" style="margin-top:8px"></div></div>
+  </div>
+</div></section>
+
+<section id="v-stock" hidden><div class="wrap">
+  <div class="hd"><h1>2주 안에 떨어지는 시약이 <span id="hSt"></span>종,<br>유세포분석기는 예약이 밀려 있습니다</h1></div>
+  <div class="g2" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+    <div class="card"><h2 style="font-size:20px">시약 재고</h2><div class="scroll" style="margin-top:8px"><table><thead><tr><th>품목</th><th>남은 양</th><th>소진 예상</th><th>유효기간</th><th>쓰는 과제</th><th></th></tr></thead><tbody id="st"></tbody></table></div></div>
+    <div class="card"><h2 style="font-size:20px">이번 주 장비 예약률</h2><div id="eq" style="margin-top:8px"></div></div>
+  </div>
+</div></section>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),B=t=>`<span class="bl">${t}</span>`;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600);}
+const PG=[['LB-101','대사질환',62,'GLP 독성시험 위탁 계약 · 4/30','선행 효력 실험 재검토 중'],['LB-203','면역항암',40,'후보물질 3종 중 1종 선정 · 5/28',''],['LB-305','플랫폼',15,'표적 검증 실험 · 6월','']];
+const MS=[['3/31','TIPS 과제 정산 마감','증빙 미비 3건','w'],['4/30','LB-101 독성시험 위탁 계약','실험 2건 확정 필요','w'],['5/15','국가신약개발사업 연차보고','표 자동 작성 가능','m'],['6월','투자 유치 자료실 공개','실험 원본 연결 완료','m']];
+const E=[
+ {id:'EXP-0319-04',pg:'LB-101',ty:'ELISA · 사이토카인',who:'김가온',st:'재검토',z:.38,cv:18.4,sd:3,k:'noise',note:'음성 대조군 편차가 기준(15%)을 넘었습니다. 같은 날 같은 리더기로 측정한 다른 플레이트는 정상이었습니다.'},
+ {id:'EXP-0319-02',pg:'LB-101',ty:'세포 생존율 · CCK-8',who:'이나래',st:'재검토',z:.44,cv:16.1,sd:5,k:'edge',note:'가장자리 웰의 값이 일정하게 낮습니다. 배양 중 증발 영향으로 보입니다.'},
+ {id:'EXP-0318-07',pg:'LB-203',ty:'효소 활성 분석',who:'박다솜',st:'확인 대기',z:.72,cv:6.2,sd:7,k:'',note:'품질 기준 안입니다. 농도에 따라 신호가 고르게 올라갑니다.'},
+ {id:'EXP-0318-03',pg:'LB-203',ty:'리포터 분석',who:'박다솜',st:'확정',z:.81,cv:4.1,sd:9,k:'',note:'품질 기준 안입니다.'},
+ {id:'EXP-0317-05',pg:'LB-101',ty:'ELISA · 인슐린',who:'김가온',st:'확정',z:.77,cv:5.3,sd:11,k:'',note:'품질 기준 안입니다.'},
+ {id:'EXP-0317-01',pg:'LB-305',ty:'세포 생존율 · CCK-8',who:'최라온',st:'확인 대기',z:.66,cv:8.9,sd:13,k:'',note:'품질 기준 안입니다. 최고 농도 2개 웰은 포화 구간입니다.'}
+];
+const RW=[['25년 1분기',27.3],['2분기',21.5],['3분기',15.6],['4분기',9.8],['26년 1분기',3.9],['2분기',0]];
+const GR=[['국가신약개발사업 2차년도',68,'연차보고 5/15',''],['TIPS',91,'정산 마감 3/31 · 증빙 미비 3건','w'],['자체 연구비',55,'','']],SP=[['인건비',.82],['재료비',.46],['위탁연구비',.41],['장비·시설',.26]];
+let STK=[['항-IL-6 항체 (100 µg)','1병','3/26','2025-09','LB-101',1],['소태아혈청 FBS (500 mL)','2병','3/31','2025-06','전체',1],['CCK-8 키트','0.5개','4/1','2025-12','LB-101, LB-305',1],['루시퍼레이스 기질','3개','4/22','2025-04','LB-203',0],['Protein A 레진','40 mL','5/13','2026-02','LB-203',0]];
+const EQ=[['유세포분석기',92,'대기 3건'],['실시간 PCR',71,''],['플레이트 리더',64,''],['공초점 현미경',48,'4/8 정기 점검']];
+let sel=0;
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const stp=s=>`<span class="pill ${s==='확정'?'m':s==='재검토'?'w':''}">${s}</span>`;
+function pipeline(){
+ const re=E.filter(e=>e.st==='재검토').length;$('hRe').textContent=re;$('kRe').textContent=re+'건';
+ $('lanes').innerHTML=`<div class="ln h"><span></span><div class="stg">${['탐색','후보물질 도출','비임상','임상 신청 준비'].map(s=>`<span>${s}</span>`).join('')}</div></div>`+PG.map(p=>`<div class="ln"><span><b class="c">${p[0]}</b><br><span class="sub">${p[1]}</span></span><div class="trk"><s></s><s></s><s></s><s></s><i style="width:${p[2]}%"></i></div><span class="nx">다음: ${p[3]} ${p[4]&&re?`<span class="pill w">${p[4]}</span>`:''}</span></div>`).join('');
+ $('ms').innerHTML=MS.map(m=>`<li><time>${m[0]}</time><span>${m[1]}</span><span class="pill ${m[3]}">${m[2]}</span></li>`).join('');
+}
+function plate(e){const r=rnd(e.sd),R='ABCDEFGH';let h='<span></span>'+Array.from({length:12},(_,c)=>`<span>${c+1}</span>`).join('');
+ for(let y=0;y<8;y++){h+=`<span>${R[y]}</span>`;for(let x=0;x<12;x++){let v=x===0?.06:x===11?.95:.08+.84/(1+Math.exp(-(x-5.5)*.9));v+=(r()-.5)*(e.k==='noise'&&x===0?.5:.08);if(e.k==='edge'&&(y===0||y===7||x===1||x===10))v*=.62;v=Math.max(.03,Math.min(1,v));h+=`<i style="background:color-mix(in oklab,var(--vio) ${Math.round(v*100)}%,var(--bg))" title="${R[y]}${x+1} · ${x===0?'음성 대조':x===11?'양성 대조':'농도 '+x}"></i>`;}}
+ return h;}
+function data(){
+ $('et').innerHTML=E.map((e,i)=>`<tr class="go ${i===sel?'on':''}" data-e="${i}" tabindex="0"><td><b>${e.id}</b></td><td>${e.pg}</td><td>${e.ty}</td><td>${B(e.who)}</td><td>${stp(e.st)}</td></tr>`).join('');
+ const e=E[sel],bad=e.z<.5;
+ $('ed').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h2 style="font-size:21px">${e.id}</h2><p class="sub">${e.pg} · ${e.ty} · ${B(e.who)}</p></div>${stp(e.st)}</div>
+ <div class="plate" aria-label="96웰 플레이트 신호 세기">${plate(e)}</div><p class="sub" style="margin-top:8px">1열 음성 대조 · 12열 양성 대조 · 색이 진할수록 신호가 큽니다</p>
+ <div class="qc"><div><span>Z′ 값 (기준 0.5 이상)</span><b style="color:${bad?'var(--warn)':'inherit'}">${e.z.toFixed(2)}</b></div><div><span>대조군 편차 (기준 15% 이하)</span><b style="color:${e.cv>15?'var(--warn)':'inherit'}">${e.cv}%</b></div><div><span>기준과 맞춰 본 결과</span><b>${bad?'벗어남':'기준 안'}</b></div></div>
+ <p style="margin:14px 0 0;font-size:15.5px"><b>AI가 정리한 내용</b> · ${e.note}</p>
+ <div class="raw">원본 <code>${e.id}_raw.xlsx</code> · 지문 <code>${(e.sd*2654435761>>>0).toString(16).padStart(8,'0')}</code><br><span class="sub">장비에서 받은 파일 그대로 보관합니다. 정리본만 고칠 수 있습니다</span></div>
+ <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${e.st==='확정'?'':`<button class="btn" data-ok="${sel}">${bad?'사유를 남기고 확정':'확정'}</button>`}${e.st==='재검토'?`<button class="btn o" data-redo="${sel}">재실험 요청</button>`:''}</div>`;
+}
+function fund(){
+ const mx=RW[0][1];
+ $('rw').innerHTML=RW.map(r=>`<div class="${r[1]<5?'lo':''}"><em>${r[1]?r[1].toFixed(1):'소진'}</em><i style="height:${Math.max(2,r[1]/mx*80)}%"></i><span>${r[0]}</span></div>`).join('');
+ $('gr').innerHTML=GR.map(g=>`<div class="br"><span><b>${g[0]}</b>${g[2]?`<br><span class="sub" style="color:${g[3]?'var(--warn)':''}">${g[2]}</span>`:''}</span><b>${g[1]}%</b><span class="t"><i class="${g[3]}" style="width:${g[1]}%"></i></span></div>`).join('');
+ $('sp').innerHTML=SP.map(s=>`<div class="br"><span>${s[0]}</span><b>${s[1].toFixed(2)}억</b><span class="t"><i style="width:${s[1]/SP[0][1]*100}%;background:var(--vio)"></i></span></div>`).join('');
+}
+function stock(){
+ $('hSt').textContent=STK.filter(s=>s[5]&&!s[6]).length;
+ $('st').innerHTML=STK.map((s,i)=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${s[5]?`<span class="pill w">${s[2]}</span>`:s[2]}</td><td>${s[3]}</td><td>${s[4]}</td><td>${s[6]?'<span class="pill m">발주 요청함</span>':s[5]?`<button class="btn o" data-buy="${i}">발주 요청</button>`:''}</td></tr>`).join('');
+ $('eq').innerHTML=EQ.map(q=>`<div class="br"><span><b>${q[0]}</b>${q[2]?`<br><span class="sub" style="color:${q[1]>85?'var(--warn)':''}">${q[2]}</span>`:''}</span><b>${q[1]}%</b><span class="t"><i class="${q[1]>85?'w':''}" style="width:${q[1]}%"></i></span></div>`).join('');
+}
+const draw=()=>{pipeline();data();fund();stock();};
+const V=['pipeline','data','fund','stock'];
+function go(v){if(!V.includes(v))v='pipeline';for(const k of V)$('v-'+k).hidden=k!==v;document.querySelectorAll('.top nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));}
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+document.addEventListener('click',e=>{const T=q=>e.target.closest(q);let el;
+ if(el=T('[data-e]')){sel=+el.dataset.e;data();}
+ else if(el=T('[data-ok]')){const x=E[+el.dataset.ok];x.st='확정';draw();toast(x.id+' 확정했습니다. 과제 보고 자료에 반영됩니다');}
+ else if(el=T('[data-redo]')){const x=E[+el.dataset.redo];x.st='확인 대기';x.note='재실험을 요청했습니다. 새 결과 파일이 올라오면 이 실험에 이어서 기록됩니다.';draw();toast(x.id+' 재실험을 요청했습니다');}
+ else if(el=T('[data-buy]')){STK[+el.dataset.buy][6]=1;stock();toast('발주 요청을 올렸습니다');}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.e)e.target.click();});
+draw();go(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
