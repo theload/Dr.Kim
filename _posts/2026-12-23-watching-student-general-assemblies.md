@@ -4,7 +4,7 @@ date: 2026-12-23 22:30:00 +0900
 category: "어느 교육자의 일기"
 tags: ["대학생", "민주주의", "사법부"]
 description: "추운 겨울밤 광장에서 정족수를 세어 가며 학생총회를 연 대학생들에게 존경을 보낸다. 그리고 그 정의감을 지지하는 선배로서, 본질을 바라보는 눈을 기르는 연습에 대해 조심스럽게 한마디 건넨다."
-image: /assets/img/posts/watching-student-general-assemblies.svg
+image: /assets/img/posts/watching-student-general-assemblies.jpg
 ---
 지난 며칠, 늦은 밤까지 대학 캠퍼스 소식을 찾아보는 날이 많았다.
 
@@ -14,7 +14,7 @@ image: /assets/img/posts/watching-student-general-assemblies.svg
 
 하지만 그 이야기를 하려고 이 글을 쓰는 것은 아니다. 이 글은 존경에 관한 글이다. 그리고 선배로서 조심스럽게 건네고 싶은 한마디에 관한 글이다.
 
-![겨울밤 광장, 불꽃 곁에서 빈 손팻말을 든 사람들의 뒷모습]({{ '/assets/img/posts/watching-student-general-assemblies.svg' | relative_url }})
+![학생총회에 모여 손팻말을 든 대학생들, 얼굴은 흐리게 처리함]({{ '/assets/img/posts/watching-student-general-assemblies.jpg' | relative_url }})
 *추운 밤, 불꽃 곁에 모인 대학생들*
 
 ### 추운 밤, 광장에 선 사람들
