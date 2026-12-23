@@ -15,7 +15,7 @@ image: /assets/img/posts/watching-student-general-assemblies.svg
 하지만 그 이야기를 하려고 이 글을 쓰는 것은 아니다. 이 글은 존경에 관한 글이다. 그리고 선배로서 조심스럽게 건네고 싶은 한마디에 관한 글이다.
 
 ![겨울밤 광장, 불꽃 곁에서 빈 손팻말을 든 사람들의 뒷모습]({{ '/assets/img/posts/watching-student-general-assemblies.svg' | relative_url }})
-*추운 밤, 불꽃 곁에 모인 사람들*
+*추운 밤, 불꽃 곁에 모인 대학생들*
 
 ### 추운 밤, 광장에 선 사람들
 
