@@ -25,7 +25,7 @@ let pick=new Set,open=false,hit=[];
 const card=p=>`<label><input type="checkbox" value="${p.id}" id="p-${p.id}"${pick.has(p.id)?' checked':''}><span class="when${isOn(p)?' on':''}">${isOn(p)?'접수 중 · ':''}${esc(p.w)}</span><b>${esc(p.n)}</b><p>${esc(p.g)}. ${esc(p.a)}${p.m?'. '+esc(p.m):''}</p></label>`;
 const draw=()=>{const a=ans(),left=need(a);$('q-year').disabled=a.type==='pre';if(a.type==='pre')$('q-year').value='';
  if(left.length){hit=[];$('gT').textContent=left.length===8?'결과가 여기에 나옵니다':`${left.length}가지 남았습니다`;$('gS').textContent=left.length===8?'왼쪽에서 하나씩 골라 주세요.':'남은 것: '+left.map(k=>Q.find(q=>q[0]===k)[1]).join(', ');
-  $('gL').innerHTML='<div class="blank"><ol><li>회사 조건을 고릅니다</li><li>맞는 지원사업을 보고 관심 있는 것을 고릅니다</li><li>연락처를 남기면 박사와 변리사가 확인합니다</li></ol></div>'}
+  $('gL').innerHTML='<div class="blank"><ol><li>회사 조건을 고릅니다</li><li>맞는 지원사업을 보고 관심 있는 것을 고릅니다</li><li>연락처를 남기면 변리사와 박사가 확인합니다</li></ol></div>'}
  else{hit=live.filter(p=>p.c(a)).sort((x,y)=>(isOn(y)-isOn(x))||(isOn(x)?day(x.e)-day(y.e):day(x.s)-day(y.s)));pick=new Set([...pick].filter(i=>hit.some(p=>p.id===i)));
   const on=hit.filter(isOn).length,so=hit.length-on;
   $('gT').textContent=hit.length?`맞춰 볼 사업이 ${hit.length}개 있습니다`:'지금 조건에 바로 맞는 사업이 없습니다';
@@ -44,7 +44,7 @@ const ar='<svg viewBox="0 0 34 14" aria-hidden="true"><path d="M0 7h31M25 1l6 6-
 $('need').innerHTML=[['해외에서 누가 우리 상표를 먼저 등록했어요','K-브랜드 분쟁 대응전략','분쟁 대응 전략. 총 4,000만 원 중 중소기업 부담은 30%'],['수출하는 나라에 특허를 내야 해요','수출바우처','해외 특허 등록과 수출 IP 전략'],['제품은 있는데 특허가 하나도 없어요','청년 IP바우처, IP전략패키지','특허 출원과 전략 수립. 2027년에 새로 생김'],['공장 기술을 특허로 지키고 싶어요','중소기업 혁신바우처','제조 소기업의 기술 지원과 IP 사업화'],['등록 특허로 새 제품을 만들고 싶어요','특허 기반 사업화 R&D','특허를 제품으로 만드는 연구개발']].map(a=>`<li><q>${a[0]}</q>${ar}<strong>${esc(a[1])}</strong><p>${a[2]}</p></li>`).join('');
 $('flow').innerHTML=[['회사','조건 고르고 등록','이 사이트에서 2분이면 끝납니다','you'],['이노뱅크','자격 확인','변리사가 맞는 사업과 일정을 알려 드립니다',''],['함께','신청 준비','필요한 서류를 안내하고 자료 정리와 검토를 돕습니다',''],['회사','직접 신청','회사 계정으로 회사가 신청합니다','you'],['기관','심사와 선정','선정되면 고른 수행기관이 일을 시작합니다','']].map(a=>`<li class="${a[3]}"><small>${a[0]}</small><h3>${a[1]}</h3><p>${a[2]}</p></li>`).join('');
 $('keep').innerHTML=[['필요한 회사에만 권합니다','특허로 풀 문제가 있는지 먼저 봅니다. 맞지 않으면 그렇게 말씀드립니다.'],['선정을 장담하지 않습니다','결과는 기관의 심사로 정해집니다. 저희는 자격과 준비를 확인합니다.'],['부담금을 먼저 알려 드립니다','사업마다 회사가 내는 돈이 있습니다. 신청 전에 금액을 확인해 드립니다.']].map(a=>`<li><h3>${a[0]}</h3><p>${a[1]}</p></li>`).join('');
-$('qa').innerHTML=[['등록하면 바로 신청되나요?','아닙니다. 상담 등록입니다. 변리사가 자격을 확인해 연락드리고, 실제 신청은 회사가 각 사업의 신청 사이트에서 직접 합니다.'],['비용이 드나요?','등록과 자격 확인은 무료입니다. R&D 전략과 출원 비용은 시작하기 전에 알려 드립니다. 지원사업에 선정되면 정해진 부담금을 회사가 내고, 지원금을 쓸 수 있는 항목은 사업마다 다릅니다. 예를 들어 K-브랜드 분쟁 대응전략은 중소기업이 30%를 냅니다.'],['박사와 변리사는 하는 일이 어떻게 다른가요?','박사는 기술의 핵심을 찾고 어떤 실험과 데이터가 필요한지 설계합니다. 변리사는 그 결과로 권리 범위를 정하고 출원과 심사 대응을 맡습니다.'],['꼭 이노뱅크에 맡겨야 하나요?','아닙니다. 회사가 수행기관을 고르는 사업에서는 자유롭게 고르시면 됩니다. 지원기관이 정하는 사업도 있습니다.'],['특허가 하나도 없는데 괜찮나요?','네. 첫 특허를 내는 데 쓰는 사업도 있습니다. 반대로 등록 특허가 있어야 하는 사업도 있어 조건을 먼저 확인합니다.'],['아이디어가 새어 나갈까 걱정됩니다','등록할 때는 기술 분야만 적어 주세요. 아직 출원하지 않은 발명의 핵심은 상담에서 직접 말씀하시면 됩니다.'],['1월 8일 마감인 사업도 지금 되나요?','서류가 준비된 회사라면 가능합니다. 시간이 짧으니 1644-1612로 먼저 전화 주세요.']].filter((a,i)=>i<6||now<day('2027-01-08T18:00')).map((a,i)=>`<details${i?'':' open'}><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join('');
+$('qa').innerHTML=[['등록하면 바로 신청되나요?','아닙니다. 상담 등록입니다. 변리사가 자격을 확인해 연락드리고, 실제 신청은 회사가 각 사업의 신청 사이트에서 직접 합니다.'],['비용이 드나요?','등록과 자격 확인은 무료입니다. R&D 전략과 출원 비용은 시작하기 전에 알려 드립니다. 지원사업에 선정되면 정해진 부담금을 회사가 내고, 지원금을 쓸 수 있는 항목은 사업마다 다릅니다. 예를 들어 K-브랜드 분쟁 대응전략은 중소기업이 30%를 냅니다.'],['변리사와 박사는 하는 일이 어떻게 다른가요?','변리사는 앞선 특허를 살펴 지킬 범위를 정하고 출원과 심사 대응을 맡습니다. 박사는 그 범위를 뒷받침할 실험과 데이터를 설계합니다.'],['꼭 이노뱅크에 맡겨야 하나요?','아닙니다. 회사가 수행기관을 고르는 사업에서는 자유롭게 고르시면 됩니다. 지원기관이 정하는 사업도 있습니다.'],['특허가 하나도 없는데 괜찮나요?','네. 첫 특허를 내는 데 쓰는 사업도 있습니다. 반대로 등록 특허가 있어야 하는 사업도 있어 조건을 먼저 확인합니다.'],['아이디어가 새어 나갈까 걱정됩니다','등록할 때는 기술 분야만 적어 주세요. 아직 출원하지 않은 발명의 핵심은 상담에서 직접 말씀하시면 됩니다.'],['1월 8일 마감인 사업도 지금 되나요?','서류가 준비된 회사라면 가능합니다. 시간이 짧으니 1644-1612로 먼저 전화 주세요.']].filter((a,i)=>i<6||now<day('2027-01-08T18:00')).map((a,i)=>`<details${i?'':' open'}><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join('');
 
 /* 일정표: 1~4월 */
 const A=day('2027-01-01'),Z=day('2027-05-01'),pos=d=>Math.max(0,Math.min(100,(d-A)/(Z-A)*100));
@@ -85,13 +85,13 @@ $$form.addEventListener('submit',async e=>{e.preventDefault();$('form-e').textCo
  const ok=Object.keys(RULE).map(check);ok.push(err('ag1',$('ag1').checked?'':AG));
  if(ok.includes(false)){$$form.querySelector('[aria-invalid=true]').focus();$('form-e').textContent='빨간색으로 표시된 곳을 확인해 주세요.';return}
  const d=form(),manual=t=>panel(t,{p:[`아래 내용을 복사해 ${MAIL}로 보내 주시거나 ${TEL}로 전화 주세요.`],copy:text(d)});
- if(self.IP_PREVIEW){panel('등록되었습니다',{no:'미리보기',p:['미리보기 화면이라 실제로 저장하지 않았습니다. 공개한 사이트에서는 여기에 등록번호가 나옵니다.'],next:['박사와 변리사가 회사 조건과 기술을 함께 봅니다.','맞는 사업과 먼저 할 일을 알려 드립니다.','사업자등록증과 특허 목록을 미리 찾아 두시면 상담이 빨라집니다.']});return}
+ if(self.IP_PREVIEW){panel('등록되었습니다',{no:'미리보기',p:['미리보기 화면이라 실제로 저장하지 않았습니다. 공개한 사이트에서는 여기에 등록번호가 나옵니다.'],next:['변리사와 박사가 회사 조건과 기술을 함께 봅니다.','맞는 사업과 먼저 할 일을 알려 드립니다.','사업자등록증과 특허 목록을 미리 찾아 두시면 상담이 빨라집니다.']});return}
  if(!ENDPOINT){manual('온라인 등록을 준비하고 있습니다');return}
  const b=$('submit');b.disabled=true;b.textContent='등록하고 있습니다';
  try{const ac=new AbortController,t=setTimeout(()=>ac.abort(),60000);
   const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...d,site:$('site').value}),signal:ac.signal});clearTimeout(t);
   const a=await r.json();if(!a.ok)throw new Error(a.error||'');try{sessionStorage.removeItem('ip-draft')}catch{}
-  panel('등록되었습니다',{no:a.id,p:[`${d.phone}로 연락드리겠습니다. 위 번호를 말씀하시면 빨리 찾을 수 있습니다.`],next:['박사와 변리사가 회사 조건과 기술을 함께 봅니다.','맞는 사업과 먼저 할 일을 알려 드립니다.','사업자등록증과 특허 목록을 미리 찾아 두시면 상담이 빨라집니다.']});
+  panel('등록되었습니다',{no:a.id,p:[`${d.phone}로 연락드리겠습니다. 위 번호를 말씀하시면 빨리 찾을 수 있습니다.`],next:['변리사와 박사가 회사 조건과 기술을 함께 봅니다.','맞는 사업과 먼저 할 일을 알려 드립니다.','사업자등록증과 특허 목록을 미리 찾아 두시면 상담이 빨라집니다.']});
  }catch(x){b.disabled=false;b.textContent='다시 등록하기';if(x.name!=='AbortError'&&/[가-힣]/.test(x.message||''))$('form-e').textContent=x.message;else manual('등록이 끝났는지 확인하지 못했습니다')}
 });
 if('IntersectionObserver' in self){const io=new IntersectionObserver(a=>$('dock').classList.toggle('hide',a.some(x=>x.isIntersecting)));io.observe($('join'));io.observe($('find'));new IntersectionObserver(a=>{const past=a[0].boundingClientRect.top<0;$('dockA').textContent=past?'상담 등록하기':'지원사업 찾기';$('dockA').href=past?'#join':'#find'}).observe($('find'))}
